@@ -67,7 +67,7 @@ export function RadarChart({
                 color: '#f3f4f6',
                 padding: '8px 12px'
               }}
-              formatter={(value: number) => [value, 'Value']}
+              formatter={(value) => [value, 'Value']}
             />
             {showLegend && (
               <Legend 
@@ -151,7 +151,7 @@ export function DnDRadarChart({ stats, title = 'D&D Stats', height = 400, showMo
                 color: '#f3f4f6',
                 padding: '8px 12px'
               }}
-              formatter={(value: number, name: string, props: any) => {
+              formatter={(value, name, props) => {
                 const modifier = props.payload.modifier;
                 const modifierText = modifier >= 0 ? `+${modifier}` : `${modifier}`;
                 return showModifiers 

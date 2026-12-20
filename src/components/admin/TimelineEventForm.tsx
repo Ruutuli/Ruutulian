@@ -439,7 +439,7 @@ export function TimelineEventForm({ event, worldId, lockWorld = false, timelineE
   // Get world name for display when locked
   const lockedWorld = lockWorld && worldId ? worlds.find(w => w.id === worldId) : null;
 
-  const form = useForm<EventFormData>({
+  const form = useForm<z.input<typeof eventSchema>, unknown, EventFormData>({
     resolver: zodResolver(eventSchema),
     defaultValues: event ? {
       world_id: event.world_id,

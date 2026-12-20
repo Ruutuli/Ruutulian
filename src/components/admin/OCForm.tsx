@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
-import { useForm, useFieldArray, Controller, type UseFormSetValue, type UseFormWatch, type Control } from 'react-hook-form';
+import { useForm, useFieldArray, Controller, type UseFormSetValue, type UseFormWatch, type Control, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import type { OC, TemplateType, World, RelationshipType } from '@/types/oc';
@@ -1116,8 +1116,8 @@ const ocSchema = z.object({
   ),
   status: z.enum(['alive', 'deceased', 'missing', 'unknown', 'au-only']),
   is_public: z.boolean(),
-  extra_fields: z.record(z.any()).default({}),
-  modular_fields: z.record(z.any()).optional(),
+  extra_fields: z.record(z.string(), z.any()).default({}),
+  modular_fields: z.record(z.string(), z.any()).optional(),
   story_alias_id: optionalUuid,
   
   // Overview
@@ -1210,7 +1210,7 @@ const ocSchema = z.object({
       name: z.string().min(1, 'Name is required'),
       relationship: z.string().optional(),
       description: z.string().optional(),
-      oc_id: z.string().uuid().optional().or(z.literal('')).transform(val => val === '' ? undefined : val),
+      oc_id: z.string().uuid().optional().or(z.literal('')).transform(val => val === '' ? undefined : val).optional(),
       oc_slug: z.string().optional(),
       relationship_type: z.enum(['lovers', 'crush', 'close_friend', 'friend', 'acquaintance', 'dislike', 'hate', 'neutral', 'family', 'rival', 'admire', 'other']).optional(),
       image_url: optionalUrl,
@@ -1233,7 +1233,7 @@ const ocSchema = z.object({
       name: z.string().min(1, 'Name is required'),
       relationship: z.string().optional(),
       description: z.string().optional(),
-      oc_id: z.string().uuid().optional().or(z.literal('')).transform(val => val === '' ? undefined : val),
+      oc_id: z.string().uuid().optional().or(z.literal('')).transform(val => val === '' ? undefined : val).optional(),
       oc_slug: z.string().optional(),
       relationship_type: z.enum(['lovers', 'crush', 'close_friend', 'friend', 'acquaintance', 'dislike', 'hate', 'neutral', 'family', 'rival', 'admire', 'other']).optional(),
       image_url: optionalUrl,
@@ -1256,7 +1256,7 @@ const ocSchema = z.object({
       name: z.string().min(1, 'Name is required'),
       relationship: z.string().optional(),
       description: z.string().optional(),
-      oc_id: z.string().uuid().optional().or(z.literal('')).transform(val => val === '' ? undefined : val),
+      oc_id: z.string().uuid().optional().or(z.literal('')).transform(val => val === '' ? undefined : val).optional(),
       oc_slug: z.string().optional(),
       relationship_type: z.enum(['lovers', 'crush', 'close_friend', 'friend', 'acquaintance', 'dislike', 'hate', 'neutral', 'family', 'rival', 'admire', 'other']).optional(),
       image_url: optionalUrl,
@@ -1279,7 +1279,7 @@ const ocSchema = z.object({
       name: z.string().min(1, 'Name is required'),
       relationship: z.string().optional(),
       description: z.string().optional(),
-      oc_id: z.string().uuid().optional().or(z.literal('')).transform(val => val === '' ? undefined : val),
+      oc_id: z.string().uuid().optional().or(z.literal('')).transform(val => val === '' ? undefined : val).optional(),
       oc_slug: z.string().optional(),
       relationship_type: z.enum(['lovers', 'crush', 'close_friend', 'friend', 'acquaintance', 'dislike', 'hate', 'neutral', 'family', 'rival', 'admire', 'other']).optional(),
       image_url: optionalUrl,
@@ -1302,7 +1302,7 @@ const ocSchema = z.object({
       name: z.string().min(1, 'Name is required'),
       relationship: z.string().optional(),
       description: z.string().optional(),
-      oc_id: z.string().uuid().optional().or(z.literal('')).transform(val => val === '' ? undefined : val),
+      oc_id: z.string().uuid().optional().or(z.literal('')).transform(val => val === '' ? undefined : val).optional(),
       oc_slug: z.string().optional(),
       relationship_type: z.enum(['lovers', 'crush', 'close_friend', 'friend', 'acquaintance', 'dislike', 'hate', 'neutral', 'family', 'rival', 'admire', 'other']).optional(),
       image_url: optionalUrl,
@@ -1823,7 +1823,7 @@ export function OCForm({ oc, identityId, reverseRelationships }: OCFormProps) {
   }, [oc?.name, defaultValues.other_relationships, reverseRelationships]);
 
   const methods = useForm<OCFormData>({
-    resolver: zodResolver(ocSchema),
+    resolver: zodResolver(ocSchema) as Resolver<OCFormData>,
     defaultValues,
   });
 

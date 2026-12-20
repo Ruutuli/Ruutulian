@@ -234,7 +234,7 @@ export function FanficForm({ fanfic }: FanficFormProps) {
     tag_ids: [],
   };
 
-  const methods = useForm<FanficFormData>({
+  const methods = useForm<z.input<typeof fanficSchema>, unknown, FanficFormData>({
     resolver: zodResolver(fanficSchema),
     defaultValues,
   });

@@ -4,7 +4,7 @@ interface UseDropdownPositionOptions {
   /**
    * Ref to the input element
    */
-  inputRef: RefObject<HTMLInputElement>;
+  inputRef: RefObject<HTMLInputElement | null>;
   /**
    * Whether the dropdown is currently visible
    */

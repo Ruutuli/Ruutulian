@@ -65,7 +65,7 @@ export function NavigationProgress() {
   }, [])
 
   // Start loading progress animation (shared function)
-  const startLoadingRef = useRef<() => void>()
+  const startLoadingRef = useRef<() => void>(undefined)
   startLoadingRef.current = () => {
     if (isNavigatingRef.current) return // Already loading
     

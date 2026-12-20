@@ -38,7 +38,7 @@ const worldLoreSchema = z.object({
   description_markdown: z.string().optional(),
   banner_image_url: optionalUrl,
   world_fields: z.any().optional(),
-  modular_fields: z.record(z.any()).optional(),
+  modular_fields: z.record(z.string(), z.any()).optional(),
   related_ocs: z.array(z.object({
     oc_id: z.string().uuid(),
     role: z.string().optional(),
@@ -64,7 +64,7 @@ export function WorldLoreForm({ lore, worldId }: WorldLoreFormProps) {
     lore?.world_fields?.field_sets || []
   );
 
-  const methods = useForm<WorldLoreFormData>({
+  const methods = useForm<z.input<typeof worldLoreSchema>, unknown, WorldLoreFormData>({
     resolver: zodResolver(worldLoreSchema),
     defaultValues: lore ? {
       world_id: lore.world_id,

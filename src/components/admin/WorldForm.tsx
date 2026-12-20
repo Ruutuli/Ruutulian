@@ -312,7 +312,7 @@ export function WorldForm({ world }: WorldFormProps) {
     return world;
   }, [world, storyData]);
 
-  const methods = useForm<WorldFormData>({
+  const methods = useForm<z.input<typeof worldSchema>, unknown, WorldFormData>({
     resolver: zodResolver(worldSchema),
     defaultValues: mergedWorldData ? {
       name: mergedWorldData.name || '',

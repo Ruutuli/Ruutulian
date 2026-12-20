@@ -5,7 +5,7 @@ import { z } from 'zod';
  * Used for fields that should be optional and treat empty strings as undefined.
  */
 export const optionalString = z.preprocess(
-  (val) => (val === '' || val === null ? undefined : val),
+  (val: string | null | undefined) => (val === '' || val === null ? undefined : val),
   z.string().optional()
 );
 
@@ -14,7 +14,7 @@ export const optionalString = z.preprocess(
  * Used for foreign key fields that can be null (e.g., story_alias_id).
  */
 export const optionalUuid = z.preprocess(
-  (val) => (val === '' || val === null ? null : val),
+  (val: string | null | undefined) => (val === '' || val === null ? null : val),
   z.string().uuid().nullable().optional()
 );
 

@@ -30,9 +30,9 @@ export function NumberedPagination({
   if (totalPages <= 1) return null;
 
   const linkCls =
-    'inline-flex items-center justify-center min-w-[2.25rem] h-9 px-3 rounded-lg text-sm font-medium border border-gray-600/80 bg-gray-800/60 text-gray-200 hover:bg-gray-700/80 hover:border-gray-500 transition-colors';
+    'inline-flex items-center justify-center min-w-9 h-9 px-3 rounded-lg text-sm font-medium border border-gray-600/80 bg-gray-800/60 text-gray-200 hover:bg-gray-700/80 hover:border-gray-500 transition-colors';
   const activeCls =
-    'inline-flex items-center justify-center min-w-[2.25rem] h-9 px-3 rounded-lg text-sm font-medium border border-purple-500/60 bg-purple-950/50 text-purple-100';
+    'inline-flex items-center justify-center min-w-9 h-9 px-3 rounded-lg text-sm font-medium border border-purple-500/60 bg-purple-950/50 text-purple-100';
   const disabledCls =
     'inline-flex items-center justify-center h-9 px-3 rounded-lg text-sm text-gray-600 border border-transparent cursor-not-allowed';
 

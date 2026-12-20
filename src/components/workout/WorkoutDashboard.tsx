@@ -189,7 +189,7 @@ export function WorkoutDashboard() {
 
   return (
     <div className="space-y-6 sm:space-y-8">
-      <div className="sticky top-0 z-20 -mx-4 px-4 py-3 bg-gray-900/95 backdrop-blur-sm border-b border-gray-800 sm:static sm:mx-0 sm:px-0 sm:py-0 sm:bg-transparent sm:border-0 sm:backdrop-blur-none">
+      <div className="sticky top-0 z-20 -mx-4 px-4 py-3 bg-gray-900/95 backdrop-blur-xs border-b border-gray-800 sm:static sm:mx-0 sm:px-0 sm:py-0 sm:bg-transparent sm:border-0 sm:backdrop-blur-none">
         <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-1 -mb-1">
           {TABS.map((tab) => (
             <button
@@ -403,7 +403,7 @@ export function WorkoutDashboard() {
                   .map((exercise) => (
                     <div key={exercise.id} className="wiki-card p-4 flex gap-4">
                       <div
-                        className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold"
+                        className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold"
                         style={{ backgroundColor: `${CATEGORY_COLORS.core}33`, color: CATEGORY_COLORS.core }}
                       >
                         {exercise.circuitOrder}
@@ -545,7 +545,7 @@ export function WorkoutDashboard() {
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                          <span className="text-gray-200 font-medium break-words">{log.exerciseName}</span>
+                          <span className="text-gray-200 font-medium wrap-break-word">{log.exerciseName}</span>
                           <span
                             className="text-xs px-2 py-0.5 rounded-full shrink-0"
                             style={{
@@ -556,7 +556,7 @@ export function WorkoutDashboard() {
                             {CATEGORY_LABELS[log.category]}
                           </span>
                         </div>
-                        {log.notes && <p className="text-xs text-gray-500 mt-1 break-words">{log.notes}</p>}
+                        {log.notes && <p className="text-xs text-gray-500 mt-1 wrap-break-word">{log.notes}</p>}
                       </div>
                       <div className="text-sm text-gray-200 font-medium sm:text-right shrink-0">
                         {formatLogSummary(log)}
@@ -676,7 +676,7 @@ function WeightMobileCard({ entry }: { entry: ReturnType<typeof getLatestLogs>[n
     <div className="wiki-card p-4 space-y-2">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h4 className="text-gray-200 font-medium break-words">{entry.exerciseName}</h4>
+          <h4 className="text-gray-200 font-medium wrap-break-word">{entry.exerciseName}</h4>
           {routine?.location === 'home' && <span className="text-xs text-gray-500">Home</span>}
         </div>
         <div className="text-right shrink-0">
@@ -855,7 +855,7 @@ function RoutineCard({
     <div className={`wiki-card p-4 ${exercise.category === 'cardio' ? 'border border-red-500/20' : ''}`}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <h4 className="text-gray-200 font-semibold break-words">{exercise.name}</h4>
+          <h4 className="text-gray-200 font-semibold wrap-break-word">{exercise.name}</h4>
           {exercise.location === 'home' && (
             <span className="text-xs text-gray-500">Home</span>
           )}
@@ -887,13 +887,13 @@ function LatestSession({ logs, date }: { logs: WorkoutLogEntry[]; date: string }
   return (
     <div className="wiki-card p-4 sm:p-5">
       <h3 className="text-base sm:text-lg font-semibold text-gray-200 mb-1">{formatLongDate(date)}</h3>
-      <p className="text-sm text-gray-500 mb-4 break-words">
+      <p className="text-sm text-gray-500 mb-4 wrap-break-word">
         {logs.length} exercises · {categories.map((category) => CATEGORY_LABELS[category]).join(', ')}
       </p>
       <div className="grid grid-cols-1 gap-3">
         {logs.map((log) => (
           <div key={log.id} className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-center py-2 px-3 bg-gray-800/50 rounded-lg">
-            <span className="text-gray-300 text-sm break-words min-w-0">
+            <span className="text-gray-300 text-sm wrap-break-word min-w-0">
               {log.exerciseName}
             </span>
             <span className="text-gray-200 text-sm font-medium sm:text-right shrink-0">{formatLogSummary(log)}</span>

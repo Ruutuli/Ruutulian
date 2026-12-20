@@ -83,7 +83,7 @@ export function NavigationClient({ isAuthenticated, galleryEnabled }: Navigation
             <Link
               href="/"
               prefetch={true}
-              className="text-lg sm:text-xl md:text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent flex-shrink-0"
+              className="text-lg sm:text-xl md:text-2xl font-bold bg-linear-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent shrink-0"
               onClick={closeMenu}
             >
               <SiteName />
@@ -115,7 +115,7 @@ export function NavigationClient({ isAuthenticated, galleryEnabled }: Navigation
             <button
               type="button"
               onClick={toggleMenu}
-              className="md:hidden p-2 text-gray-300 hover:text-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-400 rounded-lg"
+              className="md:hidden p-2 text-gray-300 hover:text-purple-400 focus:outline-hidden focus:ring-2 focus:ring-purple-400 rounded-lg"
               aria-label="Toggle mobile menu"
               aria-expanded={isMobileMenuOpen}
             >
@@ -131,7 +131,7 @@ export function NavigationClient({ isAuthenticated, galleryEnabled }: Navigation
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-[100] md:hidden">
+        <div className="fixed inset-0 z-100 md:hidden">
           {/* Backdrop */}
           <div
             className="absolute inset-0 bg-black/70 fade-in"

@@ -115,9 +115,9 @@ export function TimelineEvent({ event, isLast }: TimelineEventProps) {
   return (
     <div className="relative flex items-center gap-6 pb-12 last:pb-0">
       {/* Timeline column - fixed width, contains only the dot */}
-      <div className="flex-shrink-0 flex items-center justify-center w-12 md:w-16">
+      <div className="shrink-0 flex items-center justify-center w-12 md:w-16">
         {/* Timeline dot - vertically centered with event card */}
-        <div className={`relative z-20 w-5 h-5 md:w-6 md:h-6 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 border-2 border-gray-800 shadow-lg shadow-purple-500/50 flex items-center justify-center transition-all duration-300 hover:scale-110 ${
+        <div className={`relative z-20 w-5 h-5 md:w-6 md:h-6 rounded-full bg-linear-to-br from-purple-500 to-purple-600 border-2 border-gray-800 shadow-lg shadow-purple-500/50 flex items-center justify-center transition-all duration-300 hover:scale-110 ${
           event.is_key_event 
             ? 'ring-2 ring-yellow-400/50 ring-offset-2 ring-offset-gray-900 shadow-[0_0_12px_rgba(250,204,21,0.5)]' 
             : 'hover:shadow-purple-500/70'
@@ -161,7 +161,7 @@ export function TimelineEvent({ event, isLast }: TimelineEventProps) {
                 </span>
               )}
               {displayYear && (
-                <span className="flex-shrink-0 text-sm font-semibold text-purple-300 tabular-nums">
+                <span className="shrink-0 text-sm font-semibold text-purple-300 tabular-nums">
                   {displayYear}
                 </span>
               )}
@@ -174,7 +174,7 @@ export function TimelineEvent({ event, isLast }: TimelineEventProps) {
                 {event.title}
               </h3>
               {event.is_key_event && (
-                <span className="px-3 py-1.5 bg-gradient-to-r from-yellow-600/40 to-yellow-500/30 text-yellow-300 rounded-lg text-xs font-bold uppercase tracking-wide border border-yellow-500/30 shadow-sm whitespace-nowrap">
+                <span className="px-3 py-1.5 bg-linear-to-r from-yellow-600/40 to-yellow-500/30 text-yellow-300 rounded-lg text-xs font-bold uppercase tracking-wide border border-yellow-500/30 shadow-xs whitespace-nowrap">
                   ⭐ Key Event
                 </span>
               )}

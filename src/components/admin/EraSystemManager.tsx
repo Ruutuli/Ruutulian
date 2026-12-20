@@ -164,7 +164,7 @@ export function EraSystemManager({ value, onChange, disabled }: EraSystemManager
               key={index}
               className="flex items-center gap-2 p-3 bg-gray-700/40 border border-gray-600/50 rounded-lg"
             >
-              <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-gray-600/50 rounded text-sm font-semibold text-gray-300">
+              <div className="shrink-0 w-8 h-8 flex items-center justify-center bg-gray-600/50 rounded-sm text-sm font-semibold text-gray-300">
                 {index + 1}
               </div>
               
@@ -260,7 +260,7 @@ export function EraSystemManager({ value, onChange, disabled }: EraSystemManager
                 </div>
               </div>
 
-              <div className="flex-shrink-0 flex gap-1">
+              <div className="shrink-0 flex gap-1">
                 <FormButton
                   type="button"
                   variant="secondary"

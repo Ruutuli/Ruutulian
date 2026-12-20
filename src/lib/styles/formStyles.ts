@@ -42,7 +42,7 @@ export const formStyles = {
   section: {
     bg: 'bg-gray-800/30',
     border: 'border border-gray-500/50',
-    headerBg: 'bg-gradient-to-r from-gray-700/80 to-gray-700/60',
+    headerBg: 'bg-linear-to-r from-gray-700/80 to-gray-700/60',
     headerHover: 'hover:from-gray-700 hover:to-gray-600/80',
     headerBorder: 'border-b border-gray-600/50',
     contentBg: 'bg-gray-800/20',

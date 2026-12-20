@@ -30,14 +30,14 @@ export function SimpleOCCard({ oc }: SimpleOCCardProps) {
         style={themeStyles}
       >
         {isLoading && (
-          <div className="absolute inset-0 bg-black/60 z-10 flex items-center justify-center backdrop-blur-sm">
+          <div className="absolute inset-0 bg-black/60 z-10 flex items-center justify-center backdrop-blur-xs">
             <div className="flex flex-col items-center gap-3">
               <div className="w-8 h-8 border-4 border-purple-400 border-t-transparent rounded-full animate-spin"></div>
               <span className="text-white text-sm font-medium">Loading...</span>
             </div>
           </div>
         )}
-        <div className="relative h-48 w-full overflow-hidden bg-gray-900 flex-shrink-0">
+        <div className="relative h-48 w-full overflow-hidden bg-gray-900 shrink-0">
           {oc.image_url ? (
             <div className="relative w-full h-full flex items-center justify-center">
               <NsfwGoogleDriveImage
@@ -50,13 +50,13 @@ export function SimpleOCCard({ oc }: SimpleOCCardProps) {
               />
             </div>
           ) : (
-            <div className="w-full h-full bg-gradient-to-br from-gray-700 to-gray-800 flex items-center justify-center">
+            <div className="w-full h-full bg-linear-to-br from-gray-700 to-gray-800 flex items-center justify-center">
               <span className="text-gray-500 text-2xl">?</span>
             </div>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-transparent pointer-events-none" />
         </div>
-        <div className="p-4 flex items-center justify-center flex-grow">
+        <div className="p-4 flex items-center justify-center grow">
           <h3 className="text-lg font-bold text-gray-100 text-center">{oc.name}</h3>
         </div>
       </div>

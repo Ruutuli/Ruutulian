@@ -48,7 +48,7 @@ export function CategorySelector({ value, onChange }: CategorySelectorProps) {
                   key={category}
                   type="button"
                   onClick={() => toggleCategory(category)}
-                  className={`px-3 py-1 rounded text-sm font-medium transition-colors ${getCategoryButtonColorClasses(category, isSelected)}`}
+                  className={`px-3 py-1 rounded-sm text-sm font-medium transition-colors ${getCategoryButtonColorClasses(category, isSelected)}`}
                 >
                   {category}
                 </button>
@@ -70,12 +70,12 @@ export function CategorySelector({ value, onChange }: CategorySelectorProps) {
               }
             }}
             placeholder="Add custom category..."
-            className="flex-1 px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+            className="flex-1 px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
           />
           <button
             type="button"
             onClick={addCustomCategory}
-            className="px-4 py-2 bg-gray-700 text-gray-300 rounded hover:bg-gray-600 transition-colors"
+            className="px-4 py-2 bg-gray-700 text-gray-300 rounded-sm hover:bg-gray-600 transition-colors"
           >
             Add
           </button>

@@ -21,7 +21,7 @@ function ToolCard({ href, title, description, icon, iconColor, bgGradient }: Too
           {title}
         </h3>
       </div>
-      <p className="text-gray-400 text-sm leading-relaxed flex-grow">
+      <p className="text-gray-400 text-sm leading-relaxed grow">
         {description}
       </p>
     </div>

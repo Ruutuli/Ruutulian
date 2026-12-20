@@ -35,7 +35,7 @@ export function BrainstormResources({ categories }: BrainstormResourcesProps) {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder={`Search ${selectedCategory?.label.toLowerCase() ?? 'options'}...`}
-              className="w-full pl-10 pr-4 py-2.5 bg-gray-800/80 border border-gray-600 rounded-lg text-gray-200 placeholder:text-gray-500 focus:outline-none focus:border-purple-500 transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 bg-gray-800/80 border border-gray-600 rounded-lg text-gray-200 placeholder:text-gray-500 focus:outline-hidden focus:border-purple-500 transition-colors"
             />
           </div>
           <p className="text-sm text-gray-400 whitespace-nowrap">
@@ -98,7 +98,7 @@ export function BrainstormResources({ categories }: BrainstormResourcesProps) {
             </div>
 
             {filteredItems.length > 0 ? (
-              <ul className="columns-1 sm:columns-2 xl:columns-3 gap-x-8 [column-fill:_balance]">
+              <ul className="columns-1 sm:columns-2 xl:columns-3 gap-x-8 [column-fill:balance]">
                 {filteredItems.map((item) => (
                   <li
                     key={item}

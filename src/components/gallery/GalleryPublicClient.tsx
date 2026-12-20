@@ -107,20 +107,20 @@ export function GalleryPublicClient({
 
   const lightbox = activeItem && (
     <div
-      className="fixed inset-0 z-[9999] bg-black/95 flex items-center justify-center p-4"
+      className="fixed inset-0 z-9999 bg-black/95 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-label={activeItem.title || 'Artwork'}
       onClick={closeLightbox}
     >
       {items.length > 1 && (
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 text-white z-10 bg-black/60 backdrop-blur-sm rounded-full px-4 py-2 text-sm font-medium tabular-nums">
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 text-white z-10 bg-black/60 backdrop-blur-xs rounded-full px-4 py-2 text-sm font-medium tabular-nums">
           {lightboxIndex! + 1} / {items.length}
         </div>
       )}
       <button
         type="button"
-        className="absolute top-4 right-4 text-white hover:text-gray-200 z-10 bg-black/60 backdrop-blur-sm rounded-full p-2.5 hover:bg-black/80 transition-colors"
+        className="absolute top-4 right-4 text-white hover:text-gray-200 z-10 bg-black/60 backdrop-blur-xs rounded-full p-2.5 hover:bg-black/80 transition-colors"
         onClick={(e) => {
           e.stopPropagation();
           closeLightbox();
@@ -133,7 +133,7 @@ export function GalleryPublicClient({
         <>
           <button
             type="button"
-            className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-white z-10 bg-black/60 backdrop-blur-sm rounded-full p-3 hover:bg-black/80 transition-colors"
+            className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-white z-10 bg-black/60 backdrop-blur-xs rounded-full p-3 hover:bg-black/80 transition-colors"
             onClick={(e) => {
               e.stopPropagation();
               goPrev();
@@ -144,7 +144,7 @@ export function GalleryPublicClient({
           </button>
           <button
             type="button"
-            className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-white z-10 bg-black/60 backdrop-blur-sm rounded-full p-3 hover:bg-black/80 transition-colors"
+            className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-white z-10 bg-black/60 backdrop-blur-xs rounded-full p-3 hover:bg-black/80 transition-colors"
             onClick={(e) => {
               e.stopPropagation();
               goNext();
@@ -273,7 +273,7 @@ function GalleryLayoutToggle({
       onClick={() => onLayoutChange(mode)}
       className={`p-2 rounded transition-colors ${
         layout === mode
-          ? 'bg-purple-600 text-white shadow-sm'
+          ? 'bg-purple-600 text-white shadow-xs'
           : 'bg-gray-800/80 text-gray-400 hover:bg-gray-700 hover:text-gray-200 border border-gray-600/60'
       }`}
       title={label}

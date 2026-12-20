@@ -208,7 +208,7 @@ export function TableOfContents({ oc, storySnippets, hasGallery }: TableOfConten
                       `}
                       suppressHydrationWarning
                     >
-                      <i className={`${section.icon} text-xs w-4 flex-shrink-0 ${activeSection === section.id ? 'text-purple-400' : 'text-gray-500'}`} suppressHydrationWarning></i>
+                      <i className={`${section.icon} text-xs w-4 shrink-0 ${activeSection === section.id ? 'text-purple-400' : 'text-gray-500'}`} suppressHydrationWarning></i>
                       <span>{section.title}</span>
                     </a>
                   </li>

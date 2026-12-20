@@ -107,7 +107,7 @@ export function DevelopmentLogFormSection({ ocId }: DevelopmentLogFormSectionPro
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="px-2 py-1 rounded text-xs font-medium bg-purple-600/20 text-purple-300 border border-purple-500/30">
+                      <span className="px-2 py-1 rounded-sm text-xs font-medium bg-purple-600/20 text-purple-300 border border-purple-500/30">
                         {changeTypes.find(t => t.value === entry.change_type)?.label || entry.change_type}
                       </span>
                       <span className="text-xs text-gray-400">

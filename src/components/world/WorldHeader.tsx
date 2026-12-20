@@ -23,17 +23,17 @@ export function WorldHeader({ world }: WorldHeaderProps) {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-transparent" />
       </div>
       <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
         <div className="flex items-center gap-4 mb-4">
-          <div className="relative w-16 h-16 md:w-20 md:h-20 flex-shrink-0">
+          <div className="relative w-16 h-16 md:w-20 md:h-20 shrink-0">
             <ProxiedNextImage
               src={world.icon_url}
               alt={world.name}
               fill
               sizes="(max-width: 768px) 64px, 80px"
-              className="object-contain rounded-lg bg-white/20 backdrop-blur-sm p-1"
+              className="object-contain rounded-lg bg-white/20 backdrop-blur-xs p-1"
             />
           </div>
           <div>

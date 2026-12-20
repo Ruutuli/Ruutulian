@@ -56,10 +56,10 @@ export function WritingPromptResponses({ responses, showTitle = true }: WritingP
           return (
             <div
               key={response.id}
-              className="border-l-4 border-purple-400 pl-5 py-4 bg-gradient-to-r from-gray-800/30 to-transparent hover:from-gray-800/50 transition-colors rounded-r-lg"
+              className="border-l-4 border-purple-400 pl-5 py-4 bg-linear-to-r from-gray-800/30 to-transparent hover:from-gray-800/50 transition-colors rounded-r-lg"
             >
               <div className="mb-3 flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-2 px-3 py-1 bg-gradient-to-r from-purple-600/30 to-pink-600/30 border border-purple-500/40 rounded-lg">
+                <span className="inline-flex items-center gap-2 px-3 py-1 bg-linear-to-r from-purple-600/30 to-pink-600/30 border border-purple-500/40 rounded-lg">
                   <i className="fas fa-tag text-purple-400 text-xs"></i>
                   <span className="text-purple-300 font-semibold text-xs uppercase tracking-wider">
                     {response.category}
@@ -79,7 +79,7 @@ export function WritingPromptResponses({ responses, showTitle = true }: WritingP
                 )}
               </div>
               
-              <div className="mb-4 p-4 bg-gradient-to-br from-gray-900/60 to-gray-800/40 rounded-lg border border-gray-700/50">
+              <div className="mb-4 p-4 bg-linear-to-br from-gray-900/60 to-gray-800/40 rounded-lg border border-gray-700/50">
                 <div className="text-gray-400 text-sm font-semibold uppercase tracking-wider mb-2 flex items-center gap-2">
                   <i className="fas fa-quote-left text-purple-400 text-xs"></i>
                   Prompt

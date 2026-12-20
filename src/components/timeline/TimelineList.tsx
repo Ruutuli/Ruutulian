@@ -82,7 +82,7 @@ export function TimelineList({ timelines }: TimelineListProps) {
               }}
             >
               {/* World logo on the card */}
-              <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-xl overflow-hidden border border-gray-600/50 bg-gray-700/50 flex-shrink-0">
+              <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-xl overflow-hidden border border-gray-600/50 bg-gray-700/50 shrink-0">
                 {worldIconSrc ? (
                   <Image
                     src={worldIconSrc}
@@ -106,7 +106,7 @@ export function TimelineList({ timelines }: TimelineListProps) {
                   </h3>
                   {isFeatured && (
                     <span 
-                      className="px-2 py-0.5 text-xs font-semibold rounded-full text-white flex-shrink-0"
+                      className="px-2 py-0.5 text-xs font-semibold rounded-full text-white shrink-0"
                       style={{ backgroundColor: primaryColor }}
                     >
                       Featured
@@ -155,7 +155,7 @@ export function TimelineList({ timelines }: TimelineListProps) {
               </div>
 
               <div 
-                className="flex-shrink-0 self-center text-gray-500 transition-colors group-hover:text-opacity-100"
+                className="shrink-0 self-center text-gray-500 transition-colors group-hover:text-opacity-100"
                 style={{ 
                   color: 'rgb(156 163 175)',
                 }}

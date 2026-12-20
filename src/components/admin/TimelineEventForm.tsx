@@ -339,14 +339,14 @@ function CharacterAutocompleteInput({
         }}
         disabled={disabled}
         placeholder={placeholder || 'Select character or type custom name...'}
-        className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 disabled:opacity-50 transition-all"
+        className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 disabled:opacity-50 transition-all"
         autoComplete="off"
       />
       
       {showSuggestions && (filteredSuggestions.length > 0 || (inputValue.trim() && !exactMatch)) && (
         <ul
           ref={suggestionsRef}
-          className={`absolute z-[99999] w-full max-h-60 overflow-auto bg-gray-800 border border-gray-600 rounded-lg shadow-lg ${
+          className={`absolute z-99999 w-full max-h-60 overflow-auto bg-gray-800 border border-gray-600 rounded-lg shadow-lg ${
             showAbove ? 'bottom-full mb-1' : 'top-full mt-1'
           }`}
         >
@@ -1108,7 +1108,7 @@ export function TimelineEventForm({ event, worldId, lockWorld = false, timelineE
               return (
                 <label
                   key={timeline.id}
-                  className="flex items-center gap-2 p-2 bg-gray-800/50 border border-gray-700 rounded hover:bg-gray-800 cursor-pointer"
+                  className="flex items-center gap-2 p-2 bg-gray-800/50 border border-gray-700 rounded-sm hover:bg-gray-800 cursor-pointer"
                 >
                   <input
                     type="checkbox"
@@ -1122,7 +1122,7 @@ export function TimelineEventForm({ event, worldId, lockWorld = false, timelineE
                       }
                     }}
                     disabled={isSubmitting}
-                    className="w-4 h-4 text-purple-600 bg-gray-800 border-gray-700 rounded focus:ring-purple-500"
+                    className="w-4 h-4 text-purple-600 bg-gray-800 border-gray-700 rounded-sm focus:ring-purple-500"
                   />
                   <span className="text-gray-200">{timeline.name}</span>
                 </label>
@@ -1236,7 +1236,7 @@ export function TimelineEventForm({ event, worldId, lockWorld = false, timelineE
         <input
           {...register('is_key_event')}
           type="checkbox"
-          className="w-4 h-4 text-purple-600 bg-gray-800 border-gray-700 rounded focus:ring-purple-500"
+          className="w-4 h-4 text-purple-600 bg-gray-800 border-gray-700 rounded-sm focus:ring-purple-500"
         />
         <label className="text-sm font-medium text-gray-300">
           Key Event
@@ -1252,7 +1252,7 @@ export function TimelineEventForm({ event, worldId, lockWorld = false, timelineE
             <button
               type="button"
               onClick={relatedCharacters.addItem}
-              className="px-4 py-2 text-sm bg-pink-600 text-white rounded-lg hover:bg-pink-700 transition-colors font-medium shadow-sm"
+              className="px-4 py-2 text-sm bg-pink-600 text-white rounded-lg hover:bg-pink-700 transition-colors font-medium shadow-xs"
             >
               <i className="fas fa-plus mr-1.5" aria-hidden="true"></i>
               Add Character
@@ -1408,7 +1408,7 @@ export function TimelineEventForm({ event, worldId, lockWorld = false, timelineE
                           }
                         }}
                         placeholder={calculatedAge !== null ? String(calculatedAge) : 'Age'}
-                        className="w-full px-2 py-2 bg-gray-900/60 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-center"
+                        className="w-full px-2 py-2 bg-gray-900/60 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-center"
                         title={calculatedAge !== null && char.age === null ? `Auto-calculated: ${calculatedAge}` : 'Enter age manually'}
                       />
                     </div>
@@ -1421,14 +1421,14 @@ export function TimelineEventForm({ event, worldId, lockWorld = false, timelineE
                         value={char.role || ''}
                         onChange={(e) => relatedCharacters.updateItemField(index, 'role', e.target.value)}
                         placeholder="Role"
-                        className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                        className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
                       />
                     </div>
                     <div className="flex items-end pt-6 sm:pt-0 w-full sm:w-auto shrink-0">
                       <button
                         type="button"
                         onClick={() => relatedCharacters.removeItem(index)}
-                        className="w-full sm:w-auto px-4 py-2 bg-red-600/80 text-white rounded-lg hover:bg-red-600 transition-colors font-medium text-sm shadow-sm whitespace-nowrap"
+                        className="w-full sm:w-auto px-4 py-2 bg-red-600/80 text-white rounded-lg hover:bg-red-600 transition-colors font-medium text-sm shadow-xs whitespace-nowrap"
                         title="Remove this character"
                       >
                         <i className="fas fa-trash mr-1.5" aria-hidden="true"></i>

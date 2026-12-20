@@ -35,7 +35,7 @@ export function LoreDetail({ lore }: LoreDetailProps) {
       {/* Header */}
       <div className="wiki-card p-6" style={themeStyles}>
         <div className="flex items-center gap-3 mb-2 flex-wrap">
-          <span className="px-3 py-1 text-sm font-medium bg-purple-600/80 text-white rounded">
+          <span className="px-3 py-1 text-sm font-medium bg-purple-600/80 text-white rounded-sm">
             {lore.lore_type}
           </span>
           {lore.world && (

@@ -35,7 +35,7 @@ export function WorldStorySelector({ storyAliases, currentStorySlug }: WorldStor
         id="story-selector"
         value={currentStorySlug || ''}
         onChange={handleChange}
-        className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+        className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded-sm text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
       >
         <option value="">Base World (Default)</option>
         {storyAliases.map((alias) => (

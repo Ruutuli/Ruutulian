@@ -35,7 +35,7 @@ const backgroundTemplates = [
     'Raised in a strict religious community that feared their abilities',
     'Orphaned young and survived by learning to rely only on themselves',
     'Raised in a border town constantly threatened by war',
-    'Grew up in the shadow of a legendary hero they could never match',
+    'Grew up in the shadow-sm of a legendary hero they could never match',
     'Raised by non-humans and struggles to understand their own kind',
     'Grew up sheltered, unaware of how dangerous the world truly is',
     'Raised in poverty but rich in stories, myths, and old traditions',
@@ -221,7 +221,7 @@ function filterEthnicities(ethnicities: string[], species?: string): string[] {
     'ancient', 'noble', 'common', 'royal', 'tribal', 'nomadic',
     'mountain', 'forest', 'desert', 'coastal', 'plains', 'urban',
     'northern', 'southern', 'eastern', 'western', 'high', 'low',
-    'dark', 'light', 'shadow', 'crystal', 'elemental', 'arcane'
+    'dark', 'light', 'shadow-sm', 'crystal', 'elemental', 'arcane'
   ];
   
   return ethnicities.filter(eth => {
@@ -592,16 +592,16 @@ export function CharacterGenerator({ className = '' }: { className?: string }) {
       {/* Header Card with Enhanced Styling */}
       <div className="wiki-card p-4 md:p-6 relative overflow-hidden">
         {/* Subtle gradient background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/10 via-transparent to-pink-900/10 pointer-events-none"></div>
+        <div className="absolute inset-0 bg-linear-to-br from-purple-900/10 via-transparent to-pink-900/10 pointer-events-none"></div>
         <div className="relative z-10">
           <h2 className="text-2xl md:text-3xl font-bold mb-3 flex items-center gap-2">
             <span className="relative">
-              <i className="fas fa-dice text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 text-3xl animate-pulse"></i>
-              <span className="absolute inset-0 text-purple-400 blur-sm opacity-50">
+              <i className="fas fa-dice text-transparent bg-clip-text bg-linear-to-r from-purple-400 via-pink-400 to-purple-400 text-3xl animate-pulse"></i>
+              <span className="absolute inset-0 text-purple-400 blur-xs opacity-50">
                 <i className="fas fa-dice text-3xl"></i>
               </span>
             </span>
-            <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-purple-400 via-pink-400 to-purple-400 bg-clip-text text-transparent">
               Character Generator
             </span>
           </h2>
@@ -611,10 +611,10 @@ export function CharacterGenerator({ className = '' }: { className?: string }) {
           <button
             onClick={generate}
             disabled={loading || isAnyLoading}
-            className="group relative w-full md:w-auto px-6 py-3 bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 text-white rounded-lg font-bold text-base shadow-lg shadow-purple-500/25 hover:shadow-xl hover:shadow-purple-500/40 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-105 active:scale-95 overflow-hidden"
+            className="group relative w-full md:w-auto px-6 py-3 bg-linear-to-r from-purple-600 via-pink-600 to-purple-600 text-white rounded-lg font-bold text-base shadow-lg shadow-purple-500/25 hover:shadow-xl hover:shadow-purple-500/40 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-105 active:scale-95 overflow-hidden"
           >
             {/* Shimmer effect */}
-            <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></span>
+            <span className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></span>
             <span className="relative flex items-center gap-2">
               {loading || isAnyLoading ? (
                 <>
@@ -633,7 +633,7 @@ export function CharacterGenerator({ className = '' }: { className?: string }) {
       </div>
 
       {generated && (
-        <div className="wiki-card p-4 md:p-6 border-l-4 border-purple-400 bg-gradient-to-br from-purple-500/10 via-pink-500/5 to-purple-500/10 relative overflow-hidden animate-[fadeIn_0.6s_ease-in-out]">
+        <div className="wiki-card p-4 md:p-6 border-l-4 border-purple-400 bg-linear-to-br from-purple-500/10 via-pink-500/5 to-purple-500/10 relative overflow-hidden fade-in">
           {/* Animated background glow */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/5 rounded-full blur-3xl animate-pulse"></div>
           <div className="absolute bottom-0 left-0 w-64 h-64 bg-pink-500/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
@@ -646,7 +646,7 @@ export function CharacterGenerator({ className = '' }: { className?: string }) {
                   <i className="fas fa-user-circle text-2xl"></i>
                 </span>
               </span>
-              <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
                 Generated Character
               </span>
             </h3>
@@ -865,7 +865,7 @@ export function CharacterGenerator({ className = '' }: { className?: string }) {
         <div className="wiki-card p-4 md:p-6">
           <h3 className="text-lg md:text-xl font-bold text-gray-100 mb-4 flex items-center gap-2">
             <i className="fas fa-history text-purple-400"></i>
-            <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
               Recent Generations
             </span>
           </h3>
@@ -873,7 +873,7 @@ export function CharacterGenerator({ className = '' }: { className?: string }) {
             {history.map((char, index) => (
               <div
                 key={index}
-                className="group p-3 bg-gradient-to-r from-gray-800/50 to-gray-800/30 rounded-lg border border-gray-700/50 hover:border-purple-500/50 hover:from-gray-800/70 hover:to-gray-800/50 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/10 hover:scale-[1.01]"
+                className="group p-3 bg-linear-to-r from-gray-800/50 to-gray-800/30 rounded-lg border border-gray-700/50 hover:border-purple-500/50 hover:from-gray-800/70 hover:to-gray-800/50 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/10 hover:scale-[1.01]"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex-1">
@@ -886,7 +886,7 @@ export function CharacterGenerator({ className = '' }: { className?: string }) {
                   </div>
                   <button
                     onClick={() => setGenerated(char)}
-                    className="px-3 py-1.5 text-xs font-semibold bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white rounded-lg transition-all duration-200 hover:scale-105 active:scale-95 shadow-md shadow-purple-500/25 hover:shadow-lg hover:shadow-purple-500/40"
+                    className="px-3 py-1.5 text-xs font-semibold bg-linear-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white rounded-lg transition-all duration-200 hover:scale-105 active:scale-95 shadow-md shadow-purple-500/25 hover:shadow-lg hover:shadow-purple-500/40"
                   >
                     View
                   </button>

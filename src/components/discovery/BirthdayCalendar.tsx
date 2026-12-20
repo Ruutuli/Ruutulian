@@ -146,16 +146,16 @@ export function BirthdayCalendar({ ocs, className = '' }: BirthdayCalendarProps)
       const characters = getCharactersForDate(date);
       if (characters.length > 0) {
         return (
-          <div className="flex flex-wrap gap-1 justify-center items-center mt-1.5 flex-shrink-0">
+          <div className="flex flex-wrap gap-1 justify-center items-center mt-1.5 shrink-0">
             {characters.slice(0, 2).map((oc) => (
               <div
                 key={oc.id}
-                className="w-2 h-2 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 shadow-sm flex-shrink-0"
+                className="w-2 h-2 rounded-full bg-linear-to-br from-purple-400 to-pink-400 shadow-xs shrink-0"
                 title={oc.name}
               />
             ))}
             {characters.length > 2 && (
-              <div className="text-[10px] font-semibold text-purple-300 bg-purple-500/20 px-1.5 py-0.5 rounded flex-shrink-0">
+              <div className="text-[10px] font-semibold text-purple-300 bg-purple-500/20 px-1.5 py-0.5 rounded-sm shrink-0">
                 +{characters.length - 2}
               </div>
             )}
@@ -193,7 +193,7 @@ export function BirthdayCalendar({ ocs, className = '' }: BirthdayCalendarProps)
           </p>
         </div>
         
-        <div className="bg-gradient-to-br from-gray-800/50 to-gray-900/50 rounded-xl p-6 border border-gray-700/50">
+        <div className="bg-linear-to-br from-gray-800/50 to-gray-900/50 rounded-xl p-6 border border-gray-700/50">
           <Calendar
             onChange={(value) => setSelectedDate(value as Date)}
             value={selectedDate}
@@ -415,11 +415,11 @@ export function BirthdayCalendar({ ocs, className = '' }: BirthdayCalendarProps)
               <Link
                 key={oc.id}
                 href={`/ocs/${oc.slug}`}
-                className="group block p-4 bg-gradient-to-r from-gray-800/50 to-gray-800/30 rounded-lg hover:from-gray-700/50 hover:to-gray-700/30 transition-all border border-gray-700/50 hover:border-purple-500/50 hover:shadow-lg hover:shadow-purple-500/10"
+                className="group block p-4 bg-linear-to-r from-gray-800/50 to-gray-800/30 rounded-lg hover:from-gray-700/50 hover:to-gray-700/30 transition-all border border-gray-700/50 hover:border-purple-500/50 hover:shadow-lg hover:shadow-purple-500/10"
               >
                 <div className="flex items-center gap-4">
                   {oc.image_url && (
-                    <div className="relative w-14 h-14 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-purple-500/30">
+                    <div className="relative w-14 h-14 rounded-full overflow-hidden shrink-0 ring-2 ring-purple-500/30">
                       {oc.image_url.includes('drive.google.com') ? (
                         <img
                           src={oc.image_url}
@@ -444,7 +444,7 @@ export function BirthdayCalendar({ ocs, className = '' }: BirthdayCalendarProps)
                       </p>
                     )}
                   </div>
-                  <i className="fas fa-chevron-right text-gray-400 group-hover:text-purple-400 transition-colors flex-shrink-0" aria-hidden="true"></i>
+                  <i className="fas fa-chevron-right text-gray-400 group-hover:text-purple-400 transition-colors shrink-0" aria-hidden="true"></i>
                 </div>
               </Link>
             ))}

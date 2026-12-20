@@ -57,7 +57,7 @@ export function WorldLoreCard({ lore }: WorldLoreCardProps) {
   return (
     <div className="bg-gray-700/90 rounded-lg shadow-lg border border-gray-600/70 overflow-hidden hover:border-purple-500/50 transition-colors">
       {/* Banner Image */}
-      <div className="relative h-32 bg-gradient-to-br from-gray-800 to-gray-900 overflow-hidden">
+      <div className="relative h-32 bg-linear-to-br from-gray-800 to-gray-900 overflow-hidden">
         {lore.banner_image_url ? (
           lore.banner_image_url.includes('drive.google.com') ? (
             <GoogleDriveImage

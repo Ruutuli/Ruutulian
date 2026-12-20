@@ -30,14 +30,14 @@ export function SimpleWorldCard({ world }: SimpleWorldCardProps) {
         style={themeStyles}
       >
         {isLoading && (
-          <div className="absolute inset-0 bg-black/60 z-10 flex items-center justify-center backdrop-blur-sm">
+          <div className="absolute inset-0 bg-black/60 z-10 flex items-center justify-center backdrop-blur-xs">
             <div className="flex flex-col items-center gap-3">
               <div className="w-8 h-8 border-4 border-purple-400 border-t-transparent rounded-full animate-spin"></div>
               <span className="text-white text-sm font-medium">Loading...</span>
             </div>
           </div>
         )}
-        <div className="relative h-48 w-full overflow-hidden flex-shrink-0">
+        <div className="relative h-48 w-full overflow-hidden shrink-0">
           <ProxiedNextImage
             src={world.header_image_url}
             alt={world.name}
@@ -45,9 +45,9 @@ export function SimpleWorldCard({ world }: SimpleWorldCardProps) {
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-transparent" />
         </div>
-        <div className="p-4 flex items-center justify-center flex-grow">
+        <div className="p-4 flex items-center justify-center grow">
           <h3 className="text-lg font-bold text-gray-100 text-center">{world.name}</h3>
         </div>
       </div>

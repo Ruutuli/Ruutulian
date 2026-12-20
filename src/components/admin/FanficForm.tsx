@@ -534,7 +534,7 @@ export function FanficForm({ fanfic }: FanficFormProps) {
               {...register('is_public')}
               id="is_public"
               disabled={isSubmitting}
-              className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-purple-600 focus:ring-purple-500"
+              className="w-4 h-4 rounded-sm border-gray-600 bg-gray-700 text-purple-600 focus:ring-purple-500"
             />
             <FormLabel htmlFor="is_public">
               Make this fanfic public
@@ -573,7 +573,7 @@ export function FanficForm({ fanfic }: FanficFormProps) {
               const characterValue = watch(`characters.${index}` as any);
               
               return (
-                <div key={field.id} className="border border-gray-700 rounded p-4 space-y-3">
+                <div key={field.id} className="border border-gray-700 rounded-sm p-4 space-y-3">
                   <div>
                     <FormLabel htmlFor={`characters.${index}`}>
                       Character Name
@@ -649,7 +649,7 @@ export function FanficForm({ fanfic }: FanficFormProps) {
           </p>
           <div className="space-y-4">
             {relationshipFields.map((field, index) => (
-              <div key={field.id} className="border border-gray-700 rounded p-4 space-y-3">
+              <div key={field.id} className="border border-gray-700 rounded-sm p-4 space-y-3">
                 <div>
                   <FormLabel htmlFor={`relationships.${index}.relationship_text`} required>
                     Relationship/Pairing

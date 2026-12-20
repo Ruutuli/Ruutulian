@@ -88,7 +88,7 @@ export function DynamicField({ fieldDef, fieldPath, disabled = false, error }: D
             type="text"
             {...register(fieldPath)}
             disabled={disabled}
-            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
+            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
           />
           {fieldError && <p className="mt-1 text-sm text-red-400">{String(fieldError)}</p>}
         </div>
@@ -108,7 +108,7 @@ export function DynamicField({ fieldDef, fieldPath, disabled = false, error }: D
             type="number"
             {...register(fieldPath, { valueAsNumber: true })}
             disabled={disabled}
-            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
+            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
           />
           {fieldError && <p className="mt-1 text-sm text-red-400">{String(fieldError)}</p>}
         </div>
@@ -147,7 +147,7 @@ function DynamicFieldArray({ fieldDef, fieldPath, disabled = false, error }: Dyn
             <input
               {...register(`${fieldPath}.${index}`)}
               disabled={disabled}
-              className="flex-1 px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
+              className="flex-1 px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
             />
             <button
               type="button"

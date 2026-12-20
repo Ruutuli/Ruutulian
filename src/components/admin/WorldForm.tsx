@@ -674,7 +674,7 @@ export function WorldForm({ world }: WorldFormProps) {
         description="Basic identifying information about your world. Name, slug, and series type are required and cannot be changed after creation for canon worlds."
       >
         {selectedStoryAliasId && (
-          <div className="mb-4 p-3 bg-amber-900/20 border border-amber-700/50 rounded text-sm text-amber-300">
+          <div className="mb-4 p-3 bg-amber-900/20 border border-amber-700/50 rounded-sm text-sm text-amber-300">
             <strong>Note:</strong> Core identity fields (name, slug, colors, images) are shared across all story versions. 
             Only content fields below can be customized per story.
           </div>
@@ -1320,7 +1320,7 @@ export function WorldForm({ world }: WorldFormProps) {
             type="checkbox"
             {...register('is_public')}
             disabled={isSubmitting}
-            className="h-4 w-4 text-purple-500 focus:ring-purple-500 border-gray-500 rounded bg-gray-800/60 disabled:opacity-50 cursor-pointer"
+            className="h-4 w-4 text-purple-500 focus:ring-purple-500 border-gray-500 rounded-sm bg-gray-800/60 disabled:opacity-50 cursor-pointer"
           />
           <label className="ml-2 block text-sm text-gray-200">
             Public (visible to everyone)

@@ -115,7 +115,7 @@ export function TimelineEventsWithSearch({ events }: TimelineEventsWithSearchPro
               placeholder="Search events…"
               value={filters.search}
               onChange={(e) => setFilters((f) => ({ ...f, search: e.target.value }))}
-              className="w-full pl-11 pr-4 py-2.5 bg-gray-800/80 border border-gray-600/50 rounded-xl text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 text-sm"
+              className="w-full pl-11 pr-4 py-2.5 bg-gray-800/80 border border-gray-600/50 rounded-xl text-gray-100 placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 text-sm"
             />
           </div>
           <label className="inline-flex items-center gap-2 px-3 py-2.5 bg-gray-800/80 border border-gray-600/50 rounded-xl cursor-pointer hover:bg-gray-700/50 transition-colors">
@@ -123,7 +123,7 @@ export function TimelineEventsWithSearch({ events }: TimelineEventsWithSearchPro
               type="checkbox"
               checked={filters.keyEventOnly}
               onChange={(e) => setFilters((f) => ({ ...f, keyEventOnly: e.target.checked }))}
-              className="rounded border-gray-500 bg-gray-700 text-purple-500 focus:ring-purple-500/50"
+              className="rounded-sm border-gray-500 bg-gray-700 text-purple-500 focus:ring-purple-500/50"
             />
             <span className="text-sm text-gray-300">Key events only</span>
           </label>
@@ -131,7 +131,7 @@ export function TimelineEventsWithSearch({ events }: TimelineEventsWithSearchPro
             <select
               value={filters.category}
               onChange={(e) => setFilters((f) => ({ ...f, category: e.target.value }))}
-              className="px-3 py-2.5 bg-gray-800/80 border border-gray-600/50 rounded-xl text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50"
+              className="px-3 py-2.5 bg-gray-800/80 border border-gray-600/50 rounded-xl text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50"
               aria-label="Filter by category"
             >
               <option value="">All categories</option>
@@ -144,7 +144,7 @@ export function TimelineEventsWithSearch({ events }: TimelineEventsWithSearchPro
             <select
               value={filters.story}
               onChange={(e) => setFilters((f) => ({ ...f, story: e.target.value }))}
-              className="px-3 py-2.5 bg-gray-800/80 border border-gray-600/50 rounded-xl text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 min-w-[140px]"
+              className="px-3 py-2.5 bg-gray-800/80 border border-gray-600/50 rounded-xl text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 min-w-[140px]"
               aria-label="Filter by story"
             >
               <option value="">All stories</option>
@@ -189,11 +189,11 @@ export function TimelineEventsWithSearch({ events }: TimelineEventsWithSearchPro
       ) : (
         <div className="relative">
           <div
-            className="absolute top-0 bottom-0 w-1 bg-gradient-to-b from-purple-500 via-purple-400 to-purple-500 shadow-[0_0_8px_rgba(168,85,247,0.4)] z-10 md:hidden"
+            className="absolute top-0 bottom-0 w-1 bg-linear-to-b from-purple-500 via-purple-400 to-purple-500 shadow-[0_0_8px_rgba(168,85,247,0.4)] z-10 md:hidden"
             style={{ left: '1.375rem' }}
           />
           <div
-            className="hidden md:block absolute top-0 bottom-0 w-1 bg-gradient-to-b from-purple-500 via-purple-400 to-purple-500 shadow-[0_0_8px_rgba(168,85,247,0.4)] z-10"
+            className="hidden md:block absolute top-0 bottom-0 w-1 bg-linear-to-b from-purple-500 via-purple-400 to-purple-500 shadow-[0_0_8px_rgba(168,85,247,0.4)] z-10"
             style={{ left: '1.875rem' }}
           />
           {filtered.map((event: TimelineEventType, index: number) => (

@@ -115,7 +115,7 @@ function NavDropdown({
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full z-50 mt-2 min-w-[11rem] rounded-lg border border-gray-700 bg-gray-900 py-1 shadow-xl">
+        <div className="absolute right-0 top-full z-50 mt-2 min-w-44 rounded-lg border border-gray-700 bg-gray-900 py-1 shadow-xl">
           {group.links.map((link) => (
             <Link
               key={link.href}
@@ -185,7 +185,7 @@ export function AdminNav({ userEmail }: AdminNavProps) {
           <div className="flex justify-between items-center h-14 sm:h-16">
             <Link
               href="/admin"
-              className="text-lg sm:text-xl font-bold text-white flex-shrink-0"
+              className="text-lg sm:text-xl font-bold text-white shrink-0"
               onClick={closeMenu}
             >
               Admin Home
@@ -207,7 +207,7 @@ export function AdminNav({ userEmail }: AdminNavProps) {
                 <NavDropdown key={group.label} group={group} pathname={pathname} />
               ))}
               <div className="flex items-center gap-3 pl-4 lg:pl-5 border-l border-gray-700">
-                <span className="text-xs lg:text-sm text-gray-400 hidden lg:inline max-w-[12rem] truncate">
+                <span className="text-xs lg:text-sm text-gray-400 hidden lg:inline max-w-48 truncate">
                   {userEmail}
                 </span>
                 <SignOutButton />
@@ -218,7 +218,7 @@ export function AdminNav({ userEmail }: AdminNavProps) {
             <button
               type="button"
               onClick={toggleMenu}
-              className="md:hidden p-2 text-gray-300 hover:text-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-400 rounded-lg"
+              className="md:hidden p-2 text-gray-300 hover:text-purple-400 focus:outline-hidden focus:ring-2 focus:ring-purple-400 rounded-lg"
               aria-label="Toggle mobile menu"
               aria-expanded={isMobileMenuOpen}
             >
@@ -234,7 +234,7 @@ export function AdminNav({ userEmail }: AdminNavProps) {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-[100] md:hidden">
+        <div className="fixed inset-0 z-100 md:hidden">
           <div
             className="absolute inset-0 bg-black/70 fade-in"
             onClick={closeMenu}
@@ -292,7 +292,7 @@ export function AdminNav({ userEmail }: AdminNavProps) {
               <div className="pt-4 mt-2 border-t border-gray-700">
                 <div className="px-4 py-2">
                   <div className="text-xs text-gray-500 mb-1">Signed in as</div>
-                  <div className="text-sm text-gray-300 font-medium break-words">{userEmail}</div>
+                  <div className="text-sm text-gray-300 font-medium wrap-break-word">{userEmail}</div>
                 </div>
                 <div className="px-4 py-2">
                   <SignOutButton />

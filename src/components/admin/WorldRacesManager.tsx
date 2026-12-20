@@ -626,7 +626,7 @@ function RaceItem({
                 type="button"
                 onClick={onMoveUp}
                 disabled={!canMoveUp}
-                className="px-2 py-1 text-sm bg-gray-700 text-gray-300 rounded hover:bg-gray-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-2 py-1 text-sm bg-gray-700 text-gray-300 rounded-sm hover:bg-gray-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 title="Move up"
               >
                 ↑
@@ -635,7 +635,7 @@ function RaceItem({
                 type="button"
                 onClick={onMoveDown}
                 disabled={!canMoveDown}
-                className="px-2 py-1 text-sm bg-gray-700 text-gray-300 rounded hover:bg-gray-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-2 py-1 text-sm bg-gray-700 text-gray-300 rounded-sm hover:bg-gray-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 title="Move down"
               >
                 ↓
@@ -643,7 +643,7 @@ function RaceItem({
               <button
                 type="button"
                 onClick={onEdit}
-                className="px-3 py-1 text-sm bg-gray-700 text-gray-300 rounded hover:bg-gray-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-3 py-1 text-sm bg-gray-700 text-gray-300 rounded-sm hover:bg-gray-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 disabled={isDeleting}
               >
                 Edit
@@ -651,7 +651,7 @@ function RaceItem({
               <button
                 type="button"
                 onClick={onDelete}
-                className="px-3 py-1 text-sm bg-red-700 text-white rounded hover:bg-red-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-3 py-1 text-sm bg-red-700 text-white rounded-sm hover:bg-red-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 disabled={isDeleting}
               >
                 Delete
@@ -662,7 +662,7 @@ function RaceItem({
               <button
                 type="button"
                 onClick={onConfirmDelete}
-                className="px-3 py-1 text-sm bg-red-700 text-white rounded hover:bg-red-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-3 py-1 text-sm bg-red-700 text-white rounded-sm hover:bg-red-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 disabled={isDeleting}
               >
                 {isDeleting ? 'Deleting...' : 'Confirm Delete'}
@@ -670,7 +670,7 @@ function RaceItem({
               <button
                 type="button"
                 onClick={onCancelDelete}
-                className="px-3 py-1 text-sm bg-gray-700 text-gray-300 rounded hover:bg-gray-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-3 py-1 text-sm bg-gray-700 text-gray-300 rounded-sm hover:bg-gray-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 disabled={isDeleting}
               >
                 Cancel

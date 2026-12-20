@@ -251,7 +251,7 @@ export const FormAutocomplete = React.forwardRef<HTMLInputElement, FormAutocompl
       }
     }, [highlightedIndex]);
 
-    const baseClasses = 'w-full px-4 py-2.5 bg-gray-900/60 border border-gray-500/60 rounded-lg text-gray-50 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500/70 focus:border-purple-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed';
+    const baseClasses = 'w-full px-4 py-2.5 bg-gray-900/60 border border-gray-500/60 rounded-lg text-gray-50 placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-purple-500/70 focus:border-purple-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed';
 
     // Merge refs to track input element for positioning
     const setInputRefs = (node: HTMLInputElement | null) => {
@@ -292,7 +292,7 @@ export const FormAutocomplete = React.forwardRef<HTMLInputElement, FormAutocompl
         {showSuggestions && filteredSuggestions.length > 0 && (
           <ul
             ref={suggestionsRef}
-            className={`absolute z-[99999] w-full max-h-60 overflow-auto bg-gray-800 border border-gray-600 rounded-lg shadow-lg ${
+            className={`absolute z-99999 w-full max-h-60 overflow-auto bg-gray-800 border border-gray-600 rounded-lg shadow-lg ${
               showAbove ? 'bottom-full mb-1' : 'top-full mt-1'
             }`}
           >

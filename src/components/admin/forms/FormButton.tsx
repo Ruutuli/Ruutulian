@@ -19,9 +19,9 @@ export function FormButton({
   ...props
 }: FormButtonProps) {
   const variantClasses = {
-    primary: 'px-4 sm:px-6 py-2 sm:py-2.5 bg-purple-600 text-white rounded-lg hover:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium focus:outline-none focus:ring-2 focus:ring-purple-500/70 focus:ring-offset-2 focus:ring-offset-gray-900 shadow-md hover:shadow-lg text-sm sm:text-base',
-    secondary: 'px-4 sm:px-6 py-2 sm:py-2.5 bg-gray-700/80 text-gray-200 rounded-lg hover:bg-gray-600/80 disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium focus:outline-none focus:ring-2 focus:ring-gray-500/70 focus:ring-offset-2 focus:ring-offset-gray-900 text-sm sm:text-base',
-    danger: 'px-4 sm:px-6 py-2 sm:py-2.5 bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium focus:outline-none focus:ring-2 focus:ring-red-500/70 focus:ring-offset-2 focus:ring-offset-gray-900 text-sm sm:text-base',
+    primary: 'px-4 sm:px-6 py-2 sm:py-2.5 bg-purple-600 text-white rounded-lg hover:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium focus:outline-hidden focus:ring-2 focus:ring-purple-500/70 focus:ring-offset-2 focus:ring-offset-gray-900 shadow-md hover:shadow-lg text-sm sm:text-base',
+    secondary: 'px-4 sm:px-6 py-2 sm:py-2.5 bg-gray-700/80 text-gray-200 rounded-lg hover:bg-gray-600/80 disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium focus:outline-hidden focus:ring-2 focus:ring-gray-500/70 focus:ring-offset-2 focus:ring-offset-gray-900 text-sm sm:text-base',
+    danger: 'px-4 sm:px-6 py-2 sm:py-2.5 bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium focus:outline-hidden focus:ring-2 focus:ring-red-500/70 focus:ring-offset-2 focus:ring-offset-gray-900 text-sm sm:text-base',
   };
 
   return (

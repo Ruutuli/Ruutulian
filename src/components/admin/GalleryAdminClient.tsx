@@ -748,7 +748,7 @@ export function GalleryAdminClient({ ocs }: GalleryAdminClientProps) {
                 'https://drive.google.com/file/d/…/view\nhttps://drive.google.com/open?id=…'
               }
               rows={3}
-              className="w-full px-3 py-2 text-sm bg-gray-950 border border-gray-600 rounded-md text-gray-100 placeholder-gray-600 font-mono resize-y min-h-[4.5rem]"
+              className="w-full px-3 py-2 text-sm bg-gray-950 border border-gray-600 rounded-md text-gray-100 placeholder-gray-600 font-mono resize-y min-h-18"
             />
             <button
               type="button"
@@ -780,13 +780,13 @@ export function GalleryAdminClient({ ocs }: GalleryAdminClientProps) {
         </div>
       )}
 
-      <section className="rounded-lg border border-gray-700/80 bg-gray-800/30 p-4 space-y-4 sticky top-0 z-20 backdrop-blur-sm bg-gray-900/95">
+      <section className="rounded-lg border border-gray-700/80 bg-gray-800/30 p-4 space-y-4 sticky top-0 z-20 backdrop-blur-xs bg-gray-900/95">
         <input
           type="search"
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
           placeholder="Search (2+ chars): filename, tags, or character (naho → ItsNahochan)…"
-          className="w-full px-4 py-2.5 bg-gray-900/90 border border-gray-600/70 rounded-md text-gray-100 placeholder-gray-500 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+          className="w-full px-4 py-2.5 bg-gray-900/90 border border-gray-600/70 rounded-md text-gray-100 placeholder-gray-500 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-transparent"
           aria-label="Search gallery items"
         />
 
@@ -881,7 +881,7 @@ export function GalleryAdminClient({ ocs }: GalleryAdminClientProps) {
                 type="checkbox"
                 checked={allOnPageSelected}
                 onChange={toggleSelectAllOnPage}
-                className="rounded border-gray-600 bg-gray-700 text-purple-600"
+                className="rounded-sm border-gray-600 bg-gray-700 text-purple-600"
               />
               Select all on this page ({pageItemIds.length})
             </label>
@@ -1069,7 +1069,7 @@ function FilterSelect({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="max-w-[11rem] px-2.5 py-1.5 bg-gray-900/90 border border-gray-600/70 rounded-md text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 truncate"
+        className="max-w-44 px-2.5 py-1.5 bg-gray-900/90 border border-gray-600/70 rounded-md text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500 truncate"
       >
         {options.map((opt) => (
           <option key={opt.value || '__empty'} value={opt.value}>
@@ -1282,7 +1282,7 @@ function GalleryBulkOcTagBar({
           value={bulkOcSearch}
           onChange={(e) => onBulkOcSearchChange(e.target.value)}
           placeholder="Search characters…"
-          className="shrink-0 w-full px-3 py-2 text-sm bg-gray-900 border border-gray-500 rounded-md text-gray-50 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
+          className="shrink-0 w-full px-3 py-2 text-sm bg-gray-900 border border-gray-500 rounded-md text-gray-50 placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
         />
         {selectedOcs.length > 0 ? (
           <div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -1337,7 +1337,7 @@ function GalleryBulkOcTagBar({
                   checked={bulkOcIds.includes(oc.id)}
                   onChange={() => onToggleOc(oc.id)}
                   onClick={(e) => e.stopPropagation()}
-                  className="rounded border-gray-500 bg-gray-800 text-purple-500 shrink-0"
+                  className="rounded-sm border-gray-500 bg-gray-800 text-purple-500 shrink-0"
                 />
                 <span className="truncate">{formatOcLabel(oc)}</span>
               </label>
@@ -1415,7 +1415,7 @@ function GalleryAdminTile({
         <button
           type="button"
           onClick={onSelect}
-          className="absolute inset-0 w-full h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-purple-500"
+          className="absolute inset-0 w-full h-full focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-purple-500"
         >
           <GoogleDriveImage
             src={src}
@@ -1437,7 +1437,7 @@ function GalleryAdminTile({
         ) : null}
         <div className="pointer-events-none absolute top-1.5 right-1.5 flex flex-col items-end gap-1">
           {item.is_nsfw ? (
-            <span className="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded bg-red-950/90 text-red-200 border border-red-700/50">
+            <span className="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-sm bg-red-950/90 text-red-200 border border-red-700/50">
               NSFW
             </span>
           ) : null}
@@ -1458,7 +1458,7 @@ function GalleryAdminTile({
             e.stopPropagation();
             onRemove();
           }}
-          className="absolute bottom-1 left-1 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-gray-900/95 border border-gray-600/80 text-gray-300 text-sm leading-none shadow-sm hover:bg-red-950 hover:border-red-600/80 hover:text-red-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 disabled:opacity-40"
+          className="absolute bottom-1 left-1 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-gray-900/95 border border-gray-600/80 text-gray-300 text-sm leading-none shadow-xs hover:bg-red-950 hover:border-red-600/80 hover:text-red-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-red-500 disabled:opacity-40"
           aria-label="Remove from gallery"
           title="Remove from gallery"
         >
@@ -1468,7 +1468,7 @@ function GalleryAdminTile({
       <button
         type="button"
         onClick={onSelect}
-        className="w-full p-2 space-y-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-purple-500"
+        className="w-full p-2 space-y-1 text-left focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-purple-500"
       >
         <div className="text-xs text-gray-200 font-medium truncate" title={displayName}>
           {displayName}
@@ -1478,7 +1478,7 @@ function GalleryAdminTile({
             {tags.slice(0, 2).map((tag) => (
               <span
                 key={tag}
-                className="text-[10px] px-1 py-0.5 rounded bg-gray-900/80 text-gray-400 border border-gray-700/60 truncate max-w-full"
+                className="text-[10px] px-1 py-0.5 rounded-sm bg-gray-900/80 text-gray-400 border border-gray-700/60 truncate max-w-full"
               >
                 {tag}
               </span>
@@ -1814,7 +1814,7 @@ function GalleryAdminEditDrawer({
               <button
                 type="button"
                 onClick={() => setImageLightbox(true)}
-                className="w-full p-4 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-inset max-h-[min(36vh,280px)] lg:max-h-[min(52vh,420px)]"
+                className="w-full p-4 flex items-center justify-center focus:outline-hidden focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-inset max-h-[min(36vh,280px)] lg:max-h-[min(52vh,420px)]"
                 title="Click to view full image"
               >
                 <GoogleDriveImage
@@ -1827,7 +1827,7 @@ function GalleryAdminEditDrawer({
                 type="button"
                 disabled={removing}
                 onClick={onRemove}
-                className="absolute bottom-2 left-2 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-gray-900/95 border border-gray-600/80 text-gray-300 text-base leading-none shadow-sm hover:bg-red-950 hover:border-red-600/80 hover:text-red-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 disabled:opacity-40"
+                className="absolute bottom-2 left-2 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-gray-900/95 border border-gray-600/80 text-gray-300 text-base leading-none shadow-xs hover:bg-red-950 hover:border-red-600/80 hover:text-red-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-red-500 disabled:opacity-40"
                 aria-label="Remove from gallery"
                 title="Remove from gallery"
               >
@@ -1836,7 +1836,7 @@ function GalleryAdminEditDrawer({
             </div>
             <div className="shrink-0 p-4 space-y-3 border-t border-gray-800">
               {item.name ? (
-                <p className="text-sm text-gray-200 font-medium break-words leading-snug">{item.name}</p>
+                <p className="text-sm text-gray-200 font-medium wrap-break-word leading-snug">{item.name}</p>
               ) : null}
               <p className="text-[11px] text-gray-500 font-mono break-all leading-relaxed">
                 {item.drive_file_id}
@@ -1925,7 +1925,7 @@ function GalleryAdminEditDrawer({
                             type="checkbox"
                             checked={isLinked}
                             onChange={() => toggleOc(oc.id)}
-                            className="rounded border-gray-600 bg-gray-700 text-purple-600 shrink-0 disabled:opacity-50"
+                            className="rounded-sm border-gray-600 bg-gray-700 text-purple-600 shrink-0 disabled:opacity-50"
                           />
                           <span className="truncate">{formatOcLabel(oc)}</span>
                         </label>
@@ -2109,7 +2109,7 @@ function GalleryAdminEditDrawer({
 
       {imageLightbox ? (
         <div
-          className="fixed inset-0 z-[60] bg-black/95 flex items-center justify-center p-4"
+          className="fixed inset-0 z-60 bg-black/95 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-label="Gallery image preview"

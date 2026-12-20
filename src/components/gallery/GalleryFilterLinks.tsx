@@ -41,7 +41,7 @@ function CharacterFilterPill({
     <Link
       href={href}
       style={pillStyle}
-      className={`group flex w-full items-center gap-2 rounded-lg border px-3 py-2.5 text-left transition-all hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/50 ${
+      className={`group flex w-full items-center gap-2 rounded-lg border px-3 py-2.5 text-left transition-all hover:brightness-110 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-purple-500/50 ${
         dashed ? 'border-dashed' : ''
       }`}
       aria-label={characterFilterAriaLabel(character)}
@@ -214,11 +214,11 @@ export function GalleryFilterLinks({
     return filteredCharacters.filter((c) => c.slug !== bestSuggestion.slug);
   }, [filteredCharacters, shouldSuggest, bestSuggestion]);
 
-  const tagActiveClass = 'border-purple-500/70 text-purple-100 bg-purple-950/50 shadow-sm shadow-purple-950/40';
+  const tagActiveClass = 'border-purple-500/70 text-purple-100 bg-purple-950/50 shadow-xs shadow-purple-950/40';
 
   return (
     <aside
-      className={`wiki-card border border-gray-700/60 bg-gradient-to-b from-gray-900/80 to-gray-950/90 p-4 lg:p-5 space-y-5 shadow-lg shadow-black/20 ${className}`}
+      className={`wiki-card border border-gray-700/60 bg-linear-to-b from-gray-900/80 to-gray-950/90 p-4 lg:p-5 space-y-5 shadow-lg shadow-black/20 ${className}`}
     >
       <div className="flex items-center justify-between gap-2 border-b border-gray-700/50 pb-3">
         <h2 className="text-sm font-semibold text-gray-100 flex items-center gap-2">
@@ -306,7 +306,7 @@ export function GalleryFilterLinks({
                     e.preventDefault();
                     window.location.href = buildHref({ character: bestSuggestion.slug, tag: activeTag });
                   }}
-                  className="w-full text-sm pl-9 pr-3 py-2.5 rounded-xl border border-gray-600/80 bg-gray-950/70 text-gray-100 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500/40 focus:border-purple-500/50"
+                  className="w-full text-sm pl-9 pr-3 py-2.5 rounded-xl border border-gray-600/80 bg-gray-950/70 text-gray-100 placeholder:text-gray-500 focus:outline-hidden focus:ring-2 focus:ring-purple-500/40 focus:border-purple-500/50"
                 />
               </div>
               <div className="rounded-xl border border-gray-700/50 bg-gray-950/30 p-2 space-y-1.5 max-h-[min(32rem,60vh)] overflow-y-auto scrollbar-thin">

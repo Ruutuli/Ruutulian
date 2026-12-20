@@ -41,13 +41,13 @@ export function FeatureTile({
     >
       <div className="flex items-start justify-between mb-2 sm:mb-3">
         <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
-          <i className={`${icon} text-xl sm:text-2xl ${textColorClass} flex-shrink-0`} aria-hidden="true"></i>
+          <i className={`${icon} text-xl sm:text-2xl ${textColorClass} shrink-0`} aria-hidden="true"></i>
           <h3 className="text-base sm:text-lg font-semibold text-gray-100 group-hover:text-white transition-colors truncate">
             {title}
           </h3>
         </div>
         {count !== undefined && (
-          <span className={`text-xs sm:text-sm font-bold ${textColorClass} flex-shrink-0 ml-2`}>
+          <span className={`text-xs sm:text-sm font-bold ${textColorClass} shrink-0 ml-2`}>
             {count}
           </span>
         )}

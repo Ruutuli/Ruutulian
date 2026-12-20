@@ -83,7 +83,7 @@ export default function SetupPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 via-gray-800 to-purple-900/30">
+      <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-gray-900 via-gray-800 to-purple-900/30">
         <div className="text-gray-300">Loading...</div>
       </div>
     );
@@ -94,7 +94,7 @@ export default function SetupPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 via-gray-800 to-purple-900/30 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-gray-900 via-gray-800 to-purple-900/30 p-4">
       <div className="max-w-4xl w-full space-y-8 p-8 bg-gray-800 rounded-xl shadow-lg border border-gray-700">
         <div>
           <h2 className="text-3xl font-bold text-center text-gray-100 mb-2">
@@ -106,7 +106,7 @@ export default function SetupPage() {
         </div>
 
         {error && (
-          <div className="bg-red-900/50 border border-red-700 text-red-200 px-4 py-3 rounded">
+          <div className="bg-red-900/50 border border-red-700 text-red-200 px-4 py-3 rounded-sm">
             {error}
           </div>
         )}
@@ -128,7 +128,7 @@ export default function SetupPage() {
                   required
                   value={formData.websiteName}
                   onChange={(e) => setFormData({ ...formData, websiteName: e.target.value })}
-                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-purple-500 focus:border-purple-500"
+                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-purple-500 focus:border-purple-500"
                   placeholder="My OC Wiki"
                 />
               </div>
@@ -143,7 +143,7 @@ export default function SetupPage() {
                   required
                   value={formData.shortName}
                   onChange={(e) => setFormData({ ...formData, shortName: e.target.value })}
-                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-purple-500 focus:border-purple-500"
+                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-purple-500 focus:border-purple-500"
                   placeholder="OC Wiki"
                 />
               </div>
@@ -158,7 +158,7 @@ export default function SetupPage() {
                   rows={3}
                   value={formData.websiteDescription}
                   onChange={(e) => setFormData({ ...formData, websiteDescription: e.target.value })}
-                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-purple-500 focus:border-purple-500"
+                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-purple-500 focus:border-purple-500"
                   placeholder="A place to store and organize information on original characters, worlds, lore, and timelines."
                 />
               </div>
@@ -173,7 +173,7 @@ export default function SetupPage() {
                   required
                   value={formData.siteUrl}
                   onChange={(e) => setFormData({ ...formData, siteUrl: e.target.value })}
-                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-purple-500 focus:border-purple-500"
+                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-purple-500 focus:border-purple-500"
                   placeholder="https://example.com"
                 />
               </div>
@@ -188,7 +188,7 @@ export default function SetupPage() {
                   required
                   value={formData.iconUrl}
                   onChange={(e) => setFormData({ ...formData, iconUrl: e.target.value })}
-                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-purple-500 focus:border-purple-500"
+                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-purple-500 focus:border-purple-500"
                   placeholder="/icon.png"
                 />
               </div>
@@ -203,7 +203,7 @@ export default function SetupPage() {
                   required
                   value={formData.authorName}
                   onChange={(e) => setFormData({ ...formData, authorName: e.target.value })}
-                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-purple-500 focus:border-purple-500"
+                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-purple-500 focus:border-purple-500"
                   placeholder="Your Name"
                 />
               </div>
@@ -214,7 +214,7 @@ export default function SetupPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full md:w-auto px-8 py-3 bg-purple-600 text-white rounded-md hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:opacity-50 disabled:cursor-not-allowed font-medium"
+              className="w-full md:w-auto px-8 py-3 bg-purple-600 text-white rounded-md hover:bg-purple-700 focus:outline-hidden focus:ring-2 focus:ring-purple-500 disabled:opacity-50 disabled:cursor-not-allowed font-medium"
             >
               {isSubmitting ? 'Setting up...' : 'Complete Setup'}
             </button>

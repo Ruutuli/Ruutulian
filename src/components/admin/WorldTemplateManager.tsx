@@ -236,7 +236,7 @@ export function WorldTemplateManager({ world }: WorldTemplateManagerProps) {
           <select
             value={selectedTemplate}
             onChange={(e) => setSelectedTemplate(e.target.value)}
-            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
           >
             {availableTemplates.length === 0 ? (
               <option value="">No templates defined</option>
@@ -279,7 +279,7 @@ export function WorldTemplateManager({ world }: WorldTemplateManagerProps) {
               type="text"
               value={templates[selectedTemplate]?.name || selectedTemplate}
               onChange={(e) => handleTemplateNameChange(selectedTemplate, e.target.value)}
-              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
               placeholder="Template name"
             />
           </div>
@@ -325,7 +325,7 @@ export function WorldTemplateManager({ world }: WorldTemplateManagerProps) {
                               handleFieldChange(selectedTemplate, originalIndex, { category: value || undefined });
                             }
                           }}
-                          className="w-full px-2 py-1 bg-gray-700 border border-gray-600 rounded text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                          className="w-full px-2 py-1 bg-gray-700 border border-gray-600 rounded-sm text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                         >
                           <option value="">(No Category)</option>
                           {getAvailableCategories().map((category) => (
@@ -352,7 +352,7 @@ export function WorldTemplateManager({ world }: WorldTemplateManagerProps) {
                                 });
                               }
                             }}
-                            className="w-full px-2 py-1 bg-gray-700 border border-gray-600 rounded text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                            className="w-full px-2 py-1 bg-gray-700 border border-gray-600 rounded-sm text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                             placeholder="Enter custom category"
                             autoFocus
                           />
@@ -369,7 +369,7 @@ export function WorldTemplateManager({ world }: WorldTemplateManagerProps) {
                         onChange={(e) =>
                           handleFieldChange(selectedTemplate, originalIndex, { key: e.target.value })
                         }
-                        className="w-full px-2 py-1 bg-gray-700 border border-gray-600 rounded text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                        className="w-full px-2 py-1 bg-gray-700 border border-gray-600 rounded-sm text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                         placeholder="e.g., village"
                       />
                     </div>
@@ -383,7 +383,7 @@ export function WorldTemplateManager({ world }: WorldTemplateManagerProps) {
                         onChange={(e) =>
                           handleFieldChange(selectedTemplate, originalIndex, { label: e.target.value })
                         }
-                        className="w-full px-2 py-1 bg-gray-700 border border-gray-600 rounded text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                        className="w-full px-2 py-1 bg-gray-700 border border-gray-600 rounded-sm text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                         placeholder="e.g., Village"
                       />
                     </div>
@@ -399,7 +399,7 @@ export function WorldTemplateManager({ world }: WorldTemplateManagerProps) {
                               type: e.target.value as 'text' | 'array' | 'number',
                             })
                           }
-                          className="w-full px-2 py-1 bg-gray-700 border border-gray-600 rounded text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                          className="w-full px-2 py-1 bg-gray-700 border border-gray-600 rounded-sm text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                         >
                           <option value="text">Text</option>
                           <option value="array">Array</option>
@@ -409,7 +409,7 @@ export function WorldTemplateManager({ world }: WorldTemplateManagerProps) {
                       <button
                         type="button"
                         onClick={() => handleRemoveField(selectedTemplate, originalIndex)}
-                        className="px-3 py-1 bg-red-500 text-white rounded text-sm hover:bg-red-600"
+                        className="px-3 py-1 bg-red-500 text-white rounded-sm text-sm hover:bg-red-600"
                       >
                         Remove
                       </button>
@@ -426,7 +426,7 @@ export function WorldTemplateManager({ world }: WorldTemplateManagerProps) {
                               multiline: e.target.checked || undefined,
                             })
                           }
-                          className="w-4 h-4 rounded border-2 border-gray-500 bg-gray-700 text-purple-600 focus:ring-2 focus:ring-purple-500 focus:ring-offset-0 cursor-pointer checked:bg-purple-600 checked:border-purple-600"
+                          className="w-4 h-4 rounded-sm border-2 border-gray-500 bg-gray-700 text-purple-600 focus:ring-2 focus:ring-purple-500 focus:ring-offset-0 cursor-pointer checked:bg-purple-600 checked:border-purple-600"
                         />
                         <span className="text-sm text-gray-300 font-medium">Enable multiline entry (textarea)</span>
                       </label>

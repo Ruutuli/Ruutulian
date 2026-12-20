@@ -24,7 +24,7 @@ export default function SettingsPage() {
         </p>
         <Link
           href="/admin/setup"
-          className="inline-block px-6 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-colors"
+          className="inline-block px-6 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 focus:outline-hidden focus:ring-2 focus:ring-purple-500 transition-colors"
         >
           Go to Setup
         </Link>

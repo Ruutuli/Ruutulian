@@ -698,14 +698,14 @@ export function WorldRelationships({ ocs }: WorldRelationshipsProps) {
             if (ocRelationships.length === 0) return null;
 
             return (
-              <div key={oc.id} className="p-3 md:p-4 bg-gradient-to-br from-gray-800/40 to-gray-800/20 rounded-lg border border-gray-700/50">
+              <div key={oc.id} className="p-3 md:p-4 bg-linear-to-br from-gray-800/40 to-gray-800/20 rounded-lg border border-gray-700/50">
                 <h3 className="text-sm md:text-base font-semibold text-gray-200 mb-3 flex items-center gap-2 flex-wrap">
                   <Link
                     href={`/ocs/${oc.slug}`}
                     className="hover:text-purple-400 transition-colors flex items-center gap-1.5 md:gap-2"
                   >
                     {oc.image_url && (
-                      <div className="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-full overflow-hidden border-2 border-gray-600/50">
+                      <div className="shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-full overflow-hidden border-2 border-gray-600/50">
                         <Image
                           src={convertGoogleDriveUrl(oc.image_url)}
                           alt={oc.name}
@@ -719,7 +719,7 @@ export function WorldRelationships({ ocs }: WorldRelationshipsProps) {
                     {!oc.image_url && (
                       <i className="fas fa-user text-purple-400 text-xs md:text-sm"></i>
                     )}
-                    <span className="break-words">{oc.name}</span>
+                    <span className="wrap-break-word">{oc.name}</span>
                   </Link>
                   <span className="text-xs text-gray-500 font-normal">({ocRelationships.length})</span>
                 </h3>
@@ -730,11 +730,11 @@ export function WorldRelationships({ ocs }: WorldRelationshipsProps) {
                     return (
                       <div
                         key={index}
-                        className="group flex items-center gap-1.5 md:gap-1.5 px-2.5 py-1.5 md:px-2.5 md:py-1.5 bg-gradient-to-br from-gray-800/60 to-gray-800/40 rounded-md border border-gray-700/40 hover:border-gray-600/60 transition-all text-xs w-full sm:w-auto sm:max-w-none"
+                        className="group flex items-center gap-1.5 md:gap-1.5 px-2.5 py-1.5 md:px-2.5 md:py-1.5 bg-linear-to-br from-gray-800/60 to-gray-800/40 rounded-md border border-gray-700/40 hover:border-gray-600/60 transition-all text-xs w-full sm:w-auto sm:max-w-none"
                         title={rel.relationship || `${rel.to.name} - ${relTypeConfig.label}`}
                       >
                         {rel.image_url && (
-                          <div className="flex-shrink-0 w-6 h-6 md:w-6 md:h-6 rounded-full overflow-hidden border border-gray-600/50">
+                          <div className="shrink-0 w-6 h-6 md:w-6 md:h-6 rounded-full overflow-hidden border border-gray-600/50">
                             <Image
                               src={convertGoogleDriveUrl(rel.image_url)}
                               alt={rel.to.name}
@@ -746,7 +746,7 @@ export function WorldRelationships({ ocs }: WorldRelationshipsProps) {
                           </div>
                         )}
                         <i
-                          className={`${relTypeConfig.icon} text-xs flex-shrink-0`}
+                          className={`${relTypeConfig.icon} text-xs shrink-0`}
                           style={{ color: relTypeConfig.color }}
                           aria-hidden="true"
                         ></i>
@@ -764,12 +764,12 @@ export function WorldRelationships({ ocs }: WorldRelationshipsProps) {
                           </span>
                         )}
                         {rel.relationship && (
-                          <span className="px-1.5 py-0.5 bg-gray-700/60 text-gray-300 rounded text-[10px] font-medium border border-gray-600/50 truncate max-w-[100px] sm:max-w-[80px]">
+                          <span className="px-1.5 py-0.5 bg-gray-700/60 text-gray-300 rounded-sm text-[10px] font-medium border border-gray-600/50 truncate max-w-[100px] sm:max-w-[80px]">
                             {rel.relationship}
                           </span>
                         )}
                         <span
-                          className="px-1.5 py-0.5 rounded text-[10px] font-semibold border flex-shrink-0"
+                          className="px-1.5 py-0.5 rounded-sm text-[10px] font-semibold border shrink-0"
                           style={{
                             backgroundColor: relTypeConfig.bgColor,
                             color: relTypeConfig.color,
@@ -802,7 +802,7 @@ export function WorldRelationships({ ocs }: WorldRelationshipsProps) {
               <div className="absolute top-2 right-2 sm:top-4 sm:right-4 z-20 flex gap-1.5 sm:gap-2">
                 <button
                   onClick={resetView}
-                  className="px-2.5 py-2 sm:px-3 sm:py-2 bg-gray-800/90 hover:bg-gray-700/90 text-gray-300 rounded-lg border border-gray-600/50 text-xs sm:text-sm font-medium transition-colors backdrop-blur-sm touch-manipulation"
+                  className="px-2.5 py-2 sm:px-3 sm:py-2 bg-gray-800/90 hover:bg-gray-700/90 text-gray-300 rounded-lg border border-gray-600/50 text-xs sm:text-sm font-medium transition-colors backdrop-blur-xs touch-manipulation"
                   title="Reset view"
                   aria-label="Reset view"
                 >
@@ -810,7 +810,7 @@ export function WorldRelationships({ ocs }: WorldRelationshipsProps) {
                 </button>
                 <button
                   onClick={() => setZoom((z) => Math.min(3, z + 0.2))}
-                  className="px-2.5 py-2 sm:px-3 sm:py-2 bg-gray-800/90 hover:bg-gray-700/90 text-gray-300 rounded-lg border border-gray-600/50 text-xs sm:text-sm font-medium transition-colors backdrop-blur-sm touch-manipulation"
+                  className="px-2.5 py-2 sm:px-3 sm:py-2 bg-gray-800/90 hover:bg-gray-700/90 text-gray-300 rounded-lg border border-gray-600/50 text-xs sm:text-sm font-medium transition-colors backdrop-blur-xs touch-manipulation"
                   title="Zoom in"
                   aria-label="Zoom in"
                 >
@@ -818,7 +818,7 @@ export function WorldRelationships({ ocs }: WorldRelationshipsProps) {
                 </button>
                 <button
                   onClick={() => setZoom((z) => Math.max(0.5, z - 0.2))}
-                  className="px-2.5 py-2 sm:px-3 sm:py-2 bg-gray-800/90 hover:bg-gray-700/90 text-gray-300 rounded-lg border border-gray-600/50 text-xs sm:text-sm font-medium transition-colors backdrop-blur-sm touch-manipulation"
+                  className="px-2.5 py-2 sm:px-3 sm:py-2 bg-gray-800/90 hover:bg-gray-700/90 text-gray-300 rounded-lg border border-gray-600/50 text-xs sm:text-sm font-medium transition-colors backdrop-blur-xs touch-manipulation"
                   title="Zoom out"
                   aria-label="Zoom out"
                 >
@@ -826,7 +826,7 @@ export function WorldRelationships({ ocs }: WorldRelationshipsProps) {
                 </button>
               </div>
 
-              <div className="absolute top-2 left-2 sm:top-4 sm:left-4 z-20 px-2 py-1.5 sm:px-3 sm:py-2 bg-gray-800/90 text-gray-300 rounded-lg border border-gray-600/50 text-[10px] sm:text-xs backdrop-blur-sm max-w-[calc(100%-120px)] sm:max-w-none">
+              <div className="absolute top-2 left-2 sm:top-4 sm:left-4 z-20 px-2 py-1.5 sm:px-3 sm:py-2 bg-gray-800/90 text-gray-300 rounded-lg border border-gray-600/50 text-[10px] sm:text-xs backdrop-blur-xs max-w-[calc(100%-120px)] sm:max-w-none">
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <i className="fas fa-info-circle text-purple-400 text-xs sm:text-sm"></i>
                   <span className="hidden sm:inline">Drag to pan, scroll to zoom</span>
@@ -1157,7 +1157,7 @@ export function WorldRelationships({ ocs }: WorldRelationshipsProps) {
               </div>
               
               {/* Legend */}
-              <div className="absolute bottom-2 left-2 right-2 sm:bottom-4 sm:left-4 sm:right-4 p-2 sm:p-3 md:p-4 bg-gray-900/95 rounded-lg border border-gray-700/50 backdrop-blur-sm z-10 max-h-[40%] overflow-y-auto">
+              <div className="absolute bottom-2 left-2 right-2 sm:bottom-4 sm:left-4 sm:right-4 p-2 sm:p-3 md:p-4 bg-gray-900/95 rounded-lg border border-gray-700/50 backdrop-blur-xs z-10 max-h-[40%] overflow-y-auto">
                 <div className="text-xs sm:text-sm font-semibold text-gray-200 mb-2 flex items-center gap-2">
                   <i className="fas fa-info-circle text-purple-400 text-xs sm:text-sm"></i>
                   <span>Relationship Types</span>
@@ -1165,7 +1165,7 @@ export function WorldRelationships({ ocs }: WorldRelationshipsProps) {
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1.5 sm:gap-2">
                   {RELATIONSHIP_TYPES.map((type) => (
                     <div key={type.value} className="flex items-center gap-1.5 sm:gap-2">
-                      <i className={`${type.icon} text-xs sm:text-sm flex-shrink-0`} style={{ color: type.color }}></i>
+                      <i className={`${type.icon} text-xs sm:text-sm shrink-0`} style={{ color: type.color }}></i>
                       <span className="text-[10px] sm:text-xs text-gray-300 truncate">{type.label}</span>
                     </div>
                   ))}

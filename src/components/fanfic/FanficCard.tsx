@@ -26,7 +26,7 @@ export function FanficCard({ fanfic }: FanficCardProps) {
     >
       <div className="wiki-card overflow-hidden relative bg-gray-800/95 border border-gray-700/50 hover:border-purple-500/50 transition-all duration-200">
         {isLoading && (
-          <div className="absolute inset-0 bg-black/60 z-10 flex items-center justify-center backdrop-blur-sm">
+          <div className="absolute inset-0 bg-black/60 z-10 flex items-center justify-center backdrop-blur-xs">
             <div className="flex flex-col items-center gap-3">
               <div className="w-8 h-8 border-4 border-purple-400 border-t-transparent rounded-full animate-spin"></div>
               <span className="text-white text-sm font-medium">Loading...</span>
@@ -55,7 +55,7 @@ export function FanficCard({ fanfic }: FanficCardProps) {
                 {fanfic.title}
               </h3>
               {fanfic.rating && (
-                <span className={`px-2.5 py-1 text-xs font-medium rounded border flex-shrink-0 ${getRatingColorClasses(fanfic.rating)}`}>
+                <span className={`px-2.5 py-1 text-xs font-medium rounded-sm border shrink-0 ${getRatingColorClasses(fanfic.rating)}`}>
                   {fanfic.rating}
                 </span>
               )}
@@ -94,7 +94,7 @@ export function FanficCard({ fanfic }: FanficCardProps) {
               <div>
                 <span className="text-xs text-gray-500 uppercase tracking-wide">Fandom:</span>
                 <div className="mt-1">
-                  <span className="inline-block px-2.5 py-1 text-xs font-medium bg-purple-600/20 text-purple-300 border border-purple-600/30 rounded">
+                  <span className="inline-block px-2.5 py-1 text-xs font-medium bg-purple-600/20 text-purple-300 border border-purple-600/30 rounded-sm">
                     {fanfic.world.name}
                   </span>
                 </div>
@@ -129,7 +129,7 @@ export function FanficCard({ fanfic }: FanficCardProps) {
                   {fanfic.tags.slice(0, 5).map((tag) => (
                     <span
                       key={tag.id}
-                      className="inline-block px-2 py-0.5 text-xs text-gray-400 bg-gray-700/50 border border-gray-600/50 rounded"
+                      className="inline-block px-2 py-0.5 text-xs text-gray-400 bg-gray-700/50 border border-gray-600/50 rounded-sm"
                     >
                       {tag.name}
                     </span>

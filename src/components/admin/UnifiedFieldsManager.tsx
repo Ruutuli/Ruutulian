@@ -367,7 +367,7 @@ export function UnifiedFieldsManager({ worlds: initialWorlds, initialTemplates }
               <select
                 value={selectedWorld}
                 onChange={(e) => setSelectedWorld(e.target.value)}
-                className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
               >
                 {worlds.map((world) => (
                   <option key={world.id} value={world.id}>
@@ -393,7 +393,7 @@ export function UnifiedFieldsManager({ worlds: initialWorlds, initialTemplates }
                           type="text"
                           value={fieldSet.name}
                           onChange={(e) => handleFieldSetChange(setIndex, { name: e.target.value })}
-                          className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                          className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                           placeholder="e.g., Combat Stats"
                         />
                       </div>
@@ -405,7 +405,7 @@ export function UnifiedFieldsManager({ worlds: initialWorlds, initialTemplates }
                           type="text"
                           value={fieldSet.description || ''}
                           onChange={(e) => handleFieldSetChange(setIndex, { description: e.target.value })}
-                          className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                          className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                           placeholder="Brief description"
                         />
                       </div>
@@ -415,7 +415,7 @@ export function UnifiedFieldsManager({ worlds: initialWorlds, initialTemplates }
                       {fieldSet.fields.map((field, fieldIndex) => (
                         <div
                           key={fieldIndex}
-                          className="bg-gray-700/50 rounded p-3 border border-gray-600/20"
+                          className="bg-gray-700/50 rounded-sm p-3 border border-gray-600/20"
                         >
                           <div className="grid grid-cols-3 gap-3">
                             <div>
@@ -426,7 +426,7 @@ export function UnifiedFieldsManager({ worlds: initialWorlds, initialTemplates }
                                 type="text"
                                 value={field.key}
                                 onChange={(e) => handleWorldFieldChange(setIndex, fieldIndex, { key: e.target.value })}
-                                className="w-full px-2 py-1 bg-gray-700 border border-gray-600 rounded text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                className="w-full px-2 py-1 bg-gray-700 border border-gray-600 rounded-sm text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                                 placeholder="field_key"
                               />
                             </div>
@@ -438,7 +438,7 @@ export function UnifiedFieldsManager({ worlds: initialWorlds, initialTemplates }
                                 type="text"
                                 value={field.label}
                                 onChange={(e) => handleWorldFieldChange(setIndex, fieldIndex, { label: e.target.value })}
-                                className="w-full px-2 py-1 bg-gray-700 border border-gray-600 rounded text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                className="w-full px-2 py-1 bg-gray-700 border border-gray-600 rounded-sm text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                                 placeholder="Field Label"
                               />
                             </div>
@@ -450,7 +450,7 @@ export function UnifiedFieldsManager({ worlds: initialWorlds, initialTemplates }
                                 <select
                                   value={field.type}
                                   onChange={(e) => handleWorldFieldChange(setIndex, fieldIndex, { type: e.target.value as 'text' | 'array' | 'number' })}
-                                  className="w-full px-2 py-1 bg-gray-700 border border-gray-600 rounded text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                  className="w-full px-2 py-1 bg-gray-700 border border-gray-600 rounded-sm text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                                 >
                                   <option value="text">Text</option>
                                   <option value="array">Array</option>
@@ -460,7 +460,7 @@ export function UnifiedFieldsManager({ worlds: initialWorlds, initialTemplates }
                               <button
                                 type="button"
                                 onClick={() => handleRemoveWorldField(setIndex, fieldIndex)}
-                                className="px-3 py-1 bg-red-600/20 text-red-400 rounded text-sm hover:bg-red-600/30 border border-red-600/50 self-end"
+                                className="px-3 py-1 bg-red-600/20 text-red-400 rounded-sm text-sm hover:bg-red-600/30 border border-red-600/50 self-end"
                               >
                                 Remove
                               </button>
@@ -530,7 +530,7 @@ export function UnifiedFieldsManager({ worlds: initialWorlds, initialTemplates }
                 <select
                   value={selectedTemplate}
                   onChange={(e) => setSelectedTemplate(e.target.value)}
-                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                   disabled={Object.keys(templates).filter(t => t !== 'none').length === 0}
                 >
                   {Object.keys(templates).filter(t => t !== 'none').length === 0 ? (
@@ -577,7 +577,7 @@ export function UnifiedFieldsManager({ worlds: initialWorlds, initialTemplates }
                           type="text"
                           value={field.key}
                           onChange={(e) => handleTemplateFieldChange(index, { key: e.target.value })}
-                          className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                          className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                           placeholder="field_key"
                         />
                       </div>
@@ -589,7 +589,7 @@ export function UnifiedFieldsManager({ worlds: initialWorlds, initialTemplates }
                           type="text"
                           value={field.label}
                           onChange={(e) => handleTemplateFieldChange(index, { label: e.target.value })}
-                          className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                          className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                           placeholder="Field Label"
                         />
                       </div>
@@ -600,7 +600,7 @@ export function UnifiedFieldsManager({ worlds: initialWorlds, initialTemplates }
                         <select
                           value={field.type}
                           onChange={(e) => handleTemplateFieldChange(index, { type: e.target.value as 'text' | 'array' | 'number' })}
-                          className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                          className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                         >
                           <option value="text">Text</option>
                           <option value="array">Array</option>
@@ -617,7 +617,7 @@ export function UnifiedFieldsManager({ worlds: initialWorlds, initialTemplates }
                           type="number"
                           value={field.max || ''}
                           onChange={(e) => handleTemplateFieldChange(index, { max: e.target.value ? parseInt(e.target.value) : undefined })}
-                          className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                          className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                           placeholder="Leave empty for unlimited"
                           min="1"
                         />

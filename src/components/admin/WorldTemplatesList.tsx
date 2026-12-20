@@ -51,7 +51,7 @@ export async function WorldTemplatesList() {
                   </p>
                 </div>
                 {hasCustomizations && (
-                  <span className="px-2 py-1 text-xs bg-green-600/20 text-green-400 rounded border border-green-600/50">
+                  <span className="px-2 py-1 text-xs bg-green-600/20 text-green-400 rounded-sm border border-green-600/50">
                     Customized
                   </span>
                 )}

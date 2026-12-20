@@ -419,7 +419,7 @@ export function WritingPrompts({ ocs, prompts = [], className = '', isAdmin = fa
     <div className={`space-y-4 ${className}`}>
       <div className="wiki-card p-4 md:p-6">
         <div className="flex items-center gap-2 mb-4">
-          <div className="p-2 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-lg border border-purple-500/30">
+          <div className="p-2 bg-linear-to-br from-purple-500/20 to-pink-500/20 rounded-lg border border-purple-500/30">
             <i className="fas fa-pen-fancy text-purple-400 text-xl"></i>
           </div>
           <div>
@@ -432,7 +432,7 @@ export function WritingPrompts({ ocs, prompts = [], className = '', isAdmin = fa
           </div>
         </div>
         
-        <div className="p-4 bg-gradient-to-br from-gray-800/50 to-gray-900/30 rounded-xl border border-gray-700/50 mb-4">
+        <div className="p-4 bg-linear-to-br from-gray-800/50 to-gray-900/30 rounded-xl border border-gray-700/50 mb-4">
           <p className="text-gray-300 text-sm leading-relaxed mb-3">
             Generate creative writing prompts based on your characters and their relationships. 
             Choose between single-character prompts or prompts that compare two characters from the same world.
@@ -447,7 +447,7 @@ export function WritingPrompts({ ocs, prompts = [], className = '', isAdmin = fa
                 onClick={() => setPromptType('single')}
                 className={`flex-1 px-3 py-2 rounded-lg font-semibold text-sm transition-all duration-200 ${
                   promptType === 'single'
-                    ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg shadow-purple-500/25'
+                    ? 'bg-linear-to-r from-purple-600 to-pink-600 text-white shadow-lg shadow-purple-500/25'
                     : 'bg-gray-700/50 text-gray-400 hover:bg-gray-700/70 hover:text-gray-300'
                 }`}
               >
@@ -458,7 +458,7 @@ export function WritingPrompts({ ocs, prompts = [], className = '', isAdmin = fa
                 onClick={() => setPromptType('two')}
                 className={`flex-1 px-3 py-2 rounded-lg font-semibold text-sm transition-all duration-200 ${
                   promptType === 'two'
-                    ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg shadow-purple-500/25'
+                    ? 'bg-linear-to-r from-purple-600 to-pink-600 text-white shadow-lg shadow-purple-500/25'
                     : 'bg-gray-700/50 text-gray-400 hover:bg-gray-700/70 hover:text-gray-300'
                 }`}
               >
@@ -482,7 +482,7 @@ export function WritingPrompts({ ocs, prompts = [], className = '', isAdmin = fa
         <button
           onClick={generatePrompt}
           disabled={!canGenerate}
-          className="w-full md:w-auto px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 disabled:from-gray-700 disabled:to-gray-700 disabled:cursor-not-allowed text-white rounded-xl font-semibold transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg shadow-purple-500/25 hover:shadow-xl hover:shadow-purple-500/40 disabled:hover:scale-100 disabled:shadow-none flex items-center justify-center gap-2"
+          className="w-full md:w-auto px-6 py-3 bg-linear-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 disabled:from-gray-700 disabled:to-gray-700 disabled:cursor-not-allowed text-white rounded-xl font-semibold transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg shadow-purple-500/25 hover:shadow-xl hover:shadow-purple-500/40 disabled:hover:scale-100 disabled:shadow-none flex items-center justify-center gap-2"
         >
           <i className="fas fa-magic"></i>
           <span>Generate Prompt</span>
@@ -490,9 +490,9 @@ export function WritingPrompts({ ocs, prompts = [], className = '', isAdmin = fa
       </div>
 
       {prompt && category && character1 && (
-        <div className="wiki-card p-4 md:p-6 border-l-4 border-purple-400 bg-gradient-to-br from-gray-800/60 to-gray-900/40 shadow-xl">
+        <div className="wiki-card p-4 md:p-6 border-l-4 border-purple-400 bg-linear-to-br from-gray-800/60 to-gray-900/40 shadow-xl">
           <div className="flex items-center gap-2 mb-4">
-            <div className="p-2 bg-gradient-to-br from-purple-500/30 to-pink-500/30 rounded-lg border border-purple-500/40 shadow-lg shadow-purple-500/20">
+            <div className="p-2 bg-linear-to-br from-purple-500/30 to-pink-500/30 rounded-lg border border-purple-500/40 shadow-lg shadow-purple-500/20">
               <i className="fas fa-star text-purple-300 text-lg"></i>
             </div>
             <div>
@@ -507,7 +507,7 @@ export function WritingPrompts({ ocs, prompts = [], className = '', isAdmin = fa
             <div className="mb-4">
               <a
                 href={`/worlds/${character1.world.slug}`}
-                className="inline-flex items-center gap-2 px-3 py-2 bg-gradient-to-r from-purple-500/20 to-pink-500/20 hover:from-purple-500/30 hover:to-pink-500/30 border border-purple-500/40 hover:border-purple-400/60 rounded-lg text-purple-300 hover:text-purple-200 transition-all duration-200 group shadow-md text-sm"
+                className="inline-flex items-center gap-2 px-3 py-2 bg-linear-to-r from-purple-500/20 to-pink-500/20 hover:from-purple-500/30 hover:to-pink-500/30 border border-purple-500/40 hover:border-purple-400/60 rounded-lg text-purple-300 hover:text-purple-200 transition-all duration-200 group shadow-md text-sm"
               >
                 <i className="fas fa-globe text-purple-400"></i>
                 <span className="font-medium">World: {character1.world.name}</span>
@@ -516,9 +516,9 @@ export function WritingPrompts({ ocs, prompts = [], className = '', isAdmin = fa
             </div>
           )}
           
-          <div className="p-4 bg-gradient-to-br from-gray-900/70 to-gray-800/50 rounded-xl border border-gray-700/60 mb-4 shadow-inner">
+          <div className="p-4 bg-linear-to-br from-gray-900/70 to-gray-800/50 rounded-xl border border-gray-700/60 mb-4 shadow-inner">
             <div className="mb-3 pb-3 border-b border-gray-700/60">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-gradient-to-r from-purple-600/30 to-pink-600/30 border border-purple-500/40 rounded-lg">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-linear-to-r from-purple-600/30 to-pink-600/30 border border-purple-500/40 rounded-lg">
                 <i className="fas fa-tag text-purple-400 text-xs"></i>
                 <span className="text-purple-300 font-semibold text-xs uppercase tracking-wider">
                   {category}
@@ -536,7 +536,7 @@ export function WritingPrompts({ ocs, prompts = [], className = '', isAdmin = fa
             </div>
           </div>
 
-          <div className="p-4 bg-gradient-to-br from-gray-900/70 to-gray-800/50 rounded-xl border border-gray-700/60 mb-4">
+          <div className="p-4 bg-linear-to-br from-gray-900/70 to-gray-800/50 rounded-xl border border-gray-700/60 mb-4">
             {!isAdmin && (
               <div className="mb-4 p-3 bg-yellow-500/20 border border-yellow-500/40 rounded-lg">
                 <div className="flex items-center gap-2 text-yellow-300 text-sm">
@@ -556,7 +556,7 @@ export function WritingPrompts({ ocs, prompts = [], className = '', isAdmin = fa
                 value={responseText}
                 onChange={(e) => setResponseText(e.target.value)}
                 placeholder={isAdmin ? "Write your response to this prompt here..." : "Admin login required to save responses..."}
-                className="w-full h-40 px-3 py-2 bg-gray-900/60 border border-gray-700/60 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-none focus:border-purple-500/60 focus:ring-2 focus:ring-purple-500/20 transition-all resize-y text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full h-40 px-3 py-2 bg-gray-900/60 border border-gray-700/60 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-hidden focus:border-purple-500/60 focus:ring-2 focus:ring-purple-500/20 transition-all resize-y text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                 disabled={isSaving || !isAdmin}
               />
             </div>
@@ -577,7 +577,7 @@ export function WritingPrompts({ ocs, prompts = [], className = '', isAdmin = fa
             <button
               onClick={handleSaveResponse}
               disabled={isSaving || !responseText.trim() || !isAdmin}
-              className="w-full px-5 py-2.5 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 disabled:from-gray-700 disabled:to-gray-700 disabled:cursor-not-allowed text-white rounded-xl font-semibold transition-all duration-200 hover:scale-[1.02] active:scale-95 shadow-lg shadow-purple-500/25 hover:shadow-xl hover:shadow-purple-500/40 disabled:hover:scale-100 disabled:shadow-none flex items-center justify-center gap-2 text-sm"
+              className="w-full px-5 py-2.5 bg-linear-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 disabled:from-gray-700 disabled:to-gray-700 disabled:cursor-not-allowed text-white rounded-xl font-semibold transition-all duration-200 hover:scale-[1.02] active:scale-95 shadow-lg shadow-purple-500/25 hover:shadow-xl hover:shadow-purple-500/40 disabled:hover:scale-100 disabled:shadow-none flex items-center justify-center gap-2 text-sm"
             >
               {isSaving ? (
                 <>
@@ -596,7 +596,7 @@ export function WritingPrompts({ ocs, prompts = [], className = '', isAdmin = fa
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <a
               href={`/ocs/${character1.slug}`}
-              className="group p-4 bg-gradient-to-br from-gray-800/80 to-gray-900/60 rounded-xl border border-gray-700/50 hover:border-purple-500/50 transition-all duration-200 hover:shadow-lg hover:shadow-purple-500/20 hover:scale-[1.02]"
+              className="group p-4 bg-linear-to-br from-gray-800/80 to-gray-900/60 rounded-xl border border-gray-700/50 hover:border-purple-500/50 transition-all duration-200 hover:shadow-lg hover:shadow-purple-500/20 hover:scale-[1.02]"
             >
               <div className="text-gray-400 text-xs uppercase tracking-wider mb-1.5 font-semibold flex items-center gap-2">
                 <i className="fas fa-user text-purple-400"></i>
@@ -613,7 +613,7 @@ export function WritingPrompts({ ocs, prompts = [], className = '', isAdmin = fa
             {character2 ? (
               <a
                 href={`/ocs/${character2.slug}`}
-                className="group p-4 bg-gradient-to-br from-gray-800/80 to-gray-900/60 rounded-xl border border-gray-700/50 hover:border-purple-500/50 transition-all duration-200 hover:shadow-lg hover:shadow-purple-500/20 hover:scale-[1.02]"
+                className="group p-4 bg-linear-to-br from-gray-800/80 to-gray-900/60 rounded-xl border border-gray-700/50 hover:border-purple-500/50 transition-all duration-200 hover:shadow-lg hover:shadow-purple-500/20 hover:scale-[1.02]"
               >
                 <div className="text-gray-400 text-xs uppercase tracking-wider mb-1.5 font-semibold flex items-center gap-2">
                   <i className="fas fa-user text-purple-400"></i>
@@ -628,7 +628,7 @@ export function WritingPrompts({ ocs, prompts = [], className = '', isAdmin = fa
                 </div>
               </a>
             ) : (
-              <div className="p-4 bg-gradient-to-br from-gray-800/40 to-gray-900/30 rounded-xl border border-gray-700/30 opacity-60">
+              <div className="p-4 bg-linear-to-br from-gray-800/40 to-gray-900/30 rounded-xl border border-gray-700/30 opacity-60">
                 <div className="text-gray-500 text-xs uppercase tracking-wider mb-1.5 font-semibold flex items-center gap-2">
                   <i className="fas fa-info-circle"></i>
                   Single Character Prompt

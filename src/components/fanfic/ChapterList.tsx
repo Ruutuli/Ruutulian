@@ -89,7 +89,7 @@ export function ChapterList({ chapters, fanficSlug }: ChapterListProps) {
               placeholder="Search chapters by title, number, or content..."
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-gray-800/50 border border-gray-600 rounded-lg text-gray-200 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50"
+              className="w-full pl-10 pr-4 py-2.5 bg-gray-800/50 border border-gray-600 rounded-lg text-gray-200 placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50"
             />
           </div>
         </div>
@@ -103,7 +103,7 @@ export function ChapterList({ chapters, fanficSlug }: ChapterListProps) {
               className="block group"
             >
               <div className="flex items-center gap-4 p-3 bg-gray-800/30 hover:bg-gray-800/60 rounded-lg border border-gray-700/30 hover:border-purple-500/50 transition-all">
-                <span className="flex-shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-purple-600/20 text-purple-300 text-sm font-bold border border-purple-500/50">
+                <span className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-purple-600/20 text-purple-300 text-sm font-bold border border-purple-500/50">
                   {chapter.chapter_number}
                 </span>
                 <div className="flex-1 min-w-0">
@@ -112,11 +112,11 @@ export function ChapterList({ chapters, fanficSlug }: ChapterListProps) {
                   </h3>
                 </div>
                 {chapter.word_count && (
-                  <span className="flex-shrink-0 text-xs text-gray-500">
+                  <span className="shrink-0 text-xs text-gray-500">
                     {chapter.word_count.toLocaleString()} words
                   </span>
                 )}
-                <i className="fas fa-chevron-right text-gray-500 group-hover:text-purple-400 group-hover:translate-x-1 transition-all flex-shrink-0"></i>
+                <i className="fas fa-chevron-right text-gray-500 group-hover:text-purple-400 group-hover:translate-x-1 transition-all shrink-0"></i>
               </div>
             </Link>
           ))}
@@ -225,7 +225,7 @@ export function ChapterList({ chapters, fanficSlug }: ChapterListProps) {
               placeholder="Search chapters by title, number, or content..."
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-gray-800/50 border border-gray-600 rounded-lg text-gray-200 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50"
+              className="w-full pl-10 pr-4 py-2.5 bg-gray-800/50 border border-gray-600 rounded-lg text-gray-200 placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50"
             />
           </div>
         )}
@@ -239,7 +239,7 @@ export function ChapterList({ chapters, fanficSlug }: ChapterListProps) {
             href={`/fanfics/${fanficSlug}/chapters/${chapter.chapter_number}`}
             className="group"
           >
-            <div className="relative h-full p-5 bg-gradient-to-br from-gray-800/80 to-gray-900/80 rounded-lg border border-gray-700/50 hover:border-purple-500/70 transition-all duration-300 hover:shadow-xl hover:shadow-purple-500/20 hover:-translate-y-1">
+            <div className="relative h-full p-5 bg-linear-to-br from-gray-800/80 to-gray-900/80 rounded-lg border border-gray-700/50 hover:border-purple-500/70 transition-all duration-300 hover:shadow-xl hover:shadow-purple-500/20 hover:-translate-y-1">
               {/* Chapter Image Thumbnail */}
               {chapter.image_url && (
                 <div className="mb-4 rounded-lg overflow-hidden aspect-video">
@@ -292,7 +292,7 @@ export function ChapterList({ chapters, fanficSlug }: ChapterListProps) {
                     </p>
                   )}
                 </div>
-                <div className="flex-shrink-0 pt-1">
+                <div className="shrink-0 pt-1">
                   <i className="fas fa-chevron-right text-gray-500 group-hover:text-purple-400 group-hover:translate-x-1 transition-all"></i>
                 </div>
               </div>

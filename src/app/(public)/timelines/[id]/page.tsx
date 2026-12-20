@@ -225,7 +225,7 @@ export default async function TimelinePage({
               href={`/worlds/${timeline.world.slug}`}
               className="inline-flex items-center gap-3 px-4 py-2.5 bg-purple-600/20 hover:bg-purple-600/30 text-purple-300 rounded-xl border border-purple-500/30 transition-colors group"
             >
-              <div className="relative w-8 h-8 rounded-lg overflow-hidden border border-purple-500/30 bg-gray-800/80 flex-shrink-0">
+              <div className="relative w-8 h-8 rounded-lg overflow-hidden border border-purple-500/30 bg-gray-800/80 shrink-0">
                 {timeline.world.icon_url ? (
                   <Image
                     src={timeline.world.icon_url.includes('drive.google.com') ? getProxyUrl(timeline.world.icon_url) : convertGoogleDriveUrl(timeline.world.icon_url)}
@@ -273,7 +273,7 @@ export default async function TimelinePage({
         <div className="mb-8">
           <div className="flex items-center gap-4 mb-4">
             <div className="flex items-center gap-3">
-              <div className="w-1 h-8 bg-gradient-to-b from-purple-500 to-purple-400 rounded-full"></div>
+              <div className="w-1 h-8 bg-linear-to-b from-purple-500 to-purple-400 rounded-full"></div>
               <h2 className="text-2xl md:text-3xl font-bold text-gray-100">
                 <i className="fas fa-history mr-2 text-purple-400" aria-hidden="true"></i>
                 Timeline Events
@@ -285,7 +285,7 @@ export default async function TimelinePage({
               </span>
             )}
           </div>
-          <div className="h-px w-full bg-gradient-to-r from-transparent via-purple-500/50 to-transparent"></div>
+          <div className="h-px w-full bg-linear-to-r from-transparent via-purple-500/50 to-transparent"></div>
         </div>
         
         <TimelineEventsWithSearch events={events} />

@@ -37,7 +37,7 @@ export default async function NewOCPage({
           </p>
         </div>
       )}
-      <div className="bg-gray-800/40 rounded-xl shadow-xl p-8 border border-gray-600/50 backdrop-blur-sm">
+      <div className="bg-gray-800/40 rounded-xl shadow-xl p-8 border border-gray-600/50 backdrop-blur-xs">
         <OCForm identityId={searchParams.identity_id} />
       </div>
     </div>

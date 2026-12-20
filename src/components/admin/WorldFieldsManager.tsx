@@ -27,7 +27,7 @@ export function WorldFieldsManager({ worlds: initialWorlds }: WorldFieldsManager
           <li>Each world can have multiple field sets, each containing multiple fields</li>
           <li>Fields can be of type: text, number, or array</li>
           <li>These fields appear in OC forms when creating/editing characters for that world</li>
-          <li>World fields are stored in the world's <code className="bg-gray-800 px-1 rounded">world_fields</code> JSONB column</li>
+          <li>World fields are stored in the world's <code className="bg-gray-800 px-1 rounded-sm">world_fields</code> JSONB column</li>
         </ul>
       </div>
 
@@ -40,7 +40,7 @@ export function WorldFieldsManager({ worlds: initialWorlds }: WorldFieldsManager
           return (
             <div
               key={world.id}
-              className="bg-gray-800 rounded-lg shadow p-6 border border-gray-700 hover:border-gray-600 transition-colors"
+              className="bg-gray-800 rounded-lg shadow-sm p-6 border border-gray-700 hover:border-gray-600 transition-colors"
             >
               <div className="flex items-start justify-between mb-3">
                 <div className="flex-1 min-w-0">
@@ -52,7 +52,7 @@ export function WorldFieldsManager({ worlds: initialWorlds }: WorldFieldsManager
                   </p>
                 </div>
                 {hasFieldSets && (
-                  <span className="px-2 py-1 text-xs bg-teal-600/20 text-teal-400 rounded border border-teal-600/50 flex-shrink-0 ml-2">
+                  <span className="px-2 py-1 text-xs bg-teal-600/20 text-teal-400 rounded-sm border border-teal-600/50 shrink-0 ml-2">
                     {fieldSets.length} set{fieldSets.length !== 1 ? 's' : ''}
                   </span>
                 )}
@@ -64,7 +64,7 @@ export function WorldFieldsManager({ worlds: initialWorlds }: WorldFieldsManager
                     {fieldSets.map((set) => (
                       <div
                         key={set.id}
-                        className="bg-gray-700/50 rounded p-2 text-sm"
+                        className="bg-gray-700/50 rounded-sm p-2 text-sm"
                       >
                         <div className="font-medium text-gray-200">{set.name}</div>
                         {set.description && (
@@ -104,7 +104,7 @@ export function WorldFieldsManager({ worlds: initialWorlds }: WorldFieldsManager
       </div>
 
       {worlds.length === 0 && (
-        <div className="bg-gray-800 rounded-lg shadow p-12 border border-gray-700 text-center">
+        <div className="bg-gray-800 rounded-lg shadow-sm p-12 border border-gray-700 text-center">
           <p className="text-gray-400 text-lg">No worlds found. Create a world first to manage world fields.</p>
           <Link
             href="/admin/worlds/new"

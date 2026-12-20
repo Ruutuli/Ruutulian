@@ -279,7 +279,7 @@ export function AnalyticsDashboard({ ocs, analytics, className = '' }: Analytics
         <div className="wiki-card p-4 md:p-6">
           <div className="space-y-3">
             {completionStats.withImage < 100 && (
-              <div className="flex items-center justify-between p-2 bg-yellow-500/10 border border-yellow-500/30 rounded">
+              <div className="flex items-center justify-between p-2 bg-yellow-500/10 border border-yellow-500/30 rounded-sm">
                 <span className="text-gray-200">Characters without images</span>
                 <span className="text-yellow-400 font-semibold">
                   {totalOCs - withImages}
@@ -287,7 +287,7 @@ export function AnalyticsDashboard({ ocs, analytics, className = '' }: Analytics
               </div>
             )}
             {completionStats.withAge < 100 && (
-              <div className="flex items-center justify-between p-2 bg-yellow-500/10 border border-yellow-500/30 rounded">
+              <div className="flex items-center justify-between p-2 bg-yellow-500/10 border border-yellow-500/30 rounded-sm">
                 <span className="text-gray-200">Characters without age</span>
                 <span className="text-yellow-400 font-semibold">
                   {totalOCs - ocs.filter((oc) => oc.age).length}
@@ -295,7 +295,7 @@ export function AnalyticsDashboard({ ocs, analytics, className = '' }: Analytics
               </div>
             )}
             {completionStats.withPersonality < 100 && (
-              <div className="flex items-center justify-between p-2 bg-yellow-500/10 border border-yellow-500/30 rounded">
+              <div className="flex items-center justify-between p-2 bg-yellow-500/10 border border-yellow-500/30 rounded-sm">
                 <span className="text-gray-200">Characters without personality summary</span>
                 <span className="text-yellow-400 font-semibold">
                   {totalOCs - ocs.filter((oc) => oc.personality_summary).length}

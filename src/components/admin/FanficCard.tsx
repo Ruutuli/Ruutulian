@@ -62,7 +62,7 @@ export function FanficCard({ fanfic }: FanficCardProps) {
               {fanfic.title}
             </h3>
             {fanfic.rating && (
-              <span className={`px-2 py-1 text-xs font-medium rounded border ${getRatingColorClasses(fanfic.rating)} flex-shrink-0`}>
+              <span className={`px-2 py-1 text-xs font-medium rounded-sm border ${getRatingColorClasses(fanfic.rating)} shrink-0`}>
                 {fanfic.rating}
               </span>
             )}

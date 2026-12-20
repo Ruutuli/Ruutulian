@@ -177,7 +177,7 @@ export function TemplatesManager({ initialTemplates }: TemplatesManagerProps) {
         <select
           value={selectedTemplate}
           onChange={(e) => setSelectedTemplate(e.target.value)}
-          className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+          className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
         >
           {availableTemplates.map((templateType) => (
             <option key={templateType} value={templateType}>
@@ -218,7 +218,7 @@ export function TemplatesManager({ initialTemplates }: TemplatesManagerProps) {
                       type="text"
                       value={field.key}
                       onChange={(e) => handleFieldChange(index, { key: e.target.value })}
-                      className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                       placeholder="field_key"
                     />
                   </div>
@@ -230,7 +230,7 @@ export function TemplatesManager({ initialTemplates }: TemplatesManagerProps) {
                       type="text"
                       value={field.label}
                       onChange={(e) => handleFieldChange(index, { label: e.target.value })}
-                      className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                       placeholder="Field Label"
                     />
                   </div>
@@ -241,7 +241,7 @@ export function TemplatesManager({ initialTemplates }: TemplatesManagerProps) {
                     <select
                       value={field.type}
                       onChange={(e) => handleFieldChange(index, { type: e.target.value as 'text' | 'array' | 'number' })}
-                      className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                     >
                       <option value="text">Text</option>
                       <option value="array">Array</option>
@@ -258,7 +258,7 @@ export function TemplatesManager({ initialTemplates }: TemplatesManagerProps) {
                       type="number"
                       value={field.max || ''}
                       onChange={(e) => handleFieldChange(index, { max: e.target.value ? parseInt(e.target.value) : undefined })}
-                      className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                       placeholder="Leave empty for unlimited"
                       min="1"
                     />

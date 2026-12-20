@@ -10,7 +10,7 @@ interface OCInfoboxPortraitProps {
 
 export function OCInfoboxPortrait({ src, alt, nsfw }: OCInfoboxPortraitProps) {
   return (
-    <div className="relative w-full aspect-[4/5] mb-4 rounded-lg overflow-hidden" suppressHydrationWarning>
+    <div className="relative w-full aspect-4/5 mb-4 rounded-lg overflow-hidden" suppressHydrationWarning>
       <NsfwGoogleDriveImage
         src={src}
         alt={alt}

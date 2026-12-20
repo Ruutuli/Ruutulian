@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { checkAdminAuth } from '@/lib/auth/require-auth';
 
 const editLinkClassName =
-  'inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-amber-400 hover:text-amber-300 hover:bg-amber-400/10 rounded-lg transition-colors border border-amber-400/30 hover:border-amber-400/50 flex-shrink-0';
+  'inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-amber-400 hover:text-amber-300 hover:bg-amber-400/10 rounded-lg transition-colors border border-amber-400/30 hover:border-amber-400/50 shrink-0';
 
 interface PublicEditLinkProps {
   href: string;

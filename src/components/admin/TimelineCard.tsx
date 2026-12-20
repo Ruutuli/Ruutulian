@@ -47,7 +47,7 @@ export function TimelineCard({ timeline }: TimelineCardProps) {
   return (
     <div className="bg-gray-700/90 rounded-lg shadow-lg border border-gray-600/70 overflow-hidden hover:border-blue-500/50 transition-colors">
       {/* Header */}
-      <div className="relative h-24 bg-gradient-to-br from-blue-900/50 to-blue-800/30 overflow-hidden flex items-center justify-center">
+      <div className="relative h-24 bg-linear-to-br from-blue-900/50 to-blue-800/30 overflow-hidden flex items-center justify-center">
         <div className="text-4xl text-blue-400/50">📅</div>
       </div>
 

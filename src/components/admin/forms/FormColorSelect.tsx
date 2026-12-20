@@ -305,7 +305,7 @@ export function FormColorSelect({
     });
   }, [selectOptions, searchQuery, inputValue]);
 
-  const baseClasses = 'w-full px-4 py-2.5 bg-gray-900/60 border border-gray-500/60 rounded-lg text-gray-50 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500/70 focus:border-purple-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed';
+  const baseClasses = 'w-full px-4 py-2.5 bg-gray-900/60 border border-gray-500/60 rounded-lg text-gray-50 placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-purple-500/70 focus:border-purple-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed';
 
   // Check if we should show color swatch
   const displayHex = selectedHex || getOptionHex(inputValue);
@@ -319,7 +319,7 @@ export function FormColorSelect({
           {/* Color swatch indicator */}
           {hasColorSwatch && (
             <div 
-              className="absolute left-3 w-5 h-5 rounded border-2 border-gray-600 pointer-events-none z-10"
+              className="absolute left-3 w-5 h-5 rounded-sm border-2 border-gray-600 pointer-events-none z-10"
               style={{ backgroundColor: displayHex }}
             />
           )}
@@ -376,11 +376,11 @@ export function FormColorSelect({
                     {optionHex && isValidHexColor(optionHex) ? (
                       <>
                         <div 
-                          className="w-6 h-6 rounded border-2 border-gray-500 flex-shrink-0"
+                          className="w-6 h-6 rounded-sm border-2 border-gray-500 shrink-0"
                           style={{ backgroundColor: optionHex }}
                         />
                         <span className="flex-1">{option.label}</span>
-                        <span className="text-xs text-gray-400 font-mono flex-shrink-0">{optionHex}</span>
+                        <span className="text-xs text-gray-400 font-mono shrink-0">{optionHex}</span>
                       </>
                     ) : (
                       <span className="flex-1">{option.label}</span>
@@ -443,7 +443,7 @@ export function FormColorSelect({
               value={selectedHex || '#000000'}
               onChange={handleColorPickerChange}
               disabled={disabled}
-              className="h-10 w-20 cursor-pointer rounded border border-gray-500/60"
+              className="h-10 w-20 cursor-pointer rounded-sm border border-gray-500/60"
             />
             <div className="flex-1">
               <input

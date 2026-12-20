@@ -14,7 +14,7 @@ export async function PageHeader({ title, breadcrumbs, editHref }: PageHeaderPro
         <nav className="mb-4 text-sm text-gray-400 overflow-x-auto scrollbar-hide">
           <div className="flex items-center whitespace-nowrap min-w-max gap-2">
             {breadcrumbs.map((crumb, index) => (
-              <div key={index} className="flex items-center flex-shrink-0">
+              <div key={index} className="flex items-center shrink-0">
                 {crumb.href ? (
                   <Link href={crumb.href} prefetch={true} className="hover:text-purple-400 transition-colors">
                     {crumb.label}
@@ -23,7 +23,7 @@ export async function PageHeader({ title, breadcrumbs, editHref }: PageHeaderPro
                   <span>{crumb.label}</span>
                 )}
                 {index < breadcrumbs.length - 1 && (
-                  <span className="mx-2 text-gray-500 flex-shrink-0">/</span>
+                  <span className="mx-2 text-gray-500 shrink-0">/</span>
                 )}
               </div>
             ))}

@@ -1,186 +1,225 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-:root {
-  --background: #0a0a0a;
-  --foreground: #ededed;
-  --world-primary: #64748b;
-  --world-accent: #94a3b8;
+@config '../../tailwind.config.ts';
+
+@source inline("from-{blue,purple,green,cyan,pink,orange,indigo,teal,gray,yellow,sky,fuchsia,lime,emerald,violet,amber,slate,rose,red}-700/80");
+@source inline("hover:from-{blue,purple,green,cyan,pink,orange,indigo,teal,gray,yellow,sky,fuchsia,lime,emerald,violet,amber,slate,rose,red}-700");
+@source inline("to-{blue,purple,green,cyan,pink,orange,indigo,teal,gray,yellow,sky,fuchsia,lime,emerald,violet,amber,slate,rose,red}-600/60");
+@source inline("hover:to-{blue,purple,green,cyan,pink,orange,indigo,teal,gray,yellow,sky,fuchsia,lime,emerald,violet,amber,slate,rose,red}-600/80");
+@source inline("border-{blue,purple,green,cyan,pink,orange,indigo,teal,gray,yellow,sky,fuchsia,lime,emerald,violet,amber,slate,rose,red}-500/50");
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
-html {
-  background: #0a0a0a;
-  /* Firefox scrollbar styling */
+@utility text-balance {
+  text-wrap: balance; /* Supported in Firefox 121+, Chrome 114+, Safari 17+. Falls back to normal wrapping in older browsers */
+}
+
+@utility scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+  }
+}
+
+@utility scrollbar-thin {
   scrollbar-width: thin;
-  scrollbar-color: #475569 #1a1a1a;
-}
+  scrollbar-color: #475569 transparent;
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  min-height: 100vh;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance; /* Supported in Firefox 121+, Chrome 114+, Safari 17+. Falls back to normal wrapping in older browsers */
-  }
-  
-  .scrollbar-hide {
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
-  }
-  
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;  /* Chrome, Safari and Opera */
-  }
-
-  .scrollbar-thin {
-    scrollbar-width: thin;
-    scrollbar-color: #475569 transparent;
-  }
-
-  .scrollbar-thin::-webkit-scrollbar {
+  &::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
 
-  .scrollbar-thin::-webkit-scrollbar-track {
+  &::-webkit-scrollbar-track {
     background: transparent;
   }
 
-  .scrollbar-thin::-webkit-scrollbar-thumb {
+  &::-webkit-scrollbar-thumb {
     background: #475569;
     border-radius: 9999px;
   }
 
-  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  &::-webkit-scrollbar-thumb:hover {
     background: #64748b;
+  }
+}
+
+@utility wiki-card {
+  /* Soft shadows and rounded corners */
+  @apply bg-gray-800/95 backdrop-blur-xs rounded-xl shadow-md border border-gray-600/60;
+  @apply transition-all duration-300 ease-in-out;
+}
+
+@utility wiki-card-hover {
+  @apply hover:shadow-xl hover:scale-[1.02] hover:-translate-y-1 hover:border-gray-500/80;
+}
+
+@utility wiki-infobox {
+  /* Infobox styling */
+  @apply bg-linear-to-br rounded-xl;
+  @apply border-2 border-gray-600/80 shadow-xl;
+  @apply p-4 md:p-5 lg:p-6;
+  @apply backdrop-blur-xs;
+  background: linear-gradient(
+    to bottom right,
+    rgb(31 41 55 / 0.98),
+    rgb(55 65 81 / 0.98)
+  );
+
+  & dl {
+    @apply space-y-0;
+  }
+
+  & dt {
+    @apply text-gray-200;
+  }
+
+  & dd {
+    @apply text-gray-100;
+    @apply wrap-break-word;
+  }
+}
+
+@utility character-card {
+  /* Character card styling */
+  @apply relative overflow-hidden rounded-xl;
+  @apply bg-linear-to-br from-gray-800 to-gray-700;
+  @apply border border-gray-600/60 shadow-md;
+  @apply transition-all duration-300 ease-in-out;
+
+  &:hover {
+    @apply shadow-xl scale-[1.03] -translate-y-2 border-gray-500/80;
+  }
+}
+
+@utility wiki-tag {
+  /* Tag badges */
+  @apply inline-flex items-center px-2.5 py-1 rounded-md;
+  @apply text-xs font-medium;
+  @apply bg-gray-700/80 border border-gray-600/60;
+  @apply text-gray-200;
+  @apply transition-colors duration-200;
+  @apply shadow-xs;
+
+  &:hover {
+    @apply bg-gray-600/80 border-gray-500/80;
+  }
+}
+
+@utility hero-gradient {
+  /* Soft gradients */
+  @apply bg-linear-to-br from-purple-900/20 via-pink-900/20 to-blue-900/20;
+}
+
+@utility fade-in {
+  /* Smooth animations */
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@utility slide-up {
+  animation: slideUp 0.6s ease-out;
+}
+
+@utility slide-in-from-right {
+  animation: slideInFromRight 0.3s ease-out;
+}
+
+@utility world-border {
+  /* World-themed borders */
+  border-color: var(--world-primary);
+}
+
+@utility world-accent {
+  color: var(--world-accent);
+}
+
+@utility world-primary {
+  color: var(--world-primary);
+}
+
+@utility world-bg-primary {
+  background-color: var(--world-primary);
+}
+
+@utility world-bg-accent {
+  background-color: var(--world-accent);
+}
+
+@utility timeline-line {
+  /* Timeline specific styles */
+  @apply transition-opacity duration-300;
+}
+
+@utility timeline-dot {
+  @apply transition-all duration-300;
+
+  &:hover {
+    @apply scale-110;
+  }
+}
+
+@utility timeline-dot-key-event {
+  animation: keyEventGlow 2s ease-in-out infinite;
+}
+
+@layer utilities {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --world-primary: #64748b;
+    --world-accent: #94a3b8;
+  }
+
+  html {
+    background: #0a0a0a;
+    /* Firefox scrollbar styling */
+    scrollbar-width: thin;
+    scrollbar-color: #475569 #1a1a1a;
+  }
+
+  body {
+    color: var(--foreground);
+    background: var(--background);
+    min-height: 100vh;
+    font-family:
+      -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
 /* Anime Wiki Aesthetic Styles */
 @layer components {
-  /* Soft shadows and rounded corners */
-  .wiki-card {
-    @apply bg-gray-800/95 backdrop-blur-sm rounded-xl shadow-md border border-gray-600/60;
-    @apply transition-all duration-300 ease-in-out;
-  }
-
-  .wiki-card-hover {
-    @apply hover:shadow-xl hover:scale-[1.02] hover:-translate-y-1 hover:border-gray-500/80;
-  }
-
-  /* Infobox styling */
-  .wiki-infobox {
-    @apply bg-gradient-to-br rounded-xl;
-    @apply border-2 border-gray-600/80 shadow-xl;
-    @apply p-4 md:p-5 lg:p-6;
-    @apply backdrop-blur-sm;
-    background: linear-gradient(to bottom right, rgb(31 41 55 / 0.98), rgb(55 65 81 / 0.98));
-  }
-
-  .wiki-infobox dl {
-    @apply space-y-0;
-  }
-
-  .wiki-infobox dt {
-    @apply text-gray-200;
-  }
-
-  .wiki-infobox dd {
-    @apply text-gray-100;
-    @apply break-words;
-  }
-
-  /* Character card styling */
-  .character-card {
-    @apply relative overflow-hidden rounded-xl;
-    @apply bg-gradient-to-br from-gray-800 to-gray-700;
-    @apply border border-gray-600/60 shadow-md;
-    @apply transition-all duration-300 ease-in-out;
-  }
-
-  .character-card:hover {
-    @apply shadow-xl scale-[1.03] -translate-y-2 border-gray-500/80;
-  }
-
-  /* Tag badges */
-  .wiki-tag {
-    @apply inline-flex items-center px-2.5 py-1 rounded-md;
-    @apply text-xs font-medium;
-    @apply bg-gray-700/80 border border-gray-600/60;
-    @apply text-gray-200;
-    @apply transition-colors duration-200;
-    @apply shadow-sm;
-  }
-
-  .wiki-tag:hover {
-    @apply bg-gray-600/80 border-gray-500/80;
-  }
-
-  /* Soft gradients */
-  .hero-gradient {
-    @apply bg-gradient-to-br from-purple-900/20 via-pink-900/20 to-blue-900/20;
-  }
-
-  /* Smooth animations */
-  .fade-in {
-    animation: fadeIn 0.6s ease-in-out;
-  }
-
-  .slide-up {
-    animation: slideUp 0.6s ease-out;
-  }
-
-  .slide-in-from-right {
-    animation: slideInFromRight 0.3s ease-out;
-  }
-
-  /* World-themed borders */
-  .world-border {
-    border-color: var(--world-primary);
-  }
-
-  .world-accent {
-    color: var(--world-accent);
-  }
-
-  .world-primary {
-    color: var(--world-primary);
-  }
-
-  .world-bg-primary {
-    background-color: var(--world-primary);
-  }
-
-  .world-bg-accent {
-    background-color: var(--world-accent);
-  }
-
-  /* Timeline specific styles */
-  .timeline-line {
-    @apply transition-opacity duration-300;
-  }
-
-  .timeline-dot {
-    @apply transition-all duration-300;
-  }
-
-  .timeline-dot:hover {
-    @apply scale-110;
-  }
-
-  .timeline-dot-key-event {
-    animation: keyEventGlow 2s ease-in-out infinite;
-  }
-
   @keyframes keyEventGlow {
     0%, 100% {
       box-shadow: 0 0 8px rgba(250, 204, 21, 0.5), 0 0 12px rgba(250, 204, 21, 0.3);
@@ -193,22 +232,24 @@ body {
 
 /* Custom scrollbar for anime wiki feel */
 /* WebKit scrollbar styling (Chrome, Safari, Edge) */
-::-webkit-scrollbar {
-  width: 10px;
-}
+@layer base {
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
 
-::-webkit-scrollbar-track {
-  background: #1a1a1a;
-  border-radius: 10px;
-}
+  ::-webkit-scrollbar-track {
+    background: #1a1a1a;
+    border-radius: 10px;
+  }
 
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #475569, #334155);
-  border-radius: 10px;
-}
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #475569, #334155);
+    border-radius: 10px;
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #334155, #1e293b);
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #334155, #1e293b);
+  }
 }
 
 /* Typography improvements */
@@ -334,7 +375,7 @@ body {
 }
 
 .prose code {
-  @apply bg-gray-800 px-1.5 py-0.5 rounded text-sm text-gray-200 font-mono;
+  @apply bg-gray-800 px-1.5 py-0.5 rounded-sm text-sm text-gray-200 font-mono;
 }
 
 .prose pre {
@@ -462,8 +503,10 @@ body {
 }
 
 /* Next.js Image component dark background */
-img {
-  background-color: #374151;
+@layer base {
+  img {
+    background-color: #374151;
+  }
 }
 
 /* Ensure Next.js Image containers have dark backgrounds */

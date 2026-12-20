@@ -27,11 +27,11 @@ export const revalidate = 60;
 const PAGE_SIZE = 24;
 
 interface FanficsPageProps {
-  searchParams: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
 function buildFanficsHref(
-  searchParams: FanficsPageProps['searchParams'],
+  searchParams: Awaited<FanficsPageProps['searchParams']>,
   page: number
 ): string {
   const params = new URLSearchParams();
@@ -45,7 +45,8 @@ function buildFanficsHref(
   return qs ? `/fanfics?${qs}` : '/fanfics';
 }
 
-export default async function FanficsPage({ searchParams }: FanficsPageProps) {
+export default async function FanficsPage(props: FanficsPageProps) {
+  const searchParams = await props.searchParams;
   const supabase = await createClient();
 
   const search = typeof searchParams.search === 'string' ? searchParams.search : '';

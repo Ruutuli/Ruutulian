@@ -253,7 +253,7 @@ export function StoryAliasManager({ worldId, worldIsCanon }: StoryAliasManagerPr
                 type="text"
                 value={formData.name}
                 onChange={(e) => handleNameChange(e.target.value)}
-                className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded-sm text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                 placeholder="e.g., Roots of The Wild"
                 disabled={isCreating}
               />
@@ -264,7 +264,7 @@ export function StoryAliasManager({ worldId, worldIsCanon }: StoryAliasManagerPr
                 type="text"
                 value={formData.slug}
                 onChange={(e) => handleSlugChange(e.target.value)}
-                className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded-sm text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                 placeholder="Auto-generated from name"
                 disabled={isCreating}
               />
@@ -275,7 +275,7 @@ export function StoryAliasManager({ worldId, worldIsCanon }: StoryAliasManagerPr
               <textarea
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded-sm text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                 rows={2}
                 placeholder="Brief description of this storyline/continuity"
                 disabled={isCreating}
@@ -307,7 +307,7 @@ export function StoryAliasManager({ worldId, worldIsCanon }: StoryAliasManagerPr
                 type="text"
                 value={formData.name}
                 onChange={(e) => handleNameChange(e.target.value)}
-                className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded-sm text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                 disabled={isUpdating}
               />
             </div>
@@ -317,7 +317,7 @@ export function StoryAliasManager({ worldId, worldIsCanon }: StoryAliasManagerPr
                 type="text"
                 value={formData.slug}
                 onChange={(e) => handleSlugChange(e.target.value)}
-                className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded-sm text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                 disabled={isUpdating}
               />
               <p className="text-xs text-gray-500 mt-1">Slug will be auto-generated from name if you haven't manually edited it</p>
@@ -327,7 +327,7 @@ export function StoryAliasManager({ worldId, worldIsCanon }: StoryAliasManagerPr
               <textarea
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded-sm text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                 rows={2}
                 disabled={isUpdating}
               />
@@ -457,7 +457,7 @@ function StoryAliasItem({
             <div className="text-sm text-gray-400 mt-1">{alias.description}</div>
           )}
           <div className="text-xs text-gray-500 mt-2">
-            Slug: <code className="bg-gray-900/60 px-1 rounded">{alias.slug}</code>
+            Slug: <code className="bg-gray-900/60 px-1 rounded-sm">{alias.slug}</code>
           </div>
           {loadingUsage ? (
             <div className="text-xs text-gray-500 mt-2">Loading usage...</div>
@@ -480,7 +480,7 @@ function StoryAliasItem({
               <button
                 type="button"
                 onClick={onEdit}
-                className="px-3 py-1 text-sm bg-gray-700 text-gray-300 rounded hover:bg-gray-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-3 py-1 text-sm bg-gray-700 text-gray-300 rounded-sm hover:bg-gray-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 disabled={isDeleting}
               >
                 Edit
@@ -488,7 +488,7 @@ function StoryAliasItem({
               <button
                 type="button"
                 onClick={onDelete}
-                className="px-3 py-1 text-sm bg-red-700 text-white rounded hover:bg-red-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-3 py-1 text-sm bg-red-700 text-white rounded-sm hover:bg-red-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 disabled={isDeleting}
               >
                 Delete
@@ -509,7 +509,7 @@ function StoryAliasItem({
                 <button
                   type="button"
                   onClick={onConfirmDelete}
-                  className="px-3 py-1 text-sm bg-red-700 text-white rounded hover:bg-red-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-3 py-1 text-sm bg-red-700 text-white rounded-sm hover:bg-red-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   disabled={isDeleting}
                 >
                   {isDeleting ? 'Deleting...' : 'Confirm Delete'}
@@ -517,7 +517,7 @@ function StoryAliasItem({
                 <button
                   type="button"
                   onClick={onCancelDelete}
-                  className="px-3 py-1 text-sm bg-gray-700 text-gray-300 rounded hover:bg-gray-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-3 py-1 text-sm bg-gray-700 text-gray-300 rounded-sm hover:bg-gray-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   disabled={isDeleting}
                 >
                   Cancel

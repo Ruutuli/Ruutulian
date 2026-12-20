@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
-import { useForm, useFieldArray, Controller, type UseFormSetValue, type UseFormWatch, type Control } from 'react-hook-form';
+import { useForm, useFieldArray, Controller, type UseFormSetValue, type UseFormWatch, type Control, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import type { OC, TemplateType, World, RelationshipType } from '@/types/oc';
@@ -520,13 +520,13 @@ function NameAutocompleteInput({
         }}
         disabled={isSubmitting}
         placeholder={fieldName === 'first_name' ? 'Type first name...' : 'Type last name...'}
-        className="w-full px-4 py-2.5 bg-gray-900/60 border border-gray-500/60 rounded-lg text-gray-50 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500/70 focus:border-purple-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full px-4 py-2.5 bg-gray-900/60 border border-gray-500/60 rounded-lg text-gray-50 placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-purple-500/70 focus:border-purple-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
         autoComplete="off"
       />
       {showSuggestions && suggestions.length > 0 && (
         <ul
           ref={suggestionsRef}
-          className={`absolute z-[99999] w-full max-h-60 overflow-auto bg-gray-800 border border-gray-600 rounded-lg shadow-lg ${
+          className={`absolute z-99999 w-full max-h-60 overflow-auto bg-gray-800 border border-gray-600 rounded-lg shadow-lg ${
             showAbove ? 'bottom-full mb-1' : 'top-full mt-1'
           }`}
         >
@@ -785,7 +785,7 @@ function OCAutocompleteInput({
         }}
         disabled={isSubmitting}
         placeholder="Type to search existing OCs..."
-        className="w-full px-4 py-2.5 bg-gray-900/60 border border-gray-500/60 rounded-lg text-gray-50 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500/70 focus:border-purple-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full px-4 py-2.5 bg-gray-900/60 border border-gray-500/60 rounded-lg text-gray-50 placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-purple-500/70 focus:border-purple-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
         autoComplete="off"
       />
       {ocIdValue && (
@@ -797,7 +797,7 @@ function OCAutocompleteInput({
       {showSuggestions && suggestions.length > 0 && (
         <ul
           ref={suggestionsRef}
-          className={`absolute z-[99999] w-full max-h-60 overflow-auto bg-gray-800 border border-gray-600 rounded-lg shadow-lg ${
+          className={`absolute z-99999 w-full max-h-60 overflow-auto bg-gray-800 border border-gray-600 rounded-lg shadow-lg ${
             showAbove ? 'bottom-full mb-1' : 'top-full mt-1'
           }`}
         >
@@ -959,7 +959,7 @@ function RelationshipEntryInput({
                           {...field}
                           value={field.value || ''}
                           disabled={isSubmitting}
-                          className="w-full px-4 py-2.5 bg-gray-900/60 border border-gray-500/60 rounded-lg text-gray-50 focus:outline-none focus:ring-2 focus:ring-purple-500/70 focus:border-purple-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed appearance-none pr-10"
+                          className="w-full px-4 py-2.5 bg-gray-900/60 border border-gray-500/60 rounded-lg text-gray-50 focus:outline-hidden focus:ring-2 focus:ring-purple-500/70 focus:border-purple-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed appearance-none pr-10"
                         >
                           <option value="">Select type...</option>
                           {RELATIONSHIP_TYPES.map((type) => (
@@ -1116,8 +1116,8 @@ const ocSchema = z.object({
   ),
   status: z.enum(['alive', 'deceased', 'missing', 'unknown', 'au-only']),
   is_public: z.boolean(),
-  extra_fields: z.record(z.any()).default({}),
-  modular_fields: z.record(z.any()).optional(),
+  extra_fields: z.record(z.string(), z.any()).default({}),
+  modular_fields: z.record(z.string(), z.any()).optional(),
   story_alias_id: optionalUuid,
   
   // Overview
@@ -1210,7 +1210,7 @@ const ocSchema = z.object({
       name: z.string().min(1, 'Name is required'),
       relationship: z.string().optional(),
       description: z.string().optional(),
-      oc_id: z.string().uuid().optional().or(z.literal('')).transform(val => val === '' ? undefined : val),
+      oc_id: z.string().uuid().optional().or(z.literal('')).transform(val => val === '' ? undefined : val).optional(),
       oc_slug: z.string().optional(),
       relationship_type: z.enum(['lovers', 'crush', 'close_friend', 'friend', 'acquaintance', 'dislike', 'hate', 'neutral', 'family', 'rival', 'admire', 'other']).optional(),
       image_url: optionalUrl,
@@ -1233,7 +1233,7 @@ const ocSchema = z.object({
       name: z.string().min(1, 'Name is required'),
       relationship: z.string().optional(),
       description: z.string().optional(),
-      oc_id: z.string().uuid().optional().or(z.literal('')).transform(val => val === '' ? undefined : val),
+      oc_id: z.string().uuid().optional().or(z.literal('')).transform(val => val === '' ? undefined : val).optional(),
       oc_slug: z.string().optional(),
       relationship_type: z.enum(['lovers', 'crush', 'close_friend', 'friend', 'acquaintance', 'dislike', 'hate', 'neutral', 'family', 'rival', 'admire', 'other']).optional(),
       image_url: optionalUrl,
@@ -1256,7 +1256,7 @@ const ocSchema = z.object({
       name: z.string().min(1, 'Name is required'),
       relationship: z.string().optional(),
       description: z.string().optional(),
-      oc_id: z.string().uuid().optional().or(z.literal('')).transform(val => val === '' ? undefined : val),
+      oc_id: z.string().uuid().optional().or(z.literal('')).transform(val => val === '' ? undefined : val).optional(),
       oc_slug: z.string().optional(),
       relationship_type: z.enum(['lovers', 'crush', 'close_friend', 'friend', 'acquaintance', 'dislike', 'hate', 'neutral', 'family', 'rival', 'admire', 'other']).optional(),
       image_url: optionalUrl,
@@ -1279,7 +1279,7 @@ const ocSchema = z.object({
       name: z.string().min(1, 'Name is required'),
       relationship: z.string().optional(),
       description: z.string().optional(),
-      oc_id: z.string().uuid().optional().or(z.literal('')).transform(val => val === '' ? undefined : val),
+      oc_id: z.string().uuid().optional().or(z.literal('')).transform(val => val === '' ? undefined : val).optional(),
       oc_slug: z.string().optional(),
       relationship_type: z.enum(['lovers', 'crush', 'close_friend', 'friend', 'acquaintance', 'dislike', 'hate', 'neutral', 'family', 'rival', 'admire', 'other']).optional(),
       image_url: optionalUrl,
@@ -1302,7 +1302,7 @@ const ocSchema = z.object({
       name: z.string().min(1, 'Name is required'),
       relationship: z.string().optional(),
       description: z.string().optional(),
-      oc_id: z.string().uuid().optional().or(z.literal('')).transform(val => val === '' ? undefined : val),
+      oc_id: z.string().uuid().optional().or(z.literal('')).transform(val => val === '' ? undefined : val).optional(),
       oc_slug: z.string().optional(),
       relationship_type: z.enum(['lovers', 'crush', 'close_friend', 'friend', 'acquaintance', 'dislike', 'hate', 'neutral', 'family', 'rival', 'admire', 'other']).optional(),
       image_url: optionalUrl,
@@ -1823,7 +1823,7 @@ export function OCForm({ oc, identityId, reverseRelationships }: OCFormProps) {
   }, [oc?.name, defaultValues.other_relationships, reverseRelationships]);
 
   const methods = useForm<OCFormData>({
-    resolver: zodResolver(ocSchema),
+    resolver: zodResolver(ocSchema) as Resolver<OCFormData>,
     defaultValues,
   });
 
@@ -3843,7 +3843,7 @@ export function OCForm({ oc, identityId, reverseRelationships }: OCFormProps) {
                     variant="secondary"
                     onClick={() => removeGallery(index)}
                     disabled={isSubmitting}
-                    className="w-full sm:w-auto flex-shrink-0 sm:mt-0"
+                    className="w-full sm:w-auto shrink-0 sm:mt-0"
                   >
                     Remove
                   </FormButton>
@@ -4025,7 +4025,7 @@ export function OCForm({ oc, identityId, reverseRelationships }: OCFormProps) {
             type="checkbox"
             {...register('is_public')}
             disabled={isSubmitting}
-            className="h-4 w-4 text-purple-500 focus:ring-purple-500 border-gray-500 rounded bg-gray-800/60 disabled:opacity-50 cursor-pointer"
+            className="h-4 w-4 text-purple-500 focus:ring-purple-500 border-gray-500 rounded-sm bg-gray-800/60 disabled:opacity-50 cursor-pointer"
           />
           <label className="ml-2 block text-sm text-gray-200">
             Public (visible to everyone)
@@ -4155,7 +4155,7 @@ export function OCForm({ oc, identityId, reverseRelationships }: OCFormProps) {
               behavior: 'smooth',
             });
           }}
-          className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-50 p-3 sm:p-4 bg-gradient-to-br from-pink-600/90 to-pink-700/90 hover:from-pink-500/90 hover:to-pink-600/90 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 border-2 border-pink-400/50 backdrop-blur-sm"
+          className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-50 p-3 sm:p-4 bg-linear-to-br from-pink-600/90 to-pink-700/90 hover:from-pink-500/90 hover:to-pink-600/90 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 border-2 border-pink-400/50 backdrop-blur-xs"
           aria-label="Scroll to top"
         >
           <i className="fas fa-arrow-up text-xl"></i>

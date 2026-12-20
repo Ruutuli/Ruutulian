@@ -177,18 +177,18 @@ export function CurrentProjectsEditor() {
 
   if (isLoading) {
     return (
-      <div className="bg-gray-800 rounded-lg shadow p-6 border border-gray-700">
+      <div className="bg-gray-800 rounded-lg shadow-sm p-6 border border-gray-700">
         <div className="animate-pulse space-y-4">
-          <div className="h-6 bg-gray-700 rounded w-1/3"></div>
-          <div className="h-32 bg-gray-700 rounded"></div>
-          <div className="h-24 bg-gray-700 rounded"></div>
+          <div className="h-6 bg-gray-700 rounded-sm w-1/3"></div>
+          <div className="h-32 bg-gray-700 rounded-sm"></div>
+          <div className="h-24 bg-gray-700 rounded-sm"></div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="bg-gray-800 rounded-lg shadow p-4 md:p-6 border border-gray-700">
+    <div className="bg-gray-800 rounded-lg shadow-sm p-4 md:p-6 border border-gray-700">
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-xl md:text-2xl font-bold text-gray-100 flex items-center gap-2">
           <i className="fas fa-folder-open text-purple-400"></i>
@@ -217,7 +217,7 @@ export function CurrentProjectsEditor() {
           <textarea
             value={data.description}
             onChange={(e) => setData((prev) => ({ ...prev, description: e.target.value }))}
-            className="w-full px-3 py-2 bg-gray-700 text-gray-100 rounded border border-gray-600 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500"
+            className="w-full px-3 py-2 bg-gray-700 text-gray-100 rounded-sm border border-gray-600 focus:border-purple-500 focus:outline-hidden focus:ring-1 focus:ring-purple-500"
             rows={4}
             placeholder="Enter description for the current projects section..."
           />
@@ -229,7 +229,7 @@ export function CurrentProjectsEditor() {
             <label className="block text-sm font-medium text-gray-300">Project Items</label>
             <button
               onClick={handleAddProject}
-              className="px-3 py-1.5 bg-purple-600 text-white rounded hover:bg-purple-700 transition-colors text-sm flex items-center gap-2"
+              className="px-3 py-1.5 bg-purple-600 text-white rounded-sm hover:bg-purple-700 transition-colors text-sm flex items-center gap-2"
             >
               <i className="fas fa-plus"></i>
               Add Project
@@ -259,7 +259,7 @@ export function CurrentProjectsEditor() {
                       type="text"
                       value={item.title}
                       onChange={(e) => handleUpdateProject(index, 'title', e.target.value)}
-                      className="w-full px-3 py-2 bg-gray-800 text-gray-100 rounded border border-gray-600 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 text-sm"
+                      className="w-full px-3 py-2 bg-gray-800 text-gray-100 rounded-sm border border-gray-600 focus:border-purple-500 focus:outline-hidden focus:ring-1 focus:ring-purple-500 text-sm"
                       placeholder="Project title"
                     />
                   </div>
@@ -270,7 +270,7 @@ export function CurrentProjectsEditor() {
                       type="text"
                       value={item.description}
                       onChange={(e) => handleUpdateProject(index, 'description', e.target.value)}
-                      className="w-full px-3 py-2 bg-gray-800 text-gray-100 rounded border border-gray-600 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 text-sm"
+                      className="w-full px-3 py-2 bg-gray-800 text-gray-100 rounded-sm border border-gray-600 focus:border-purple-500 focus:outline-hidden focus:ring-1 focus:ring-purple-500 text-sm"
                       placeholder="Project description"
                     />
                   </div>
@@ -280,7 +280,7 @@ export function CurrentProjectsEditor() {
                     <select
                       value={item.icon}
                       onChange={(e) => handleUpdateProject(index, 'icon', e.target.value)}
-                      className="w-full px-3 py-2 bg-gray-800 text-gray-100 rounded border border-gray-600 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 text-sm"
+                      className="w-full px-3 py-2 bg-gray-800 text-gray-100 rounded-sm border border-gray-600 focus:border-purple-500 focus:outline-hidden focus:ring-1 focus:ring-purple-500 text-sm"
                     >
                       {ICON_OPTIONS.map((option) => (
                         <option key={option.value} value={option.value}>
@@ -295,7 +295,7 @@ export function CurrentProjectsEditor() {
                     <select
                       value={item.color}
                       onChange={(e) => handleUpdateProject(index, 'color', e.target.value)}
-                      className="w-full px-3 py-2 bg-gray-800 text-gray-100 rounded border border-gray-600 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 text-sm"
+                      className="w-full px-3 py-2 bg-gray-800 text-gray-100 rounded-sm border border-gray-600 focus:border-purple-500 focus:outline-hidden focus:ring-1 focus:ring-purple-500 text-sm"
                     >
                       {COLOR_OPTIONS.map((option) => (
                         <option key={option.value} value={option.value}>

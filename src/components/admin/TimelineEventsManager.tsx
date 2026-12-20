@@ -336,14 +336,14 @@ function CharacterAutocompleteInput({
         }}
         disabled={disabled}
         placeholder={placeholder || 'Select character or type custom name...'}
-        className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 disabled:opacity-50 transition-all"
+        className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 disabled:opacity-50 transition-all"
         autoComplete="off"
       />
       
       {showSuggestions && (filteredSuggestions.length > 0 || (inputValue.trim() && !exactMatch)) && (
         <ul
           ref={suggestionsRef}
-          className={`absolute z-[99999] w-full max-h-60 overflow-auto bg-gray-800 border border-gray-600 rounded-lg shadow-lg ${
+          className={`absolute z-99999 w-full max-h-60 overflow-auto bg-gray-800 border border-gray-600 rounded-lg shadow-lg ${
             showAbove ? 'bottom-full mb-1' : 'top-full mt-1'
           }`}
         >
@@ -623,7 +623,7 @@ function CharactersEditModal({
                           }
                         }}
                         placeholder={calculatedAge !== null ? String(calculatedAge) : 'Age'}
-                        className="w-full px-2 py-2 bg-gray-900/60 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-center"
+                        className="w-full px-2 py-2 bg-gray-900/60 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-center"
                         title={calculatedAge !== null && char.age === null ? `Auto-calculated: ${calculatedAge}` : 'Enter age manually'}
                       />
                     </div>
@@ -636,14 +636,14 @@ function CharactersEditModal({
                         value={char.role || ''}
                         onChange={(e) => updateCharacterField(index, 'role', e.target.value)}
                         placeholder="Role"
-                        className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                        className="w-full px-3 py-2 bg-gray-900/60 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
                       />
                     </div>
                     <div className="flex items-end pt-6 sm:pt-0 w-full sm:w-auto shrink-0">
                       <button
                         type="button"
                         onClick={() => removeCharacter(index)}
-                        className="w-full sm:w-auto px-4 py-2 bg-red-600/80 text-white rounded-lg hover:bg-red-600 transition-colors font-medium text-sm shadow-sm whitespace-nowrap"
+                        className="w-full sm:w-auto px-4 py-2 bg-red-600/80 text-white rounded-lg hover:bg-red-600 transition-colors font-medium text-sm shadow-xs whitespace-nowrap"
                         title="Remove this character"
                       >
                         <i className="fas fa-trash mr-1.5" aria-hidden="true"></i>
@@ -667,7 +667,7 @@ function CharactersEditModal({
           <button
             type="button"
             onClick={addCharacter}
-            className="px-4 py-2 text-sm bg-pink-600 text-white rounded-lg hover:bg-pink-700 transition-colors font-medium shadow-sm"
+            className="px-4 py-2 text-sm bg-pink-600 text-white rounded-lg hover:bg-pink-700 transition-colors font-medium shadow-xs"
           >
             <i className="fas fa-plus mr-1.5" aria-hidden="true"></i>
             Add Character
@@ -677,14 +677,14 @@ function CharactersEditModal({
         <div className="flex gap-2 mt-6">
           <button
             onClick={onClose}
-            className="flex-1 px-4 py-2 bg-gray-700 text-gray-300 rounded hover:bg-gray-600 transition-colors"
+            className="flex-1 px-4 py-2 bg-gray-700 text-gray-300 rounded-sm hover:bg-gray-600 transition-colors"
           >
             Cancel
           </button>
           <button
             onClick={handleSave}
             disabled={isSaving}
-            className="flex-1 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors disabled:opacity-50"
+            className="flex-1 px-4 py-2 bg-green-600 text-white rounded-sm hover:bg-green-700 transition-colors disabled:opacity-50"
           >
             {isSaving ? 'Saving...' : 'Save Characters'}
           </button>
@@ -1572,13 +1572,13 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
               {availableEvents.map((event) => (
                 <div
                   key={event.id}
-                  className="flex items-center justify-between p-3 bg-gray-800/50 rounded border border-gray-700 hover:bg-gray-800"
+                  className="flex items-center justify-between p-3 bg-gray-800/50 rounded-sm border border-gray-700 hover:bg-gray-800"
                 >
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
                       <h5 className="text-sm font-medium text-gray-100">{event.title}</h5>
                       {event.is_key_event && (
-                        <span className="px-2 py-0.5 bg-yellow-600/30 text-yellow-300 rounded text-xs">
+                        <span className="px-2 py-0.5 bg-yellow-600/30 text-yellow-300 rounded-sm text-xs">
                           KEY
                         </span>
                       )}
@@ -1593,7 +1593,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                   <button
                     onClick={() => handleAddExistingEvent(event.id)}
                     disabled={isSaving}
-                    className="ml-4 px-3 py-1 bg-green-600 text-white rounded hover:bg-green-700 disabled:opacity-50"
+                    className="ml-4 px-3 py-1 bg-green-600 text-white rounded-sm hover:bg-green-700 disabled:opacity-50"
                   >
                     Add
                   </button>
@@ -1660,7 +1660,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                   value={bulkEditValues.title || ''}
                   onChange={(e) => setBulkEditValues({ ...bulkEditValues, title: e.target.value })}
                   placeholder="Leave empty to not change"
-                  className="w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded text-gray-100"
+                  className="w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded-sm text-gray-100"
                 />
               </div>
               <div>
@@ -1670,7 +1670,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                   value={bulkEditValues.location || ''}
                   onChange={(e) => setBulkEditValues({ ...bulkEditValues, location: e.target.value })}
                   placeholder="Leave empty to not change"
-                  className="w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded text-gray-100"
+                  className="w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded-sm text-gray-100"
                 />
               </div>
               <div>
@@ -1679,7 +1679,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                     type="checkbox"
                     checked={bulkEditValues.is_key_event ?? false}
                     onChange={(e) => setBulkEditValues({ ...bulkEditValues, is_key_event: e.target.checked })}
-                    className="w-4 h-4 text-purple-600 bg-gray-800 border-gray-700 rounded"
+                    className="w-4 h-4 text-purple-600 bg-gray-800 border-gray-700 rounded-sm"
                   />
                   <span className="text-sm font-medium text-gray-300">Key Event</span>
                 </label>
@@ -1721,14 +1721,14 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                   setShowBulkEditModal(false);
                   setBulkEditValues({});
                 }}
-                className="flex-1 px-4 py-2 bg-gray-700 text-gray-300 rounded hover:bg-gray-600 transition-colors"
+                className="flex-1 px-4 py-2 bg-gray-700 text-gray-300 rounded-sm hover:bg-gray-600 transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={handleBulkEdit}
                 disabled={isSaving}
-                className="flex-1 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors disabled:opacity-50"
+                className="flex-1 px-4 py-2 bg-green-600 text-white rounded-sm hover:bg-green-700 transition-colors disabled:opacity-50"
               >
                 Apply Changes
               </button>
@@ -1794,7 +1794,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                       type="checkbox"
                       checked={selectedEventIds.size === sortedEvents.length && sortedEvents.length > 0}
                       onChange={toggleSelectAll}
-                      className="w-4 h-4 text-purple-600 bg-gray-800 border-gray-700 rounded cursor-pointer"
+                      className="w-4 h-4 text-purple-600 bg-gray-800 border-gray-700 rounded-sm cursor-pointer"
                     />
                   </th>
                   <th className="p-3 text-left text-sm font-semibold text-gray-300 sticky left-12 bg-gray-800 z-30 border-r border-gray-700 min-w-[50px] shadow-[2px_0_4px_rgba(0,0,0,0.1)]">#</th>
@@ -1829,7 +1829,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                         type="checkbox"
                         checked={isSelected}
                         onChange={() => toggleRowSelection(event.id)}
-                        className="w-4 h-4 text-purple-600 bg-gray-800 border-gray-700 rounded cursor-pointer"
+                        className="w-4 h-4 text-purple-600 bg-gray-800 border-gray-700 rounded-sm cursor-pointer"
                       />
                     </td>
                     <td className="p-3 text-sm text-gray-400 font-mono sticky left-12 bg-inherit z-20 border-r border-gray-700/50 text-center shadow-[2px_0_4px_rgba(0,0,0,0.1)]">
@@ -1843,7 +1843,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                             moveEvent(sortedEvents, index, 'up');
                           }}
                           disabled={index === 0 || isSaving}
-                          className="px-2 py-1 bg-gray-700 hover:bg-gray-600 text-gray-300 rounded disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                          className="px-2 py-1 bg-gray-700 hover:bg-gray-600 text-gray-300 rounded-sm disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                           title="Move up"
                         >
                           <i className="fas fa-chevron-up text-xs" aria-hidden="true"></i>
@@ -1854,7 +1854,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                             moveEvent(sortedEvents, index, 'down');
                           }}
                           disabled={index === sortedEvents.length - 1 || isSaving}
-                          className="px-2 py-1 bg-gray-700 hover:bg-gray-600 text-gray-300 rounded disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                          className="px-2 py-1 bg-gray-700 hover:bg-gray-600 text-gray-300 rounded-sm disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                           title="Move down"
                         >
                           <i className="fas fa-chevron-down text-xs" aria-hidden="true"></i>
@@ -1881,7 +1881,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                             }
                           }}
                           onClick={(e) => e.stopPropagation()}
-                          className="w-full px-2 py-1.5 bg-gray-900 border border-purple-500 rounded text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                          className="w-full px-2 py-1.5 bg-gray-900 border border-purple-500 rounded-sm text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                           autoFocus
                         />
                       ) : (
@@ -1929,7 +1929,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                             <div className="mt-4 flex gap-2">
                               <button
                                 onClick={() => setEditingDateEventId(null)}
-                                className="flex-1 px-4 py-2 bg-gray-700 text-gray-300 rounded hover:bg-gray-600"
+                                className="flex-1 px-4 py-2 bg-gray-700 text-gray-300 rounded-sm hover:bg-gray-600"
                               >
                                 Done
                               </button>
@@ -1984,7 +1984,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                                   e.stopPropagation();
                                   setEditingCategoryEventId(null);
                                 }}
-                                className="flex-1 px-2 py-1 bg-green-600 text-white rounded text-xs hover:bg-green-700"
+                                className="flex-1 px-2 py-1 bg-green-600 text-white rounded-sm text-xs hover:bg-green-700"
                               >
                                 Done
                               </button>
@@ -1994,7 +1994,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                                   handleInlineFieldChange(event.id, 'categories', []);
                                   setEditingCategoryEventId(null);
                                 }}
-                                className="px-2 py-1 bg-red-600 text-white rounded text-xs hover:bg-red-700"
+                                className="px-2 py-1 bg-red-600 text-white rounded-sm text-xs hover:bg-red-700"
                               >
                                 Clear
                               </button>
@@ -2008,7 +2008,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                               {displayEvent.categories.map((cat) => (
                                 <span
                                   key={cat}
-                                  className={`text-xs px-1.5 py-0.5 rounded border ${getCategoryColorClasses(cat)}`}
+                                  className={`text-xs px-1.5 py-0.5 rounded-sm border ${getCategoryColorClasses(cat)}`}
                                 >
                                   {cat}
                                 </span>
@@ -2038,7 +2038,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                           handleInlineFieldChange(event.id, 'is_key_event', e.target.checked);
                         }}
                         onClick={(e) => e.stopPropagation()}
-                        className="w-4 h-4 text-purple-600 bg-gray-800 border-gray-700 rounded cursor-pointer"
+                        className="w-4 h-4 text-purple-600 bg-gray-800 border-gray-700 rounded-sm cursor-pointer"
                       />
                     </td>
                     <td 
@@ -2061,7 +2061,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                             }
                           }}
                           onClick={(e) => e.stopPropagation()}
-                          className="w-full px-2 py-1.5 bg-gray-900 border border-purple-500 rounded text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                          className="w-full px-2 py-1.5 bg-gray-900 border border-purple-500 rounded-sm text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                           autoFocus
                         />
                       ) : (
@@ -2128,7 +2128,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                             }
                           }}
                           onClick={(e) => e.stopPropagation()}
-                          className="w-full px-2 py-1.5 bg-gray-900 border border-purple-500 rounded text-gray-100 text-xs focus:outline-none focus:ring-2 focus:ring-purple-500 resize-none"
+                          className="w-full px-2 py-1.5 bg-gray-900 border border-purple-500 rounded-sm text-gray-100 text-xs focus:outline-hidden focus:ring-2 focus:ring-purple-500 resize-none"
                           rows={3}
                           autoFocus
                         />
@@ -2148,7 +2148,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                           <button
                             onClick={() => saveRowChanges(event.id)}
                             disabled={isSaving}
-                            className="px-2 py-1 bg-green-600 text-white rounded text-xs hover:bg-green-700 disabled:opacity-50"
+                            className="px-2 py-1 bg-green-600 text-white rounded-sm text-xs hover:bg-green-700 disabled:opacity-50"
                             title="Save changes"
                           >
                             💾
@@ -2156,7 +2156,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                         )}
                         <button
                           onClick={() => setEditingEventId(event.id)}
-                          className="px-2 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700"
+                          className="px-2 py-1 bg-blue-600 text-white rounded-sm text-xs hover:bg-blue-700"
                           title="Full edit"
                         >
                           Edit
@@ -2164,7 +2164,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                         <button
                           onClick={() => removeEventFromTimeline(event.id)}
                           disabled={isSaving}
-                          className="px-2 py-1 bg-orange-500 text-white rounded text-xs hover:bg-orange-600 disabled:opacity-50"
+                          className="px-2 py-1 bg-orange-500 text-white rounded-sm text-xs hover:bg-orange-600 disabled:opacity-50"
                           title="Remove"
                         >
                           Remove
@@ -2172,7 +2172,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                         <button
                           onClick={() => deleteEvent(event.id)}
                           disabled={isSaving}
-                          className="px-2 py-1 bg-red-600 text-white rounded text-xs hover:bg-red-700 disabled:opacity-50"
+                          className="px-2 py-1 bg-red-600 text-white rounded-sm text-xs hover:bg-red-700 disabled:opacity-50"
                           title="Delete"
                         >
                           Delete
@@ -2201,7 +2201,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                     <span className="text-sm text-gray-400 font-mono">#{index + 1}</span>
                     <h4 className="text-lg font-semibold text-gray-100">{event.title}</h4>
                     {event.is_key_event && (
-                      <span className="px-2 py-1 bg-yellow-600/30 text-yellow-300 rounded text-xs font-semibold">
+                      <span className="px-2 py-1 bg-yellow-600/30 text-yellow-300 rounded-sm text-xs font-semibold">
                         KEY EVENT
                       </span>
                     )}
@@ -2216,7 +2216,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                       {event.categories.map((cat) => (
                         <span
                           key={cat}
-                          className={`text-xs px-2 py-0.5 rounded border ${getCategoryColorClasses(cat)}`}
+                          className={`text-xs px-2 py-0.5 rounded-sm border ${getCategoryColorClasses(cat)}`}
                         >
                           {cat}
                         </span>
@@ -2255,7 +2255,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                   <button
                     onClick={() => moveEvent(sortedEvents, index, 'up')}
                     disabled={index === 0 || isSaving}
-                    className="px-3 py-1 bg-gray-700 text-gray-200 rounded hover:bg-gray-600 disabled:opacity-50"
+                    className="px-3 py-1 bg-gray-700 text-gray-200 rounded-sm hover:bg-gray-600 disabled:opacity-50"
                     title="Move earlier (e.g. same-day order)"
                   >
                     ↑
@@ -2263,21 +2263,21 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                   <button
                     onClick={() => moveEvent(sortedEvents, index, 'down')}
                     disabled={index === sortedEvents.length - 1 || isSaving}
-                    className="px-3 py-1 bg-gray-700 text-gray-200 rounded hover:bg-gray-600 disabled:opacity-50"
+                    className="px-3 py-1 bg-gray-700 text-gray-200 rounded-sm hover:bg-gray-600 disabled:opacity-50"
                     title="Move later (e.g. same-day order)"
                   >
                     ↓
                   </button>
                   <button
                     onClick={() => setEditingEventId(event.id)}
-                    className="px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700"
+                    className="px-3 py-1 bg-blue-600 text-white rounded-sm hover:bg-blue-700"
                   >
                     Edit
                   </button>
                   <button
                     onClick={() => removeEventFromTimeline(event.id)}
                     disabled={isSaving}
-                    className="px-3 py-1 bg-orange-500 text-white rounded hover:bg-orange-600 disabled:opacity-50"
+                    className="px-3 py-1 bg-orange-500 text-white rounded-sm hover:bg-orange-600 disabled:opacity-50"
                     title="Remove from timeline"
                   >
                     Remove
@@ -2285,7 +2285,7 @@ export function TimelineEventsManager({ timelineId }: TimelineEventsManagerProps
                   <button
                     onClick={() => deleteEvent(event.id)}
                     disabled={isSaving}
-                    className="px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700 disabled:opacity-50"
+                    className="px-3 py-1 bg-red-600 text-white rounded-sm hover:bg-red-700 disabled:opacity-50"
                     title="Delete permanently"
                   >
                     Delete

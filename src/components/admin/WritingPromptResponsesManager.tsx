@@ -129,7 +129,7 @@ export function WritingPromptResponsesManager() {
             <select
               value={filterCategory}
               onChange={(e) => setFilterCategory(e.target.value)}
-              className="w-full px-3 py-2 bg-gray-700 text-gray-100 rounded-md border border-gray-600 focus:outline-none focus:border-purple-500"
+              className="w-full px-3 py-2 bg-gray-700 text-gray-100 rounded-md border border-gray-600 focus:outline-hidden focus:border-purple-500"
             >
               <option value="">All Categories</option>
               {categories.map(cat => (
@@ -144,7 +144,7 @@ export function WritingPromptResponsesManager() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by prompt, response, or character name..."
-              className="w-full px-3 py-2 bg-gray-700 text-gray-100 rounded-md border border-gray-600 focus:outline-none focus:border-purple-500"
+              className="w-full px-3 py-2 bg-gray-700 text-gray-100 rounded-md border border-gray-600 focus:outline-hidden focus:border-purple-500"
             />
           </div>
         </div>
@@ -168,7 +168,7 @@ export function WritingPromptResponsesManager() {
               <div className="flex items-start justify-between gap-4 mb-4">
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-2 flex-wrap">
-                    <span className="px-3 py-1 bg-gradient-to-r from-purple-500/20 to-pink-500/20 text-purple-300 rounded-full text-xs font-medium border border-purple-500/30">
+                    <span className="px-3 py-1 bg-linear-to-r from-purple-500/20 to-pink-500/20 text-purple-300 rounded-full text-xs font-medium border border-purple-500/30">
                       {response.category}
                     </span>
                     {response.oc && (
@@ -193,7 +193,7 @@ export function WritingPromptResponsesManager() {
                       </>
                     )}
                   </div>
-                  <div className="mb-3 p-3 bg-gray-900/50 rounded border border-gray-700/50">
+                  <div className="mb-3 p-3 bg-gray-900/50 rounded-sm border border-gray-700/50">
                     <div className="text-gray-400 text-xs uppercase tracking-wider mb-1">Prompt</div>
                     <p className="text-gray-200">{response.prompt_text}</p>
                   </div>
@@ -210,13 +210,13 @@ export function WritingPromptResponsesManager() {
                 <div className="flex items-center gap-2">
                   <Link
                     href={`/admin/writing-prompt-responses/${response.id}`}
-                    className="px-3 py-1.5 bg-purple-500/20 text-purple-300 border border-purple-500/30 rounded text-sm font-medium hover:bg-purple-500/30 transition-colors"
+                    className="px-3 py-1.5 bg-purple-500/20 text-purple-300 border border-purple-500/30 rounded-sm text-sm font-medium hover:bg-purple-500/30 transition-colors"
                   >
                     <i className="fas fa-edit"></i>
                   </Link>
                   <button
                     onClick={() => handleDelete(response.id)}
-                    className="px-3 py-1.5 bg-red-500/20 text-red-300 border border-red-500/30 rounded text-sm font-medium hover:bg-red-500/30 transition-colors"
+                    className="px-3 py-1.5 bg-red-500/20 text-red-300 border border-red-500/30 rounded-sm text-sm font-medium hover:bg-red-500/30 transition-colors"
                   >
                     <i className="fas fa-trash"></i>
                   </button>

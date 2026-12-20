@@ -57,11 +57,11 @@ export function RecentPageViewsTable({
                   </div>
                 </td>
                 <td className="py-3 pr-4">
-                  <span className="inline-block px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-xs uppercase tracking-wide">
+                  <span className="inline-block px-2 py-0.5 rounded-sm bg-purple-500/20 text-purple-300 text-xs uppercase tracking-wide">
                     {formatEntityTypeLabel(event.entity_type)}
                   </span>
                 </td>
-                <td className="py-3 pr-4 text-gray-200 max-w-[12rem] truncate">
+                <td className="py-3 pr-4 text-gray-200 max-w-48 truncate">
                   {publicPath ? (
                     <Link
                       href={publicPath}
@@ -75,7 +75,7 @@ export function RecentPageViewsTable({
                     target
                   )}
                 </td>
-                <td className="py-3 text-gray-400 font-mono text-xs truncate max-w-[14rem]">
+                <td className="py-3 text-gray-400 font-mono text-xs truncate max-w-56">
                   {publicPath ?? event.path ?? '—'}
                 </td>
               </tr>

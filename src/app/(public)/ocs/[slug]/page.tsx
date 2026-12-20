@@ -471,7 +471,7 @@ export default async function OCDetailPage({
           
           return (
             <div key={field.key} className="flex items-start gap-2" suppressHydrationWarning>
-              <i className="fas fa-circle text-gray-500 mt-1.5 flex-shrink-0 text-xs" aria-hidden="true" suppressHydrationWarning></i>
+              <i className="fas fa-circle text-gray-500 mt-1.5 shrink-0 text-xs" aria-hidden="true" suppressHydrationWarning></i>
               <div className="flex-1">
                 <span className="font-semibold text-gray-200">{field.label}: </span>
                 <div className="mt-1">{rendered}</div>
@@ -504,7 +504,7 @@ export default async function OCDetailPage({
 
       <OCPageLayout oc={typedOc}>
         <div className="flex flex-col lg:flex-row gap-4 md:gap-6 lg:gap-8" suppressHydrationWarning>
-          <div className="w-full lg:w-96 flex-shrink-0 lg:sticky lg:top-20 lg:self-start lg:h-fit" suppressHydrationWarning>
+          <div className="w-full lg:w-96 shrink-0 lg:sticky lg:top-20 lg:self-start lg:h-fit" suppressHydrationWarning>
             <OCInfobox oc={typedOc} />
 
             {/* Tags */}
@@ -516,15 +516,15 @@ export default async function OCDetailPage({
           </div>
           <div id="oc-content" className="flex-1 space-y-4 md:space-y-6" suppressHydrationWarning>
             {/* Header - smaller, next to sidebar */}
-            <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-gray-800/80 via-gray-800/60 to-gray-900/80 p-3 md:p-4 lg:p-5 border border-gray-700/50 shadow-lg backdrop-blur-sm" suppressHydrationWarning>
+            <div className="relative overflow-hidden rounded-xl bg-linear-to-br from-gray-800/80 via-gray-800/60 to-gray-900/80 p-3 md:p-4 lg:p-5 border border-gray-700/50 shadow-lg backdrop-blur-xs" suppressHydrationWarning>
               <div className="absolute top-3 right-3 z-10">
                 <PublicEditLink href={`/admin/ocs/${typedOc.id}`} />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 via-transparent to-blue-500/5 pointer-events-none" suppressHydrationWarning></div>
+              <div className="absolute inset-0 bg-linear-to-br from-purple-500/5 via-transparent to-blue-500/5 pointer-events-none" suppressHydrationWarning></div>
               <div className="relative flex items-start gap-4" suppressHydrationWarning>
                 {typedOc.world?.icon_url && (
-                  <div className="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 group">
-                    <div className="absolute inset-0 bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-lg blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <div className="relative w-12 h-12 md:w-14 md:h-14 shrink-0 group">
+                    <div className="absolute inset-0 bg-linear-to-br from-purple-500/20 to-blue-500/20 rounded-lg blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     <div className="relative w-full h-full">
                       <Image
                         src={typedOc.world.icon_url?.includes('drive.google.com')
@@ -546,7 +546,7 @@ export default async function OCDetailPage({
                 <div className="flex-1 min-w-0" suppressHydrationWarning>
                   <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-100 mb-2 flex items-center gap-2 leading-tight" suppressHydrationWarning>
                     <i className="fas fa-user text-purple-400 text-xl md:text-2xl lg:text-3xl" aria-hidden="true" suppressHydrationWarning></i>
-                    <span className="bg-gradient-to-r from-gray-100 via-gray-50 to-gray-200 bg-clip-text text-transparent">
+                    <span className="bg-linear-to-r from-gray-100 via-gray-50 to-gray-200 bg-clip-text text-transparent">
                       {typedOc.name}
                     </span>
                   </h1>
@@ -555,7 +555,7 @@ export default async function OCDetailPage({
                       <Link 
                         href={`/worlds/${typedOc.world.slug}`}
                         prefetch={true}
-                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 hover:text-blue-300 transition-all duration-200 border border-blue-500/20 hover:border-blue-500/40 group/link backdrop-blur-sm text-sm"
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 hover:text-blue-300 transition-all duration-200 border border-blue-500/20 hover:border-blue-500/40 group/link backdrop-blur-xs text-sm"
                         suppressHydrationWarning
                       >
                         <i className="fas fa-globe text-xs group-hover/link:scale-110 transition-transform duration-200" aria-hidden="true" suppressHydrationWarning></i>
@@ -588,9 +588,9 @@ export default async function OCDetailPage({
               if (alternativeVersions.length === 0) return null;
 
               return (
-                <div className="wiki-card p-4 md:p-6 border-2 border-purple-500/30 bg-gradient-to-br from-purple-500/10 to-purple-600/5" suppressHydrationWarning>
+                <div className="wiki-card p-4 md:p-6 border-2 border-purple-500/30 bg-linear-to-br from-purple-500/10 to-purple-600/5" suppressHydrationWarning>
                   <div className="flex items-start gap-3" suppressHydrationWarning>
-                    <i className="fas fa-info-circle text-purple-400 text-xl mt-0.5 flex-shrink-0" aria-hidden="true" suppressHydrationWarning></i>
+                    <i className="fas fa-info-circle text-purple-400 text-xl mt-0.5 shrink-0" aria-hidden="true" suppressHydrationWarning></i>
                     <div className="flex-1 space-y-2" suppressHydrationWarning>
                       <p className="text-gray-200 font-medium" suppressHydrationWarning>
                         Alternative Versions Available:
@@ -644,7 +644,7 @@ export default async function OCDetailPage({
                 <div className="space-y-4 text-gray-300">
                   {/* Story Alias - Special badge */}
                   {typedOc.story_alias && (
-                    <div className="p-4 bg-gradient-to-br from-purple-500/10 to-purple-600/5 rounded-lg border border-purple-500/20">
+                    <div className="p-4 bg-linear-to-br from-purple-500/10 to-purple-600/5 rounded-lg border border-purple-500/20">
                       <div className="flex items-center gap-2 mb-2">
                         <i className="fas fa-bookmark text-purple-400" aria-hidden="true" suppressHydrationWarning></i>
                         <span className="font-semibold text-gray-200 text-sm uppercase tracking-wide">Story Alias</span>
@@ -658,7 +658,7 @@ export default async function OCDetailPage({
                   {/* Core Info Grid */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {typedOc.species && (
-                      <div className="p-4 bg-gradient-to-br from-blue-500/10 to-blue-600/5 rounded-lg border border-blue-500/20 hover:border-blue-500/40 transition-colors">
+                      <div className="p-4 bg-linear-to-br from-blue-500/10 to-blue-600/5 rounded-lg border border-blue-500/20 hover:border-blue-500/40 transition-colors">
                         <div className="flex items-center gap-2 mb-2">
                           <i className="fas fa-dna text-blue-400"></i>
                           <span className="font-semibold text-gray-200">Species</span>
@@ -669,7 +669,7 @@ export default async function OCDetailPage({
                       </div>
                     )}
                     {typedOc.occupation && (
-                      <div className="p-4 bg-gradient-to-br from-blue-500/10 to-blue-600/5 rounded-lg border border-blue-500/20 hover:border-blue-500/40 transition-colors">
+                      <div className="p-4 bg-linear-to-br from-blue-500/10 to-blue-600/5 rounded-lg border border-blue-500/20 hover:border-blue-500/40 transition-colors">
                         <div className="flex items-center gap-2 mb-2">
                           <i className="fas fa-briefcase text-blue-400" aria-hidden="true" suppressHydrationWarning></i>
                           <span className="font-semibold text-gray-200">Occupation</span>
@@ -683,7 +683,7 @@ export default async function OCDetailPage({
 
                   {/* Aliases */}
                   {typedOc.aliases && (
-                    <div className="p-4 bg-gradient-to-br from-gray-700/30 to-gray-800/20 rounded-lg border border-gray-600/30">
+                    <div className="p-4 bg-linear-to-br from-gray-700/30 to-gray-800/20 rounded-lg border border-gray-600/30">
                       <div className="flex items-center gap-2 mb-2">
                         <i className="fas fa-tag text-blue-400"></i>
                         <span className="font-semibold text-gray-200">Aliases</span>
@@ -696,7 +696,7 @@ export default async function OCDetailPage({
 
                   {/* Affiliations */}
                   {typedOc.affiliations && (
-                    <div className="p-4 bg-gradient-to-br from-gray-700/30 to-gray-800/20 rounded-lg border border-gray-600/30">
+                    <div className="p-4 bg-linear-to-br from-gray-700/30 to-gray-800/20 rounded-lg border border-gray-600/30">
                       <div className="flex items-center gap-2 mb-2">
                         <i className="fas fa-users-cog text-blue-400" aria-hidden="true" suppressHydrationWarning></i>
                         <span className="font-semibold text-gray-200">Affiliations</span>
@@ -711,7 +711,7 @@ export default async function OCDetailPage({
                   {(typedOc.romantic_orientation || typedOc.sexual_orientation) && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {typedOc.romantic_orientation && (
-                        <div className="p-4 bg-gradient-to-br from-red-500/10 to-pink-600/5 rounded-lg border border-red-500/20 hover:border-red-500/40 transition-colors">
+                        <div className="p-4 bg-linear-to-br from-red-500/10 to-pink-600/5 rounded-lg border border-red-500/20 hover:border-red-500/40 transition-colors">
                           <div className="flex items-center gap-2 mb-2">
                             <i className="fas fa-heart text-red-400"></i>
                             <span className="font-semibold text-gray-200">Romantic Orientation</span>
@@ -722,7 +722,7 @@ export default async function OCDetailPage({
                         </div>
                       )}
                       {typedOc.sexual_orientation && (
-                        <div className="p-4 bg-gradient-to-br from-rose-500/10 to-rose-600/5 rounded-lg border border-rose-500/20 hover:border-rose-500/40 transition-colors">
+                        <div className="p-4 bg-linear-to-br from-rose-500/10 to-rose-600/5 rounded-lg border border-rose-500/20 hover:border-rose-500/40 transition-colors">
                           <div className="flex items-center gap-2 mb-2">
                             <i className="fas fa-heart text-rose-400" aria-hidden="true" suppressHydrationWarning></i>
                             <span className="font-semibold text-gray-200">Sexual Orientation</span>
@@ -737,7 +737,7 @@ export default async function OCDetailPage({
 
                   {/* Development Status */}
                   {oc.development_status && (
-                    <div className="p-4 bg-gradient-to-br from-gray-700/30 to-gray-800/20 rounded-lg border border-gray-600/30">
+                    <div className="p-4 bg-linear-to-br from-gray-700/30 to-gray-800/20 rounded-lg border border-gray-600/30">
                       <div className="flex items-center gap-2 mb-2">
                         <i className="fas fa-tasks text-blue-400"></i>
                         <span className="font-semibold text-gray-200">Development Status</span>
@@ -764,7 +764,7 @@ export default async function OCDetailPage({
                 <div className="space-y-4 text-gray-300">
                   {/* Ethnicity */}
                   {oc.ethnicity && (
-                    <div className="p-4 bg-gradient-to-br from-green-500/10 to-green-600/5 rounded-lg border border-green-500/20 hover:border-green-500/40 transition-colors">
+                    <div className="p-4 bg-linear-to-br from-green-500/10 to-green-600/5 rounded-lg border border-green-500/20 hover:border-green-500/40 transition-colors">
                       <div className="flex items-center gap-2 mb-2">
                         <i className="fas fa-flag text-green-400" aria-hidden="true" suppressHydrationWarning></i>
                         <span className="font-semibold text-gray-200">Ethnicity</span>
@@ -779,7 +779,7 @@ export default async function OCDetailPage({
                   {(oc.place_of_origin || oc.current_residence) && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {oc.place_of_origin && (
-                        <div className="p-4 bg-gradient-to-br from-green-500/10 to-green-600/5 rounded-lg border border-green-500/20 hover:border-green-500/40 transition-colors">
+                        <div className="p-4 bg-linear-to-br from-green-500/10 to-green-600/5 rounded-lg border border-green-500/20 hover:border-green-500/40 transition-colors">
                           <div className="flex items-center gap-2 mb-2">
                             <i className="fas fa-map-marker-alt text-green-400"></i>
                             <span className="font-semibold text-gray-200">Place of Origin</span>
@@ -790,7 +790,7 @@ export default async function OCDetailPage({
                         </div>
                       )}
                       {oc.current_residence && (
-                        <div className="p-4 bg-gradient-to-br from-green-500/10 to-green-600/5 rounded-lg border border-green-500/20 hover:border-green-500/40 transition-colors">
+                        <div className="p-4 bg-linear-to-br from-green-500/10 to-green-600/5 rounded-lg border border-green-500/20 hover:border-green-500/40 transition-colors">
                           <div className="flex items-center gap-2 mb-2">
                             <i className="fas fa-home text-green-400" aria-hidden="true" suppressHydrationWarning></i>
                             <span className="font-semibold text-gray-200">Current Residence</span>
@@ -805,7 +805,7 @@ export default async function OCDetailPage({
 
                   {/* Languages */}
                   {oc.languages && oc.languages.length > 0 && (
-                    <div className="p-4 bg-gradient-to-br from-green-500/10 to-green-600/5 rounded-lg border border-green-500/20">
+                    <div className="p-4 bg-linear-to-br from-green-500/10 to-green-600/5 rounded-lg border border-green-500/20">
                       <div className="flex items-center gap-2 mb-3">
                         <i className="fas fa-language text-green-400"></i>
                         <span className="font-semibold text-gray-200">Languages</span>
@@ -945,7 +945,7 @@ export default async function OCDetailPage({
                 <div className="space-y-6 text-gray-300">
                   {/* Ability Scores */}
                   {(oc.stat_strength || oc.stat_dexterity || oc.stat_constitution || oc.stat_intelligence || oc.stat_wisdom || oc.stat_charisma) && (
-                    <div className="p-4 bg-gradient-to-br from-amber-500/10 to-amber-600/5 rounded-xl border border-amber-500/20 shadow-lg">
+                    <div className="p-4 bg-linear-to-br from-amber-500/10 to-amber-600/5 rounded-xl border border-amber-500/20 shadow-lg">
                       <h3 className="text-base font-semibold text-gray-200 mb-3 flex items-center gap-2">
                         <i className="fas fa-dice-d20 text-amber-400"></i>
                         Ability Scores
@@ -956,7 +956,7 @@ export default async function OCDetailPage({
                           const modifierStr = modifier >= 0 ? `+${modifier}` : `${modifier}`;
                           const statColor = oc.stat_strength >= 20 ? 'text-amber-200' : oc.stat_strength >= 15 ? 'text-amber-300' : 'text-amber-400';
                           return (
-                            <div className="p-3 bg-gradient-to-br from-gray-800/60 to-gray-800/40 rounded-lg border border-amber-500/30 hover:border-amber-400/50 transition-all shadow-md">
+                            <div className="p-3 bg-linear-to-br from-gray-800/60 to-gray-800/40 rounded-lg border border-amber-500/30 hover:border-amber-400/50 transition-all shadow-md">
                               <div className="text-xs font-semibold text-amber-400/80 mb-1.5 uppercase tracking-wider flex items-center gap-1.5">
                                 <i className="fas fa-dumbbell text-xs"></i>
                                 STR
@@ -973,7 +973,7 @@ export default async function OCDetailPage({
                           const modifierStr = modifier >= 0 ? `+${modifier}` : `${modifier}`;
                           const statColor = oc.stat_dexterity >= 20 ? 'text-amber-200' : oc.stat_dexterity >= 15 ? 'text-amber-300' : 'text-amber-400';
                           return (
-                            <div className="p-3 bg-gradient-to-br from-gray-800/60 to-gray-800/40 rounded-lg border border-amber-500/30 hover:border-amber-400/50 transition-all shadow-md">
+                            <div className="p-3 bg-linear-to-br from-gray-800/60 to-gray-800/40 rounded-lg border border-amber-500/30 hover:border-amber-400/50 transition-all shadow-md">
                               <div className="text-xs font-semibold text-amber-400/80 mb-1.5 uppercase tracking-wider flex items-center gap-1.5">
                                 <i className="fas fa-running text-xs"></i>
                                 DEX
@@ -990,7 +990,7 @@ export default async function OCDetailPage({
                           const modifierStr = modifier >= 0 ? `+${modifier}` : `${modifier}`;
                           const statColor = oc.stat_constitution >= 20 ? 'text-amber-200' : oc.stat_constitution >= 15 ? 'text-amber-300' : 'text-amber-400';
                           return (
-                            <div className="p-3 bg-gradient-to-br from-gray-800/60 to-gray-800/40 rounded-lg border border-amber-500/30 hover:border-amber-400/50 transition-all shadow-md">
+                            <div className="p-3 bg-linear-to-br from-gray-800/60 to-gray-800/40 rounded-lg border border-amber-500/30 hover:border-amber-400/50 transition-all shadow-md">
                               <div className="text-xs font-semibold text-amber-400/80 mb-1.5 uppercase tracking-wider flex items-center gap-1.5">
                                 <i className="fas fa-heartbeat text-xs"></i>
                                 CON
@@ -1007,7 +1007,7 @@ export default async function OCDetailPage({
                           const modifierStr = modifier >= 0 ? `+${modifier}` : `${modifier}`;
                           const statColor = oc.stat_intelligence >= 20 ? 'text-amber-200' : oc.stat_intelligence >= 15 ? 'text-amber-300' : 'text-amber-400';
                           return (
-                            <div className="p-3 bg-gradient-to-br from-gray-800/60 to-gray-800/40 rounded-lg border border-amber-500/30 hover:border-amber-400/50 transition-all shadow-md">
+                            <div className="p-3 bg-linear-to-br from-gray-800/60 to-gray-800/40 rounded-lg border border-amber-500/30 hover:border-amber-400/50 transition-all shadow-md">
                               <div className="text-xs font-semibold text-amber-400/80 mb-1.5 uppercase tracking-wider flex items-center gap-1.5">
                                 <i className="fas fa-brain text-xs"></i>
                                 INT
@@ -1024,7 +1024,7 @@ export default async function OCDetailPage({
                           const modifierStr = modifier >= 0 ? `+${modifier}` : `${modifier}`;
                           const statColor = oc.stat_wisdom >= 20 ? 'text-amber-200' : oc.stat_wisdom >= 15 ? 'text-amber-300' : 'text-amber-400';
                           return (
-                            <div className="p-3 bg-gradient-to-br from-gray-800/60 to-gray-800/40 rounded-lg border border-amber-500/30 hover:border-amber-400/50 transition-all shadow-md">
+                            <div className="p-3 bg-linear-to-br from-gray-800/60 to-gray-800/40 rounded-lg border border-amber-500/30 hover:border-amber-400/50 transition-all shadow-md">
                               <div className="text-xs font-semibold text-amber-400/80 mb-1.5 uppercase tracking-wider flex items-center gap-1.5">
                                 <i className="fas fa-eye text-xs"></i>
                                 WIS
@@ -1041,7 +1041,7 @@ export default async function OCDetailPage({
                           const modifierStr = modifier >= 0 ? `+${modifier}` : `${modifier}`;
                           const statColor = oc.stat_charisma >= 20 ? 'text-amber-200' : oc.stat_charisma >= 15 ? 'text-amber-300' : 'text-amber-400';
                           return (
-                            <div className="p-3 bg-gradient-to-br from-gray-800/60 to-gray-800/40 rounded-lg border border-amber-500/30 hover:border-amber-400/50 transition-all shadow-md">
+                            <div className="p-3 bg-linear-to-br from-gray-800/60 to-gray-800/40 rounded-lg border border-amber-500/30 hover:border-amber-400/50 transition-all shadow-md">
                               <div className="text-xs font-semibold text-amber-400/80 mb-1.5 uppercase tracking-wider flex items-center gap-1.5">
                                 <i className="fas fa-comments text-xs"></i>
                                 CHA
@@ -1059,7 +1059,7 @@ export default async function OCDetailPage({
 
                   {/* D&D Stats Visualization */}
                   {(oc.stat_strength || oc.stat_dexterity || oc.stat_constitution || oc.stat_intelligence || oc.stat_wisdom || oc.stat_charisma) && (
-                    <div className="p-4 bg-gradient-to-br from-amber-500/10 to-amber-600/5 rounded-xl border border-amber-500/20 shadow-lg">
+                    <div className="p-4 bg-linear-to-br from-amber-500/10 to-amber-600/5 rounded-xl border border-amber-500/20 shadow-lg">
                       <DnDRadarChart
                         stats={{
                           strength: oc.stat_strength || undefined,
@@ -1078,14 +1078,14 @@ export default async function OCDetailPage({
 
                   {/* Character Info */}
                   {(oc.stat_level || oc.stat_class || oc.stat_subclass) && (
-                    <div className="p-4 bg-gradient-to-br from-amber-500/10 to-amber-600/5 rounded-xl border border-amber-500/20 shadow-lg">
+                    <div className="p-4 bg-linear-to-br from-amber-500/10 to-amber-600/5 rounded-xl border border-amber-500/20 shadow-lg">
                       <h3 className="text-base font-semibold text-gray-200 mb-3 flex items-center gap-2">
                         <i className="fas fa-user-circle text-amber-400"></i>
                         Character Info
                       </h3>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                         {oc.stat_level && (
-                          <div className="p-3 bg-gradient-to-br from-gray-800/60 to-gray-800/40 rounded-lg border border-amber-500/30 hover:border-amber-400/50 transition-all shadow-md">
+                          <div className="p-3 bg-linear-to-br from-gray-800/60 to-gray-800/40 rounded-lg border border-amber-500/30 hover:border-amber-400/50 transition-all shadow-md">
                             <div className="text-xs font-semibold text-amber-400/80 mb-1.5 uppercase tracking-wider flex items-center gap-1.5">
                               <i className="fas fa-level-up-alt text-xs"></i>
                               Level
@@ -1094,7 +1094,7 @@ export default async function OCDetailPage({
                           </div>
                         )}
                         {oc.stat_class && (
-                          <div className="p-3 bg-gradient-to-br from-gray-800/60 to-gray-800/40 rounded-lg border border-amber-500/30 hover:border-amber-400/50 transition-all shadow-md">
+                          <div className="p-3 bg-linear-to-br from-gray-800/60 to-gray-800/40 rounded-lg border border-amber-500/30 hover:border-amber-400/50 transition-all shadow-md">
                             <div className="text-xs font-semibold text-amber-400/80 mb-1.5 uppercase tracking-wider flex items-center gap-1.5">
                               <i className="fas fa-user-ninja text-xs"></i>
                               Class
@@ -1103,7 +1103,7 @@ export default async function OCDetailPage({
                           </div>
                         )}
                         {oc.stat_subclass && (
-                          <div className="p-3 bg-gradient-to-br from-gray-800/60 to-gray-800/40 rounded-lg border border-amber-500/30 hover:border-amber-400/50 transition-all shadow-md">
+                          <div className="p-3 bg-linear-to-br from-gray-800/60 to-gray-800/40 rounded-lg border border-amber-500/30 hover:border-amber-400/50 transition-all shadow-md">
                             <div className="text-xs font-semibold text-amber-400/80 mb-1.5 uppercase tracking-wider flex items-center gap-1.5">
                               <i className="fas fa-star text-xs"></i>
                               Subclass
@@ -1117,14 +1117,14 @@ export default async function OCDetailPage({
 
                   {/* Combat Stats */}
                   {(oc.stat_hit_points_current || oc.stat_hit_points_max || oc.stat_armor_class || oc.stat_speed || oc.stat_initiative) && (
-                    <div className="p-4 bg-gradient-to-br from-amber-500/10 to-amber-600/5 rounded-xl border border-amber-500/20 shadow-lg">
+                    <div className="p-4 bg-linear-to-br from-amber-500/10 to-amber-600/5 rounded-xl border border-amber-500/20 shadow-lg">
                       <h3 className="text-base font-semibold text-gray-200 mb-3 flex items-center gap-2">
                         <i className="fas fa-shield-alt text-amber-400"></i>
                         Combat Stats
                       </h3>
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                         {oc.stat_hit_points_max && (
-                          <div className="p-3 bg-gradient-to-br from-red-900/30 to-red-800/20 rounded-lg border border-red-500/30 hover:border-red-400/50 transition-all shadow-md">
+                          <div className="p-3 bg-linear-to-br from-red-900/30 to-red-800/20 rounded-lg border border-red-500/30 hover:border-red-400/50 transition-all shadow-md">
                             <div className="text-xs font-semibold text-red-400/80 mb-1.5 uppercase tracking-wider flex items-center gap-1.5">
                               <i className="fas fa-heart text-xs"></i>
                               HP
@@ -1138,7 +1138,7 @@ export default async function OCDetailPage({
                           </div>
                         )}
                         {oc.stat_armor_class !== null && oc.stat_armor_class !== undefined && (
-                          <div className="p-3 bg-gradient-to-br from-blue-900/30 to-blue-800/20 rounded-lg border border-blue-500/30 hover:border-blue-400/50 transition-all shadow-md">
+                          <div className="p-3 bg-linear-to-br from-blue-900/30 to-blue-800/20 rounded-lg border border-blue-500/30 hover:border-blue-400/50 transition-all shadow-md">
                             <div className="text-xs font-semibold text-blue-400/80 mb-1.5 uppercase tracking-wider flex items-center gap-1.5">
                               <i className="fas fa-shield text-xs"></i>
                               AC
@@ -1147,7 +1147,7 @@ export default async function OCDetailPage({
                           </div>
                         )}
                         {oc.stat_initiative !== null && oc.stat_initiative !== undefined && (
-                          <div className="p-3 bg-gradient-to-br from-purple-900/30 to-purple-800/20 rounded-lg border border-purple-500/30 hover:border-purple-400/50 transition-all shadow-md">
+                          <div className="p-3 bg-linear-to-br from-purple-900/30 to-purple-800/20 rounded-lg border border-purple-500/30 hover:border-purple-400/50 transition-all shadow-md">
                             <div className="text-xs font-semibold text-purple-400/80 mb-1.5 uppercase tracking-wider flex items-center gap-1.5">
                               <i className="fas fa-bolt text-xs"></i>
                               Initiative
@@ -1156,7 +1156,7 @@ export default async function OCDetailPage({
                           </div>
                         )}
                         {oc.stat_speed !== null && oc.stat_speed !== undefined && (
-                          <div className="p-3 bg-gradient-to-br from-green-900/30 to-green-800/20 rounded-lg border border-green-500/30 hover:border-green-400/50 transition-all shadow-md">
+                          <div className="p-3 bg-linear-to-br from-green-900/30 to-green-800/20 rounded-lg border border-green-500/30 hover:border-green-400/50 transition-all shadow-md">
                             <div className="text-xs font-semibold text-green-400/80 mb-1.5 uppercase tracking-wider flex items-center gap-1.5">
                               <i className="fas fa-running text-xs"></i>
                               Speed
@@ -1171,7 +1171,7 @@ export default async function OCDetailPage({
 
                   {/* Stats Notes */}
                   {oc.stat_notes && (
-                    <div className="p-4 bg-gradient-to-br from-amber-500/10 to-amber-600/5 rounded-xl border border-amber-500/20 shadow-lg">
+                    <div className="p-4 bg-linear-to-br from-amber-500/10 to-amber-600/5 rounded-xl border border-amber-500/20 shadow-lg">
                       <h3 className="text-base font-semibold text-gray-200 mb-3 flex items-center gap-2">
                         <i className="fas fa-sticky-note text-amber-400"></i>
                         Stats Notes
@@ -1195,14 +1195,14 @@ export default async function OCDetailPage({
                 <div className="space-y-6 text-gray-300 prose max-w-none">
                   {/* Appearance Summary */}
                   {oc.appearance_summary && (
-                    <div className="p-4 bg-gradient-to-br from-purple-500/10 to-purple-600/5 rounded-lg border border-purple-500/20">
+                    <div className="p-4 bg-linear-to-br from-purple-500/10 to-purple-600/5 rounded-lg border border-purple-500/20">
                       <Markdown content={oc.appearance_summary} />
                     </div>
                   )}
 
                   {/* Physical Attributes Grid */}
                   {(oc.height || oc.weight || oc.build || oc.eye_color || oc.hair_color || oc.skin_tone) && (
-                    <div className="p-4 bg-gradient-to-br from-purple-500/10 to-purple-600/5 rounded-lg border border-purple-500/20">
+                    <div className="p-4 bg-linear-to-br from-purple-500/10 to-purple-600/5 rounded-lg border border-purple-500/20">
                       <h3 className="text-lg font-semibold text-gray-200 mb-4 flex items-center gap-2">
                         <i className="fas fa-ruler-combined text-purple-400"></i>
                         Physical Attributes
@@ -1236,7 +1236,7 @@ export default async function OCDetailPage({
                                 <span className="text-gray-200 font-medium">{colorName}</span>
                                 {hexCode && (
                                   <div 
-                                    className="w-5 h-5 rounded border-2 border-gray-600 flex-shrink-0 shadow-sm"
+                                    className="w-5 h-5 rounded-sm border-2 border-gray-600 shrink-0 shadow-xs"
                                     style={{ backgroundColor: hexCode }}
                                     title={hexCode}
                                   />
@@ -1255,7 +1255,7 @@ export default async function OCDetailPage({
                                 <span className="text-gray-200 font-medium">{colorName}</span>
                                 {hexCode && (
                                   <div 
-                                    className="w-5 h-5 rounded border-2 border-gray-600 flex-shrink-0 shadow-sm"
+                                    className="w-5 h-5 rounded-sm border-2 border-gray-600 shrink-0 shadow-xs"
                                     style={{ backgroundColor: hexCode }}
                                     title={hexCode}
                                   />
@@ -1274,7 +1274,7 @@ export default async function OCDetailPage({
                                 <span className="text-gray-200 font-medium">{colorName}</span>
                                 {hexCode && (
                                   <div 
-                                    className="w-5 h-5 rounded border-2 border-gray-600 flex-shrink-0 shadow-sm"
+                                    className="w-5 h-5 rounded-sm border-2 border-gray-600 shrink-0 shadow-xs"
                                     style={{ backgroundColor: hexCode }}
                                     title={hexCode}
                                   />
@@ -1289,7 +1289,7 @@ export default async function OCDetailPage({
 
                   {/* Features */}
                   {oc.features && (
-                    <div className="p-4 bg-gradient-to-br from-purple-500/10 to-purple-600/5 rounded-lg border border-purple-500/20">
+                    <div className="p-4 bg-linear-to-br from-purple-500/10 to-purple-600/5 rounded-lg border border-purple-500/20">
                       <h3 className="text-lg font-semibold text-gray-200 mb-3 flex items-center gap-2">
                         <i className="fas fa-star text-purple-400" aria-hidden="true" suppressHydrationWarning></i>
                         Features
@@ -1300,7 +1300,7 @@ export default async function OCDetailPage({
 
                   {/* Standard Look */}
                   {oc.standard_look && (
-                    <div className="p-4 bg-gradient-to-br from-purple-500/10 to-purple-600/5 rounded-lg border border-purple-500/20">
+                    <div className="p-4 bg-linear-to-br from-purple-500/10 to-purple-600/5 rounded-lg border border-purple-500/20">
                       <h3 className="text-lg font-semibold text-gray-200 mb-3 flex items-center gap-2">
                         <i className="fas fa-tshirt text-purple-400"></i>
                         Standard Look
@@ -1311,7 +1311,7 @@ export default async function OCDetailPage({
 
                   {/* Alternate Looks */}
                   {oc.alternate_looks && (
-                    <div className="p-4 bg-gradient-to-br from-purple-500/10 to-purple-600/5 rounded-lg border border-purple-500/20">
+                    <div className="p-4 bg-linear-to-br from-purple-500/10 to-purple-600/5 rounded-lg border border-purple-500/20">
                       <h3 className="text-lg font-semibold text-gray-200 mb-3 flex items-center gap-2">
                         <i className="fas fa-palette text-purple-400"></i>
                         Alternate Looks
@@ -1322,7 +1322,7 @@ export default async function OCDetailPage({
 
                   {/* Accessories */}
                   {oc.accessories && (
-                    <div className="p-4 bg-gradient-to-br from-purple-500/10 to-purple-600/5 rounded-lg border border-purple-500/20">
+                    <div className="p-4 bg-linear-to-br from-purple-500/10 to-purple-600/5 rounded-lg border border-purple-500/20">
                       <h3 className="text-lg font-semibold text-gray-200 mb-3 flex items-center gap-2">
                         <i className="fas fa-ring text-purple-400"></i>
                         Accessories
@@ -1333,7 +1333,7 @@ export default async function OCDetailPage({
 
                   {/* Visual Motifs */}
                   {oc.visual_motifs && (
-                    <div className="p-4 bg-gradient-to-br from-purple-500/10 to-purple-600/5 rounded-lg border border-purple-500/20">
+                    <div className="p-4 bg-linear-to-br from-purple-500/10 to-purple-600/5 rounded-lg border border-purple-500/20">
                       <h3 className="text-lg font-semibold text-gray-200 mb-3 flex items-center gap-2">
                         <i className="fas fa-paint-brush text-purple-400"></i>
                         Visual Motifs
@@ -1344,7 +1344,7 @@ export default async function OCDetailPage({
 
                   {/* Appearance Changes */}
                   {oc.appearance_changes && (
-                    <div className="p-4 bg-gradient-to-br from-purple-500/10 to-purple-600/5 rounded-lg border border-purple-500/20">
+                    <div className="p-4 bg-linear-to-br from-purple-500/10 to-purple-600/5 rounded-lg border border-purple-500/20">
                       <h3 className="text-lg font-semibold text-gray-200 mb-3 flex items-center gap-2">
                         <i className="fas fa-sync-alt text-purple-400"></i>
                         Appearance Changes
@@ -1736,12 +1736,12 @@ export default async function OCDetailPage({
                           {family.map((entry, index) => {
                             const relTypeConfig = getRelationshipTypeConfig(entry.relationship_type);
                             return (
-                            <div key={index} className="group p-5 bg-gradient-to-br from-gray-800/40 to-gray-800/20 rounded-xl border border-gray-700/60 hover:border-blue-500/40 transition-all duration-300 shadow-md hover:shadow-lg">
+                            <div key={index} className="group p-5 bg-linear-to-br from-gray-800/40 to-gray-800/20 rounded-xl border border-gray-700/60 hover:border-blue-500/40 transition-all duration-300 shadow-md hover:shadow-lg">
                               <div className="flex items-start justify-between gap-4 mb-3">
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center gap-3 mb-2 flex-wrap">
                                     {entry.image_url && (
-                                      <div className="flex-shrink-0 w-[100px] h-[100px] rounded-full overflow-hidden border-2 border-gray-600/50">
+                                      <div className="shrink-0 w-[100px] h-[100px] rounded-full overflow-hidden border-2 border-gray-600/50">
                                         <Image
                                           src={convertGoogleDriveUrl(entry.image_url)}
                                           alt={entry.name}
@@ -1811,12 +1811,12 @@ export default async function OCDetailPage({
                           {friendsAllies.map((entry, index) => {
                             const relTypeConfig = getRelationshipTypeConfig(entry.relationship_type);
                             return (
-                            <div key={index} className="group p-5 bg-gradient-to-br from-gray-800/40 to-gray-800/20 rounded-xl border border-gray-700/60 hover:border-green-500/40 transition-all duration-300 shadow-md hover:shadow-lg">
+                            <div key={index} className="group p-5 bg-linear-to-br from-gray-800/40 to-gray-800/20 rounded-xl border border-gray-700/60 hover:border-green-500/40 transition-all duration-300 shadow-md hover:shadow-lg">
                               <div className="flex items-start justify-between gap-4 mb-3">
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center gap-3 mb-2 flex-wrap">
                                     {entry.image_url && (
-                                      <div className="flex-shrink-0 w-[100px] h-[100px] rounded-full overflow-hidden border-2 border-gray-600/50">
+                                      <div className="shrink-0 w-[100px] h-[100px] rounded-full overflow-hidden border-2 border-gray-600/50">
                                         <Image
                                           src={convertGoogleDriveUrl(entry.image_url)}
                                           alt={entry.name}
@@ -1885,12 +1885,12 @@ export default async function OCDetailPage({
                           {rivalsEnemies.map((entry, index) => {
                             const relTypeConfig = getRelationshipTypeConfig(entry.relationship_type);
                             return (
-                            <div key={index} className="group p-5 bg-gradient-to-br from-gray-800/40 to-gray-800/20 rounded-xl border border-gray-700/60 hover:border-red-500/40 transition-all duration-300 shadow-md hover:shadow-lg">
+                            <div key={index} className="group p-5 bg-linear-to-br from-gray-800/40 to-gray-800/20 rounded-xl border border-gray-700/60 hover:border-red-500/40 transition-all duration-300 shadow-md hover:shadow-lg">
                               <div className="flex items-start justify-between gap-4 mb-3">
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center gap-3 mb-2 flex-wrap">
                                     {entry.image_url && (
-                                      <div className="flex-shrink-0 w-[100px] h-[100px] rounded-full overflow-hidden border-2 border-gray-600/50">
+                                      <div className="shrink-0 w-[100px] h-[100px] rounded-full overflow-hidden border-2 border-gray-600/50">
                                         <Image
                                           src={convertGoogleDriveUrl(entry.image_url)}
                                           alt={entry.name}
@@ -1959,12 +1959,12 @@ export default async function OCDetailPage({
                           {romantic.map((entry, index) => {
                             const relTypeConfig = getRelationshipTypeConfig(entry.relationship_type);
                             return (
-                            <div key={index} className="group p-5 bg-gradient-to-br from-gray-800/40 to-gray-800/20 rounded-xl border border-gray-700/60 hover:border-pink-500/40 transition-all duration-300 shadow-md hover:shadow-lg">
+                            <div key={index} className="group p-5 bg-linear-to-br from-gray-800/40 to-gray-800/20 rounded-xl border border-gray-700/60 hover:border-pink-500/40 transition-all duration-300 shadow-md hover:shadow-lg">
                               <div className="flex items-start justify-between gap-4 mb-3">
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center gap-3 mb-2 flex-wrap">
                                     {entry.image_url && (
-                                      <div className="flex-shrink-0 w-[100px] h-[100px] rounded-full overflow-hidden border-2 border-gray-600/50">
+                                      <div className="shrink-0 w-[100px] h-[100px] rounded-full overflow-hidden border-2 border-gray-600/50">
                                         <Image
                                           src={convertGoogleDriveUrl(entry.image_url)}
                                           alt={entry.name}
@@ -2033,12 +2033,12 @@ export default async function OCDetailPage({
                           {otherRelationships.map((entry, index) => {
                             const relTypeConfig = getRelationshipTypeConfig(entry.relationship_type);
                             return (
-                            <div key={index} className="group p-5 bg-gradient-to-br from-gray-800/40 to-gray-800/20 rounded-xl border border-gray-700/60 hover:border-blue-500/40 transition-all duration-300 shadow-md hover:shadow-lg">
+                            <div key={index} className="group p-5 bg-linear-to-br from-gray-800/40 to-gray-800/20 rounded-xl border border-gray-700/60 hover:border-blue-500/40 transition-all duration-300 shadow-md hover:shadow-lg">
                               <div className="flex items-start justify-between gap-4 mb-3">
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center gap-3 mb-2 flex-wrap">
                                     {entry.image_url && (
-                                      <div className="flex-shrink-0 w-[100px] h-[100px] rounded-full overflow-hidden border-2 border-gray-600/50">
+                                      <div className="shrink-0 w-[100px] h-[100px] rounded-full overflow-hidden border-2 border-gray-600/50">
                                         <Image
                                           src={convertGoogleDriveUrl(entry.image_url)}
                                           alt={entry.name}
@@ -2234,7 +2234,7 @@ export default async function OCDetailPage({
                           <ul className="space-y-2 list-none pl-0">
                             {items.map((item: string, index: number) => (
                               <li key={index} className="flex items-start gap-3 text-gray-300 leading-relaxed">
-                                <span className="text-green-400 mt-1.5 flex-shrink-0">
+                                <span className="text-green-400 mt-1.5 shrink-0">
                                   <i className="fas fa-circle text-xs" aria-hidden="true"></i>
                                 </span>
                                 <span className="flex-1">{item}</span>
@@ -2262,7 +2262,7 @@ export default async function OCDetailPage({
                           <ul className="space-y-2 list-none pl-0">
                             {items.map((item: string, index: number) => (
                               <li key={index} className="flex items-start gap-3 text-gray-300 leading-relaxed">
-                                <span className="text-red-400 mt-1.5 flex-shrink-0">
+                                <span className="text-red-400 mt-1.5 shrink-0">
                                   <i className="fas fa-circle text-xs" aria-hidden="true"></i>
                                 </span>
                                 <span className="flex-1">{item}</span>
@@ -2290,7 +2290,7 @@ export default async function OCDetailPage({
                   <div className="grid grid-cols-2 gap-4">
                     {oc.seiyuu && (
                       <div className="flex items-center gap-2">
-                        <i className="fas fa-microphone text-purple-400 flex-shrink-0"></i>
+                        <i className="fas fa-microphone text-purple-400 shrink-0"></i>
                         <div>
                           <span className="font-semibold text-gray-200">Seiyuu: </span>
                           <span>{oc.seiyuu}</span>
@@ -2299,7 +2299,7 @@ export default async function OCDetailPage({
                     )}
                     {oc.voice_actor && (
                       <div className="flex items-center gap-2">
-                        <i className="fas fa-microphone-alt text-purple-400 flex-shrink-0"></i>
+                        <i className="fas fa-microphone-alt text-purple-400 shrink-0"></i>
                         <div>
                           <span className="font-semibold text-gray-200">Voice Actor: </span>
                           <span>{oc.voice_actor}</span>

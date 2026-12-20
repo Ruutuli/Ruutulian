@@ -12,7 +12,7 @@ import { config } from 'dotenv';
 import { createClient } from '@supabase/supabase-js';
 import * as path from 'path';
 
-config({ path: path.resolve(process.cwd(), '.env') });
+config({ path: path.resolve(process.cwd(), '.env'), quiet: true });
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseKey =

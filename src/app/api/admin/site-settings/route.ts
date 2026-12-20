@@ -280,7 +280,7 @@ export async function PUT(request: Request) {
     }
 
     try {
-      revalidateTag('site-config');
+      revalidateTag('site-config', { expire: 0 });
     } catch {
       /* ignore */
     }

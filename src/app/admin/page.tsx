@@ -400,9 +400,9 @@ export default async function AdminDashboard() {
           </h2>
         </summary>
         <div className="px-4 md:px-6 pb-4 md:pb-6 pt-2">
-          <div className="bg-gradient-to-r from-pink-900/20 to-purple-900/20 border border-pink-700/50 rounded-lg p-4 md:p-6">
+          <div className="bg-linear-to-r from-pink-900/20 to-purple-900/20 border border-pink-700/50 rounded-lg p-4 md:p-6">
             <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 mt-1">
+              <div className="shrink-0 mt-1">
                 <i className="fas fa-info-circle text-2xl text-pink-400"></i>
               </div>
               <div className="flex-1 space-y-3">

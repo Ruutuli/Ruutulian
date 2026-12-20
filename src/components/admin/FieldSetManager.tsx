@@ -144,7 +144,7 @@ export function FieldSetManager({
                 type="button"
                 onClick={() => removeFieldSet(set.id)}
                 disabled={disabled}
-                className="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600 disabled:opacity-50 text-sm"
+                className="px-3 py-1 bg-red-500 text-white rounded-sm hover:bg-red-600 disabled:opacity-50 text-sm"
               >
                 Remove Set
               </button>
@@ -161,7 +161,7 @@ export function FieldSetManager({
                     value={set.name}
                     onChange={(e) => updateFieldSet(set.id, { name: e.target.value })}
                     disabled={disabled}
-                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
+                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
                   />
                 </div>
 
@@ -174,7 +174,7 @@ export function FieldSetManager({
                     value={set.description || ''}
                     onChange={(e) => updateFieldSet(set.id, { description: e.target.value })}
                     disabled={disabled}
-                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
+                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
                   />
                 </div>
 
@@ -185,7 +185,7 @@ export function FieldSetManager({
                       type="button"
                       onClick={() => addField(set.id)}
                       disabled={disabled}
-                      className="px-3 py-1 bg-gray-700 text-gray-200 rounded hover:bg-gray-600 disabled:opacity-50 text-sm"
+                      className="px-3 py-1 bg-gray-700 text-gray-200 rounded-sm hover:bg-gray-600 disabled:opacity-50 text-sm"
                     >
                       Add Field
                     </button>
@@ -201,7 +201,7 @@ export function FieldSetManager({
                       return (
                         <div
                           key={fieldIndex}
-                          className="p-3 border border-gray-600 rounded bg-gray-700/30 space-y-2"
+                          className="p-3 border border-gray-600 rounded-sm bg-gray-700/30 space-y-2"
                         >
                           <div className="grid grid-cols-2 gap-2">
                             <div>
@@ -216,7 +216,7 @@ export function FieldSetManager({
                                 }
                                 disabled={disabled}
                                 placeholder="e.g., chakra_nature"
-                                className={`w-full px-2 py-1 text-sm bg-gray-700 border rounded text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:opacity-50 ${
+                                className={`w-full px-2 py-1 text-sm bg-gray-700 border rounded text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 disabled:opacity-50 ${
                                   field.key && !validation.valid
                                     ? 'border-red-500'
                                     : 'border-gray-600'
@@ -239,7 +239,7 @@ export function FieldSetManager({
                                 }
                                 disabled={disabled}
                                 placeholder="e.g., Chakra Nature"
-                                className="w-full px-2 py-1 text-sm bg-gray-700 border border-gray-600 rounded text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
+                                className="w-full px-2 py-1 text-sm bg-gray-700 border border-gray-600 rounded-sm text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
                               />
                             </div>
                           </div>
@@ -257,7 +257,7 @@ export function FieldSetManager({
                                   })
                                 }
                                 disabled={disabled}
-                                className="w-full px-2 py-1 text-sm bg-gray-700 border border-gray-600 rounded text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
+                                className="w-full px-2 py-1 text-sm bg-gray-700 border border-gray-600 rounded-sm text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
                               >
                                 <option value="text">Text</option>
                                 <option value="number">Number</option>
@@ -274,7 +274,7 @@ export function FieldSetManager({
                                     updateField(set.id, fieldIndex, { required: e.target.checked })
                                   }
                                   disabled={disabled}
-                                  className="rounded"
+                                  className="rounded-sm"
                                 />
                                 Required
                               </label>
@@ -293,7 +293,7 @@ export function FieldSetManager({
                               }
                               disabled={disabled}
                               placeholder="Help text for this field"
-                              className="w-full px-2 py-1 text-sm bg-gray-700 border border-gray-600 rounded text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
+                              className="w-full px-2 py-1 text-sm bg-gray-700 border border-gray-600 rounded-sm text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
                             />
                           </div>
 
@@ -301,7 +301,7 @@ export function FieldSetManager({
                             type="button"
                             onClick={() => removeField(set.id, fieldIndex)}
                             disabled={disabled}
-                            className="w-full px-2 py-1 bg-red-500/50 text-red-200 rounded hover:bg-red-500/70 disabled:opacity-50 text-sm"
+                            className="w-full px-2 py-1 bg-red-500/50 text-red-200 rounded-sm hover:bg-red-500/70 disabled:opacity-50 text-sm"
                           >
                             Remove Field
                           </button>

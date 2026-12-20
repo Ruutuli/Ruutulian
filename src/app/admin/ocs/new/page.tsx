@@ -6,13 +6,14 @@ export const metadata: Metadata = {
   title: 'Create Character',
 };
 
-export default async function NewOCPage({
-  searchParams,
-}: {
-  searchParams: { identity_id?: string };
-}) {
+export default async function NewOCPage(
+  props: {
+    searchParams: Promise<{ identity_id?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const supabase = await createClient();
-  
+
   // If identity_id is provided, fetch the identity info
   let identity = null;
   if (searchParams.identity_id) {
@@ -37,7 +38,7 @@ export default async function NewOCPage({
           </p>
         </div>
       )}
-      <div className="bg-gray-800/40 rounded-xl shadow-xl p-8 border border-gray-600/50 backdrop-blur-sm">
+      <div className="bg-gray-800/40 rounded-xl shadow-xl p-8 border border-gray-600/50 backdrop-blur-xs">
         <OCForm identityId={searchParams.identity_id} />
       </div>
     </div>

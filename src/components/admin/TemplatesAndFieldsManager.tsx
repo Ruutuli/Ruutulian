@@ -592,7 +592,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
       {error && (
         <div className="bg-red-900/30 border-l-4 border-red-500 rounded-lg p-4 shadow-lg">
           <div className="flex items-start">
-            <svg className="w-5 h-5 text-red-400 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <svg className="w-5 h-5 text-red-400 mt-0.5 mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
             </svg>
             <p className="text-red-300 font-medium">{error}</p>
@@ -603,7 +603,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
       {success && (
         <div className="bg-green-900/30 border-l-4 border-green-500 rounded-lg p-4 shadow-lg">
           <div className="flex items-start">
-            <svg className="w-5 h-5 text-green-400 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <svg className="w-5 h-5 text-green-400 mt-0.5 mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
             </svg>
             <p className="text-green-300 font-medium">Saved successfully!</p>
@@ -614,7 +614,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
       {/* Character Template Fields Tab */}
       {activeTab === 'definitions' && (
         <div className="space-y-6">
-          <div className="bg-gradient-to-br from-gray-800/60 to-gray-800/40 rounded-xl p-6 border border-gray-700/50 shadow-xl">
+          <div className="bg-linear-to-br from-gray-800/60 to-gray-800/40 rounded-xl p-6 border border-gray-700/50 shadow-xl">
             <div className="flex items-start justify-between mb-6">
               <div className="flex-1">
                 <h3 className="text-xl font-bold text-gray-100 mb-3 flex items-center gap-2">
@@ -631,7 +631,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                 <button
                   type="button"
                   onClick={() => setIsCreatingNew(true)}
-                  className="ml-4 px-5 py-2.5 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:from-purple-700 hover:to-purple-800 text-sm font-medium shadow-lg hover:shadow-xl transition-all duration-200 flex items-center gap-2"
+                  className="ml-4 px-5 py-2.5 bg-linear-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:from-purple-700 hover:to-purple-800 text-sm font-medium shadow-lg hover:shadow-xl transition-all duration-200 flex items-center gap-2"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -681,7 +681,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                           if (!newTemplateName) setNewTemplateName('');
                         }
                       }}
-                      className="w-full px-4 py-2.5 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                      className="w-full px-4 py-2.5 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
                     >
                       <option value="">Select a world...</option>
                       {worlds.map((world) => (
@@ -701,7 +701,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                       type="text"
                       value={newTemplateKey}
                       onChange={(e) => handleTemplateKeyChange(e.target.value)}
-                      className={`w-full px-4 py-2.5 bg-gray-700/80 border rounded-lg text-gray-100 focus:outline-none focus:ring-2 transition-all ${
+                      className={`w-full px-4 py-2.5 bg-gray-700/80 border rounded-lg text-gray-100 focus:outline-hidden focus:ring-2 transition-all ${
                         templateKeyError
                           ? 'border-red-500/50 focus:ring-red-500'
                           : 'border-gray-600/50 focus:ring-purple-500 focus:border-purple-500'
@@ -730,7 +730,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                     type="text"
                     value={newTemplateName}
                     onChange={(e) => setNewTemplateName(e.target.value)}
-                    className="w-full px-4 py-2.5 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                    className="w-full px-4 py-2.5 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
                     placeholder="Auto-generated from world name"
                   />
                   <p className="text-xs text-gray-400 mt-2">Auto-generated from world name. Display name shown in dropdowns.</p>
@@ -783,7 +783,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                   handleNewTemplateFieldChange(index, { category: value || undefined });
                                 }
                               }}
-                              className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
+                              className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
                             >
                               <option value="">(No Category)</option>
                               {getAvailableCategories().map((category) => (
@@ -809,7 +809,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                     });
                                   }
                                 }}
-                                className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
+                                className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
                                 placeholder="Enter custom category"
                                 autoFocus
                               />
@@ -824,7 +824,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                             type="text"
                             value={field.key}
                             onChange={(e) => handleNewTemplateFieldChange(index, { key: e.target.value })}
-                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
+                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
                             placeholder="field_key"
                           />
                         </div>
@@ -836,7 +836,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                             type="text"
                             value={field.label}
                             onChange={(e) => handleNewTemplateFieldChange(index, { label: e.target.value })}
-                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
+                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
                             placeholder="Field Label"
                           />
                         </div>
@@ -847,7 +847,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                           <select
                             value={field.type}
                             onChange={(e) => handleNewTemplateFieldChange(index, { type: e.target.value as 'text' | 'array' | 'number' })}
-                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
+                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
                           >
                             <option value="text">Text</option>
                             <option value="array">Array</option>
@@ -864,7 +864,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                             type="number"
                             value={field.max || ''}
                             onChange={(e) => handleNewTemplateFieldChange(index, { max: e.target.value ? parseInt(e.target.value) : undefined })}
-                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
+                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
                             placeholder="Leave empty for unlimited"
                             min="1"
                           />
@@ -881,7 +881,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                   multiline: e.target.checked || undefined,
                                 })
                               }
-                              className="w-4 h-4 rounded border-2 border-gray-500 bg-gray-700 text-purple-600 focus:ring-2 focus:ring-purple-500 focus:ring-offset-0 cursor-pointer checked:bg-purple-600 checked:border-purple-600"
+                              className="w-4 h-4 rounded-sm border-2 border-gray-500 bg-gray-700 text-purple-600 focus:ring-2 focus:ring-purple-500 focus:ring-offset-0 cursor-pointer checked:bg-purple-600 checked:border-purple-600"
                               style={{ accentColor: '#9333ea' }}
                             />
                             <span className="text-sm text-gray-300 font-medium">Enable multiline entry (textarea)</span>
@@ -919,7 +919,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                     type="button"
                     onClick={handleCreateTemplate}
                     disabled={isSaving || !!templateKeyError}
-                    className="flex-1 px-6 py-3 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:from-purple-700 hover:to-purple-800 disabled:opacity-50 disabled:cursor-not-allowed font-medium shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2"
+                    className="flex-1 px-6 py-3 bg-linear-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:from-purple-700 hover:to-purple-800 disabled:opacity-50 disabled:cursor-not-allowed font-medium shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2"
                   >
                     {isSaving ? (
                       <>
@@ -970,7 +970,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                       <button
                         type="button"
                         onClick={() => setIsCreatingNew(true)}
-                        className="w-full px-4 py-3 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:from-purple-700 hover:to-purple-800 font-medium shadow-lg transition-all"
+                        className="w-full px-4 py-3 bg-linear-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:from-purple-700 hover:to-purple-800 font-medium shadow-lg transition-all"
                       >
                         Create Your First Template
                       </button>
@@ -994,7 +994,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                             <div className="flex items-start justify-between mb-2">
                               <h4 className="font-semibold text-gray-100 text-sm">{template?.name || templateType}</h4>
                               {isSelected && (
-                                <svg className="w-5 h-5 text-purple-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <svg className="w-5 h-5 text-purple-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                                 </svg>
                               )}
@@ -1061,7 +1061,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                   handleTemplateFieldChange(originalIndex, { category: value || undefined });
                                 }
                               }}
-                              className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
+                              className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
                             >
                               <option value="">(No Category)</option>
                               {getAvailableCategories().map((category) => (
@@ -1087,7 +1087,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                     });
                                   }
                                 }}
-                                className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
+                                className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
                                 placeholder="Enter custom category"
                                 autoFocus
                               />
@@ -1102,7 +1102,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                             type="text"
                             value={field.key}
                             onChange={(e) => handleTemplateFieldChange(originalIndex, { key: e.target.value })}
-                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
+                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
                             placeholder="field_key"
                           />
                         </div>
@@ -1114,7 +1114,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                             type="text"
                             value={field.label}
                             onChange={(e) => handleTemplateFieldChange(originalIndex, { label: e.target.value })}
-                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
+                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
                             placeholder="Field Label"
                           />
                         </div>
@@ -1125,7 +1125,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                           <select
                             value={field.type}
                             onChange={(e) => handleTemplateFieldChange(originalIndex, { type: e.target.value as 'text' | 'array' | 'number' })}
-                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
+                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
                           >
                             <option value="text">Text</option>
                             <option value="array">Array</option>
@@ -1142,7 +1142,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                             type="number"
                             value={field.max || ''}
                             onChange={(e) => handleTemplateFieldChange(originalIndex, { max: e.target.value ? parseInt(e.target.value) : undefined })}
-                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
+                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
                             placeholder="Leave empty for unlimited"
                             min="1"
                           />
@@ -1159,7 +1159,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                   multiline: e.target.checked || undefined,
                                 })
                               }
-                              className="w-4 h-4 rounded border-2 border-gray-500 bg-gray-700 text-purple-600 focus:ring-2 focus:ring-purple-500 focus:ring-offset-0 cursor-pointer checked:bg-purple-600 checked:border-purple-600"
+                              className="w-4 h-4 rounded-sm border-2 border-gray-500 bg-gray-700 text-purple-600 focus:ring-2 focus:ring-purple-500 focus:ring-offset-0 cursor-pointer checked:bg-purple-600 checked:border-purple-600"
                               style={{ accentColor: '#9333ea' }}
                             />
                             <span className="text-sm text-gray-300 font-medium">Enable multiline entry (textarea)</span>
@@ -1207,7 +1207,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                     type="button"
                     onClick={handleSaveTemplate}
                     disabled={isSaving}
-                    className="flex-1 px-4 py-2.5 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:from-purple-700 hover:to-purple-800 disabled:opacity-50 disabled:cursor-not-allowed font-medium shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2"
+                    className="flex-1 px-4 py-2.5 bg-linear-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:from-purple-700 hover:to-purple-800 disabled:opacity-50 disabled:cursor-not-allowed font-medium shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2"
                   >
                     {isSaving ? (
                       <>
@@ -1238,7 +1238,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
       {/* World Custom Fields Tab */}
       {activeTab === 'world-fields' && (
         <div className="space-y-6">
-          <div className="bg-gradient-to-br from-gray-800/60 to-gray-800/40 rounded-xl p-6 border border-gray-700/50 shadow-xl">
+          <div className="bg-linear-to-br from-gray-800/60 to-gray-800/40 rounded-xl p-6 border border-gray-700/50 shadow-xl">
             <div className="mb-6">
               <h3 className="text-xl font-bold text-gray-100 mb-3 flex items-center gap-2">
                 <svg className="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1258,7 +1258,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
               <select
                 value={selectedWorld}
                 onChange={(e) => setSelectedWorld(e.target.value)}
-                className="w-full px-4 py-2.5 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                className="w-full px-4 py-2.5 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
               >
                 <option value="">-- Select a world --</option>
                 {worlds.map((world) => (
@@ -1333,7 +1333,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                       type="text"
                                       value={fieldSet.name}
                                       onChange={(e) => handleFieldSetChange(actualIndex, { name: e.target.value })}
-                                      className="w-full px-3 py-2 bg-gray-800/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
+                                      className="w-full px-3 py-2 bg-gray-800/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
                                       placeholder="e.g., Combat Stats"
                                     />
                                   </div>
@@ -1345,7 +1345,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                       type="text"
                                       value={fieldSet.description || ''}
                                       onChange={(e) => handleFieldSetChange(actualIndex, { description: e.target.value })}
-                                      className="w-full px-3 py-2 bg-gray-800/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
+                                      className="w-full px-3 py-2 bg-gray-800/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
                                       placeholder="Brief description"
                                     />
                                   </div>
@@ -1359,7 +1359,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                       type="text"
                                       value={fieldSet.description || ''}
                                       onChange={(e) => handleFieldSetChange(actualIndex, { description: e.target.value })}
-                                      className="w-full px-3 py-2 bg-gray-800/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
+                                      className="w-full px-3 py-2 bg-gray-800/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
                                       placeholder="Brief description"
                                     />
                                   </div>
@@ -1383,7 +1383,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                             type="text"
                                             value={field.key}
                                             onChange={(e) => handleWorldFieldChange(actualIndex, fieldIndex, { key: e.target.value })}
-                                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
                                             placeholder="field_key"
                                           />
                                         </div>
@@ -1395,7 +1395,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                             type="text"
                                             value={field.label}
                                             onChange={(e) => handleWorldFieldChange(actualIndex, fieldIndex, { label: e.target.value })}
-                                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
                                             placeholder="Field Label"
                                           />
                                         </div>
@@ -1406,7 +1406,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                           <select
                                             value={field.type}
                                             onChange={(e) => handleWorldFieldChange(actualIndex, fieldIndex, { type: e.target.value as 'text' | 'array' | 'number' })}
-                                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
                                           >
                                             <option value="text">Text</option>
                                             <option value="array">Array</option>
@@ -1432,7 +1432,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                             type="text"
                                             value={field.description || ''}
                                             onChange={(e) => handleWorldFieldChange(actualIndex, fieldIndex, { description: e.target.value })}
-                                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
                                             placeholder="Field description"
                                           />
                                         </div>
@@ -1443,7 +1443,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                           <select
                                             value={field.required ? 'true' : 'false'}
                                             onChange={(e) => handleWorldFieldChange(actualIndex, fieldIndex, { required: e.target.value === 'true' })}
-                                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
                                           >
                                             <option value="false">Optional</option>
                                             <option value="true">Required</option>
@@ -1468,7 +1468,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                               }
                                               handleWorldFieldChange(actualIndex, fieldIndex, { defaultValue: parsed });
                                             }}
-                                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                                            className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
                                             placeholder={field.type === 'array' ? 'comma, separated' : field.type === 'number' ? '0' : 'default'}
                                           />
                                         </div>
@@ -1558,7 +1558,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                         type="text"
                                         value={fieldSet.name}
                                         onChange={(e) => handleFieldSetChange(actualIndex, { name: e.target.value })}
-                                        className="w-full px-3 py-2 bg-gray-800/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
+                                        className="w-full px-3 py-2 bg-gray-800/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
                                         placeholder="e.g., Combat Stats"
                                       />
                                     </div>
@@ -1570,7 +1570,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                         type="text"
                                         value={fieldSet.description || ''}
                                         onChange={(e) => handleFieldSetChange(actualIndex, { description: e.target.value })}
-                                        className="w-full px-3 py-2 bg-gray-800/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
+                                        className="w-full px-3 py-2 bg-gray-800/80 border border-gray-600/50 rounded-lg text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all text-sm"
                                         placeholder="Brief description"
                                       />
                                     </div>
@@ -1594,7 +1594,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                               type="text"
                                               value={field.key}
                                               onChange={(e) => handleWorldFieldChange(actualIndex, fieldIndex, { key: e.target.value })}
-                                              className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                                              className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
                                               placeholder="field_key"
                                             />
                                           </div>
@@ -1606,7 +1606,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                               type="text"
                                               value={field.label}
                                               onChange={(e) => handleWorldFieldChange(actualIndex, fieldIndex, { label: e.target.value })}
-                                              className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                                              className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
                                               placeholder="Field Label"
                                             />
                                           </div>
@@ -1617,7 +1617,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                             <select
                                               value={field.type}
                                               onChange={(e) => handleWorldFieldChange(actualIndex, fieldIndex, { type: e.target.value as 'text' | 'array' | 'number' })}
-                                              className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                                              className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
                                             >
                                               <option value="text">Text</option>
                                               <option value="array">Array</option>
@@ -1643,7 +1643,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                               type="text"
                                               value={field.description || ''}
                                               onChange={(e) => handleWorldFieldChange(actualIndex, fieldIndex, { description: e.target.value })}
-                                              className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                                              className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
                                               placeholder="Field description"
                                             />
                                           </div>
@@ -1654,7 +1654,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                             <select
                                               value={field.required ? 'true' : 'false'}
                                               onChange={(e) => handleWorldFieldChange(actualIndex, fieldIndex, { required: e.target.value === 'true' })}
-                                              className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                                              className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
                                             >
                                               <option value="false">Optional</option>
                                               <option value="true">Required</option>
@@ -1679,7 +1679,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                                                 }
                                                 handleWorldFieldChange(actualIndex, fieldIndex, { defaultValue: parsed });
                                               }}
-                                              className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                                              className="w-full px-3 py-2 bg-gray-700/80 border border-gray-600/50 rounded-lg text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
                                               placeholder={field.type === 'array' ? 'comma, separated' : field.type === 'number' ? '0' : 'default'}
                                             />
                                           </div>
@@ -1771,7 +1771,7 @@ export function TemplatesAndFieldsManager({ worlds: initialWorlds }: TemplatesAn
                         type="button"
                         onClick={handleSaveWorldFields}
                         disabled={isSaving}
-                        className="flex-1 px-5 py-2.5 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:from-purple-700 hover:to-purple-800 disabled:opacity-50 disabled:cursor-not-allowed font-medium shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2"
+                        className="flex-1 px-5 py-2.5 bg-linear-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:from-purple-700 hover:to-purple-800 disabled:opacity-50 disabled:cursor-not-allowed font-medium shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2"
                       >
                         {isSaving ? (
                           <>

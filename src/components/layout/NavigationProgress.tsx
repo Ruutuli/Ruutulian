@@ -65,7 +65,7 @@ export function NavigationProgress() {
   }, [])
 
   // Start loading progress animation (shared function)
-  const startLoadingRef = useRef<() => void>()
+  const startLoadingRef = useRef<() => void>(undefined)
   startLoadingRef.current = () => {
     if (isNavigatingRef.current) return // Already loading
     
@@ -217,20 +217,20 @@ export function NavigationProgress() {
     <>
       {/* Loading overlay */}
       <div 
-        className="fixed inset-0 z-[9998] bg-black/20 backdrop-blur-[2px] pointer-events-none"
+        className="fixed inset-0 z-9998 bg-black/20 backdrop-blur-[2px] pointer-events-none"
       />
       
       {/* Progress bar */}
-      <div className="fixed top-0 left-0 right-0 z-[9999] h-[3px] bg-transparent">
+      <div className="fixed top-0 left-0 right-0 z-9999 h-[3px] bg-transparent">
         <div 
-          className="h-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 shadow-lg shadow-purple-500/50 transition-all duration-150 ease-out relative overflow-hidden"
+          className="h-full bg-linear-to-r from-pink-500 via-purple-500 to-blue-500 shadow-lg shadow-purple-500/50 transition-all duration-150 ease-out relative overflow-hidden"
           style={{
             width: `${Math.max(progress, 10)}%`,
           }}
         >
           {/* Shimmer effect */}
           <div 
-            className="absolute top-0 left-0 h-full w-1/2 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+            className="absolute top-0 left-0 h-full w-1/2 bg-linear-to-r from-transparent via-white/30 to-transparent"
             style={{
               animation: 'shimmer 1.5s infinite',
             }}

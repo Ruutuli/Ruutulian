@@ -3,10 +3,8 @@ import { NextResponse } from 'next/server';
 import { checkAuth } from '@/lib/auth/require-auth';
 
 // Add event to timeline
-export async function POST(
-  request: Request,
-  { params }: { params: { id: string } }
-) {
+export async function POST(request: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const user = await checkAuth();
   if (!user) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -48,7 +46,7 @@ export async function POST(
 
   // Calculate chronological position if position not explicitly provided
   let newPosition: number;
-  
+
   if (position !== undefined) {
     // Use provided position
     newPosition = position;
@@ -230,10 +228,8 @@ export async function POST(
 }
 
 // Remove event from timeline
-export async function DELETE(
-  request: Request,
-  { params }: { params: { id: string } }
-) {
+export async function DELETE(request: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const user = await checkAuth();
   if (!user) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -265,10 +261,8 @@ export async function DELETE(
 }
 
 // Update position in timeline
-export async function PUT(
-  request: Request,
-  { params }: { params: { id: string } }
-) {
+export async function PUT(request: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const user = await checkAuth();
   if (!user) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });

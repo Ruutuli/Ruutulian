@@ -29,7 +29,7 @@ export function CharacterCard({ oc, className = '' }: CharacterCardProps) {
         style={themeStyles}
       >
         {/* Card Image */}
-        <div className="relative w-full aspect-[3/4] bg-gray-900 overflow-hidden">
+        <div className="relative w-full aspect-3/4 bg-gray-900 overflow-hidden">
           {oc.image_url ? (
             <NsfwGoogleDriveImage
               src={oc.image_url}
@@ -40,11 +40,11 @@ export function CharacterCard({ oc, className = '' }: CharacterCardProps) {
               style={{ position: 'absolute', inset: 0 }}
             />
           ) : (
-            <div className="w-full h-full bg-gradient-to-br from-gray-700 to-gray-800 flex items-center justify-center">
+            <div className="w-full h-full bg-linear-to-br from-gray-700 to-gray-800 flex items-center justify-center">
               <span className="text-gray-500 text-4xl">?</span>
             </div>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-transparent" />
         </div>
 
         {/* Card Content */}

@@ -210,7 +210,7 @@ export function CharacterFilters({
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Search characters..."
-            className="w-full px-4 py-2.5 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all"
+            className="w-full px-4 py-2.5 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all"
           />
           {searchInput && (
             <button
@@ -258,7 +258,7 @@ export function CharacterFilters({
             <select
               value={worldId}
               onChange={(e) => updateFilter('world', e.target.value)}
-              className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent"
+              className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-pink-500 focus:border-transparent"
             >
               <option value="">All Worlds</option>
               <option value="none">None</option>
@@ -272,7 +272,7 @@ export function CharacterFilters({
             <select
               value={seriesType}
               onChange={(e) => updateFilter('series_type', e.target.value)}
-              className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent"
+              className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-pink-500 focus:border-transparent"
             >
               <option value="">All Types</option>
               <option value="canon">Canon</option>
@@ -283,7 +283,7 @@ export function CharacterFilters({
               <select
                 value={gender}
                 onChange={(e) => updateFilter('gender', e.target.value)}
-                className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent"
+                className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-pink-500 focus:border-transparent"
               >
                 <option value="">All Genders</option>
                 {genderOptions.map((g) => (
@@ -298,7 +298,7 @@ export function CharacterFilters({
               <select
                 value={sex}
                 onChange={(e) => updateFilter('sex', e.target.value)}
-                className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent"
+                className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-pink-500 focus:border-transparent"
               >
                 <option value="">All Sexes</option>
                 {sexOptions.map((s) => (
@@ -313,7 +313,7 @@ export function CharacterFilters({
               <select
                 value={tagId}
                 onChange={(e) => updateFilter('tag', e.target.value)}
-                className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent"
+                className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-pink-500 focus:border-transparent"
               >
                 <option value="">All Tags</option>
                 {tags.map((tag) => (

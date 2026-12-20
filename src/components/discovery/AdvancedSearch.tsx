@@ -93,7 +93,7 @@ export function AdvancedSearch({ onSearch, className = '' }: AdvancedSearchProps
                 type="text"
                 value={filters.name || ''}
                 onChange={(e) => handleFilterChange('name', e.target.value)}
-                className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg text-gray-200 focus:outline-none focus:border-purple-500"
+                className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg text-gray-200 focus:outline-hidden focus:border-purple-500"
                 placeholder="Search by name..."
               />
             </div>
@@ -103,7 +103,7 @@ export function AdvancedSearch({ onSearch, className = '' }: AdvancedSearchProps
               <select
                 value={filters.status || ''}
                 onChange={(e) => handleFilterChange('status', e.target.value || undefined)}
-                className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg text-gray-200 focus:outline-none focus:border-purple-500"
+                className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg text-gray-200 focus:outline-hidden focus:border-purple-500"
               >
                 <option value="">All</option>
                 <option value="alive">Alive</option>
@@ -120,7 +120,7 @@ export function AdvancedSearch({ onSearch, className = '' }: AdvancedSearchProps
                   type="number"
                   value={filters.ageMin || ''}
                   onChange={(e) => handleFilterChange('ageMin', e.target.value ? parseInt(e.target.value) : undefined)}
-                  className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg text-gray-200 focus:outline-none focus:border-purple-500"
+                  className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg text-gray-200 focus:outline-hidden focus:border-purple-500"
                   placeholder="Min"
                   min="0"
                 />
@@ -128,7 +128,7 @@ export function AdvancedSearch({ onSearch, className = '' }: AdvancedSearchProps
                   type="number"
                   value={filters.ageMax || ''}
                   onChange={(e) => handleFilterChange('ageMax', e.target.value ? parseInt(e.target.value) : undefined)}
-                  className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg text-gray-200 focus:outline-none focus:border-purple-500"
+                  className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg text-gray-200 focus:outline-hidden focus:border-purple-500"
                   placeholder="Max"
                   min="0"
                 />
@@ -141,7 +141,7 @@ export function AdvancedSearch({ onSearch, className = '' }: AdvancedSearchProps
                 type="text"
                 value={filters.species || ''}
                 onChange={(e) => handleFilterChange('species', e.target.value)}
-                className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg text-gray-200 focus:outline-none focus:border-purple-500"
+                className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg text-gray-200 focus:outline-hidden focus:border-purple-500"
                 placeholder="Filter by species..."
               />
             </div>
@@ -158,7 +158,7 @@ export function AdvancedSearch({ onSearch, className = '' }: AdvancedSearchProps
                     type="number"
                     value={filters.statMin?.[stat as keyof typeof filters.statMin] || ''}
                     onChange={(e) => handleStatChange(stat, e.target.value ? parseInt(e.target.value) : undefined)}
-                    className="w-full px-2 py-1 bg-gray-800 border border-gray-600 rounded text-gray-200 focus:outline-none focus:border-purple-500 text-sm"
+                    className="w-full px-2 py-1 bg-gray-800 border border-gray-600 rounded-sm text-gray-200 focus:outline-hidden focus:border-purple-500 text-sm"
                     min="1"
                     max="30"
                   />
@@ -178,7 +178,7 @@ export function AdvancedSearch({ onSearch, className = '' }: AdvancedSearchProps
                     type="number"
                     value={filters.personalityMin?.[trait as keyof typeof filters.personalityMin] || ''}
                     onChange={(e) => handlePersonalityChange(trait, e.target.value ? parseInt(e.target.value) : undefined)}
-                    className="w-full px-2 py-1 bg-gray-800 border border-gray-600 rounded text-gray-200 focus:outline-none focus:border-purple-500 text-sm"
+                    className="w-full px-2 py-1 bg-gray-800 border border-gray-600 rounded-sm text-gray-200 focus:outline-hidden focus:border-purple-500 text-sm"
                     min="1"
                     max="10"
                   />

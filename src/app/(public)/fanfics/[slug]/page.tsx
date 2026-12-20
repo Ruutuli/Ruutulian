@@ -336,7 +336,7 @@ export default async function FanficDetailPage({
 
             {/* External Link */}
             {fanfic.external_link && (
-              <div className="wiki-card p-6 rounded-xl bg-gradient-to-r from-purple-600/20 to-purple-700/20 border-2 border-purple-500/30">
+              <div className="wiki-card p-6 rounded-xl bg-linear-to-r from-purple-600/20 to-purple-700/20 border-2 border-purple-500/30">
                 <a
                   href={fanfic.external_link}
                   target="_blank"

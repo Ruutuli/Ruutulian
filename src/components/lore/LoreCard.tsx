@@ -31,14 +31,14 @@ export function LoreCard({ lore }: LoreCardProps) {
         style={themeStyles}
       >
         {isLoading && (
-          <div className="absolute inset-0 bg-black/60 z-10 flex items-center justify-center backdrop-blur-sm">
+          <div className="absolute inset-0 bg-black/60 z-10 flex items-center justify-center backdrop-blur-xs">
             <div className="flex flex-col items-center gap-3">
               <div className="w-8 h-8 border-4 border-purple-400 border-t-transparent rounded-full animate-spin"></div>
               <span className="text-white text-sm font-medium">Loading...</span>
             </div>
           </div>
         )}
-        <div className="relative h-48 w-full overflow-hidden flex-shrink-0">
+        <div className="relative h-48 w-full overflow-hidden shrink-0">
           {lore.banner_image_url ? (
             <ProxiedNextImage
               src={lore.banner_image_url}
@@ -48,18 +48,18 @@ export function LoreCard({ lore }: LoreCardProps) {
               className="object-cover object-top"
             />
           ) : (
-            <div className="w-full h-full bg-gradient-to-br from-gray-700 to-gray-800 flex items-center justify-center">
+            <div className="w-full h-full bg-linear-to-br from-gray-700 to-gray-800 flex items-center justify-center">
               <span className="text-gray-500 text-4xl">?</span>
             </div>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 p-4">
             <div className="flex items-center gap-2 mb-2 flex-wrap">
-              <span className="px-2 py-1 text-xs font-medium bg-purple-600/80 text-white rounded">
+              <span className="px-2 py-1 text-xs font-medium bg-purple-600/80 text-white rounded-sm">
                 {lore.lore_type}
               </span>
               {lore.story_alias && (
-                <span className="px-2 py-1 text-xs font-medium bg-purple-500/50 text-purple-200 rounded">
+                <span className="px-2 py-1 text-xs font-medium bg-purple-500/50 text-purple-200 rounded-sm">
                   {lore.story_alias.name}
                 </span>
               )}
@@ -70,10 +70,10 @@ export function LoreCard({ lore }: LoreCardProps) {
             )}
           </div>
         </div>
-        <div className="flex flex-col flex-grow p-4">
-          <div className="flex-grow">
+        <div className="flex flex-col grow p-4">
+          <div className="grow">
             {lore.description ? (
-              <div className="text-sm text-gray-300 prose prose-sm prose-invert max-w-none line-clamp-3 [&>*]:line-clamp-3 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
+              <div className="text-sm text-gray-300 prose prose-sm prose-invert max-w-none line-clamp-3 *:line-clamp-3 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
                 <Markdown content={lore.description} />
               </div>
             ) : (

@@ -64,7 +64,7 @@ export function DevelopmentLog({ entries, showTitle = true }: DevelopmentLogProp
               className="border-l-4 border-gray-600 pl-4 py-2 hover:bg-gray-800/30 transition-colors rounded-r-lg"
             >
               <div className="flex items-center gap-2 mb-2 flex-wrap">
-                <span className={`px-2 py-1 rounded text-xs font-medium border ${changeTypeColor}`}>
+                <span className={`px-2 py-1 rounded-sm text-xs font-medium border ${changeTypeColor}`}>
                   {changeTypeLabel}
                 </span>
                 <span className="text-gray-400 text-sm">

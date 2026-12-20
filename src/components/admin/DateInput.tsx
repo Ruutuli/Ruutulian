@@ -114,7 +114,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
         <select
           value={dateType}
           onChange={(e) => handleTypeChange(e.target.value as typeof dateType)}
-          className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+          className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
         >
           <option value="exact">Exact Date</option>
           <option value="approximate">Approximate Date</option>
@@ -132,7 +132,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
               <select
                 value={(value as ExactDate)?.era || ''}
                 onChange={(e) => updateValue({ era: e.target.value || null })}
-                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
               >
                 <option value="">No Era</option>
                 {availableEras.map((era) => (
@@ -159,7 +159,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
                   }
                 }
               }}
-              className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+              className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
               required
             />
           </div>
@@ -172,7 +172,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
                   const monthValue = e.target.value === '' ? undefined : parseInt(e.target.value, 10);
                   updateValue({ month: monthValue });
                 }}
-                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
               >
                 <option value="">Select month...</option>
                 <option value="1">January</option>
@@ -207,7 +207,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
                     }
                   }
                 }}
-                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
               />
             </div>
           </div>
@@ -216,7 +216,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
               type="checkbox"
               checked={(value as ExactDate)?.approximate || false}
               onChange={(e) => updateValue({ approximate: e.target.checked })}
-              className="w-4 h-4 text-purple-600 bg-gray-800 border-gray-700 rounded focus:ring-purple-500"
+              className="w-4 h-4 text-purple-600 bg-gray-800 border-gray-700 rounded-sm focus:ring-purple-500"
             />
             <label className="text-sm text-gray-300">
               Approximate date (shows ~)
@@ -233,7 +233,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
               <select
                 value={(value as ApproximateDate)?.era || ''}
                 onChange={(e) => updateValue({ era: e.target.value || null })}
-                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
               >
                 <option value="">No Era</option>
                 {availableEras.map((era) => (
@@ -261,7 +261,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
                     }
                   }
                 }}
-                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
               />
             </div>
             <div>
@@ -272,7 +272,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
                   const periodValue = e.target.value === '' ? null : (e.target.value as 'early' | 'mid' | 'late');
                   updateValue({ period: periodValue });
                 }}
-                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
               >
                 <option value="">No period</option>
                 <option value="early">Early</option>
@@ -290,7 +290,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
                   const monthValue = v === '' ? null : Number(v);
                   updateValue({ month: monthValue === 0 || Number.isNaN(monthValue) ? null : monthValue });
                 }}
-                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
               >
                 <option value="">No month</option>
                 <option value="1">January</option>
@@ -328,7 +328,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
                   }
                 }}
                 placeholder="Start"
-                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
               />
               <input
                 type="number"
@@ -346,7 +346,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
                   }
                 }}
                 placeholder="End"
-                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
               />
             </div>
           </div>
@@ -367,7 +367,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
                       start: { ...range?.start, era: e.target.value || null },
                     });
                   }}
-                  className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+                  className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
                 >
                   <option value="">No Era</option>
                   {availableEras.map((era) => (
@@ -397,7 +397,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
                   }
                 }}
                 placeholder="Year"
-                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
                 required
               />
               <div className="grid grid-cols-2 gap-2">
@@ -410,7 +410,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
                       start: { ...range?.start, month: monthValue },
                     });
                   }}
-                  className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+                  className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
                 >
                   <option value="">Select month...</option>
                   <option value="1">January</option>
@@ -448,7 +448,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
                     }
                   }}
                   placeholder="Day (optional)"
-                  className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+                  className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
                 />
               </div>
             </div>
@@ -465,7 +465,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
                       end: { ...range?.end, era: e.target.value || null },
                     });
                   }}
-                  className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+                  className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
                 >
                   <option value="">No Era</option>
                   {availableEras.map((era) => (
@@ -495,7 +495,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
                   }
                 }}
                 placeholder="Year"
-                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+                className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
                 required
               />
               <div className="grid grid-cols-2 gap-2">
@@ -508,7 +508,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
                       end: { ...range?.end, month: monthValue },
                     });
                   }}
-                  className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+                  className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
                 >
                   <option value="">Select month...</option>
                   <option value="1">January</option>
@@ -546,7 +546,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
                     }
                   }}
                   placeholder="Day (optional)"
-                  className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+                  className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
                 />
               </div>
             </div>
@@ -558,7 +558,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
               value={(value as DateRange)?.text || ''}
               onChange={(e) => updateValue({ text: e.target.value })}
               placeholder="e.g., Spring to Summer 500 BCE"
-              className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+              className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
             />
           </div>
         </div>
@@ -573,7 +573,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
               value={(value as RelativeDate)?.text || ''}
               onChange={(e) => updateValue({ text: e.target.value })}
               placeholder="e.g., Before the Great War, After Character X's birth"
-              className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+              className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
               required
             />
           </div>
@@ -584,7 +584,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
               value={(value as RelativeDate)?.reference_event_id || ''}
               onChange={(e) => updateValue({ reference_event_id: e.target.value })}
               placeholder="UUID of referenced event"
-              className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+              className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
             />
           </div>
         </div>
@@ -598,7 +598,7 @@ export function DateInput({ value, onChange, availableEras }: DateInputProps) {
             value={(value as UnknownDate)?.text || ''}
             onChange={(e) => updateValue({ text: e.target.value })}
             placeholder="e.g., Date unknown, Time period unclear"
-            className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+            className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
           />
         </div>
       )}

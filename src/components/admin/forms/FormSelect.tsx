@@ -28,7 +28,7 @@ export const FormSelect = React.forwardRef<HTMLSelectElement, FormSelectProps>(
     children,
     ...props
   }, ref) => {
-    const baseClasses = 'w-full px-4 py-2.5 bg-gray-900/60 border border-gray-500/60 rounded-lg text-gray-50 focus:outline-none focus:ring-2 focus:ring-purple-500/70 focus:border-purple-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed';
+    const baseClasses = 'w-full px-4 py-2.5 bg-gray-900/60 border border-gray-500/60 rounded-lg text-gray-50 focus:outline-hidden focus:ring-2 focus:ring-purple-500/70 focus:border-purple-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed';
 
     // Fetch options from database first, fallback to generated file
     // The hook already handles the fallback, so we can use it directly

@@ -39,10 +39,11 @@ const OC_LIST_SELECT = `
 `;
 
 interface OCsPageProps {
-  searchParams: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
-export default async function OCsPage({ searchParams }: OCsPageProps) {
+export default async function OCsPage(props: OCsPageProps) {
+  const searchParams = await props.searchParams;
   if (process.env.NODE_ENV === 'development') {
     logMemoryUsage('Server', 'OCsPage: Start', { path: 'ocs' });
   }

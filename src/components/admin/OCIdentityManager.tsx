@@ -82,7 +82,7 @@ export function OCIdentityManager({ identityId }: OCIdentityManagerProps) {
       </div>
 
       {/* Prominent call-to-action banner */}
-      <div className="bg-gradient-to-r from-pink-900/30 to-purple-900/30 border border-pink-700/50 rounded-lg p-4">
+      <div className="bg-linear-to-r from-pink-900/30 to-purple-900/30 border border-pink-700/50 rounded-lg p-4">
         <div className="flex items-center justify-between">
           <div>
             <h3 className="text-lg font-semibold text-gray-100 mb-1">

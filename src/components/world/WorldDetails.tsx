@@ -33,7 +33,7 @@ function SectionWithImage({
       </h2>
       <div className="relative">
         {imageUrl && (
-          <div className="float-right ml-6 mb-4 w-full md:w-80 flex-shrink-0">
+          <div className="float-right ml-6 mb-4 w-full md:w-80 shrink-0">
             <div className="relative w-full aspect-video rounded-lg overflow-hidden border border-gray-700/50">
               <ProxiedNextImage
                 src={imageUrl}
@@ -220,7 +220,7 @@ export function WorldDetails({ world }: WorldDetailsProps) {
                 >
                   <div className={`flex flex-col ${imageOnLeft ? 'md:flex-row' : 'md:flex-row-reverse'} gap-6 p-6`}>
                     {race.picture_url && (
-                      <div className={`flex-shrink-0 w-full md:w-64 h-64 relative rounded-lg overflow-hidden border border-gray-700/50 bg-gray-900`}>
+                      <div className={`shrink-0 w-full md:w-64 h-64 relative rounded-lg overflow-hidden border border-gray-700/50 bg-gray-900`}>
                         <ProxiedNextImage
                           src={race.picture_url}
                           alt={race.name}

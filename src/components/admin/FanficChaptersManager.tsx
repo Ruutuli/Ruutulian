@@ -619,7 +619,7 @@ export function FanficChaptersManager({ fanficId }: FanficChaptersManagerProps) 
                           checked={editState.is_published}
                           onChange={(e) => updateEditState('is_published', e.target.checked)}
                           disabled={isSaving}
-                          className="w-5 h-5 rounded border-gray-600 bg-gray-700 text-purple-600 focus:ring-purple-500 focus:ring-2"
+                          className="w-5 h-5 rounded-sm border-gray-600 bg-gray-700 text-purple-600 focus:ring-purple-500 focus:ring-2"
                         />
                         <label 
                           htmlFor={`chapter-${chapter.id}-published`}

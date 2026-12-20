@@ -88,7 +88,7 @@ export function TimelineEventsList({
             <select
               value={filters.worldId}
               onChange={(e) => updateFilter('worldId', e.target.value)}
-              className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+              className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
             >
               <option value="">All Worlds</option>
               {worlds.map((world) => (
@@ -106,7 +106,7 @@ export function TimelineEventsList({
             <select
               value={filters.category}
               onChange={(e) => updateFilter('category', e.target.value)}
-              className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+              className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
             >
               <option value="">All Categories</option>
               {categories.map((cat) => (
@@ -124,7 +124,7 @@ export function TimelineEventsList({
             <select
               value={filters.characterId}
               onChange={(e) => updateFilter('characterId', e.target.value)}
-              className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+              className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
             >
               <option value="">All Characters</option>
               {characters.map((char) => (
@@ -147,7 +147,7 @@ export function TimelineEventsList({
                 if (e.key === 'Enter') applyFilters();
               }}
               placeholder="Search events..."
-              className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100"
+              className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-sm text-gray-100"
             />
           </div>
         </div>
@@ -214,7 +214,7 @@ export function TimelineEventsList({
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center gap-2">
                       {event.is_key_event && (
-                        <span className="px-2 py-0.5 bg-yellow-600/30 text-yellow-300 rounded text-xs font-semibold">
+                        <span className="px-2 py-0.5 bg-yellow-600/30 text-yellow-300 rounded-sm text-xs font-semibold">
                           KEY
                         </span>
                       )}
@@ -249,7 +249,7 @@ export function TimelineEventsList({
                         event.categories.map((cat) => (
                           <span
                             key={cat}
-                            className={`text-xs px-2 py-0.5 rounded border ${getCategoryColorClasses(cat)}`}
+                            className={`text-xs px-2 py-0.5 rounded-sm border ${getCategoryColorClasses(cat)}`}
                           >
                             {cat}
                           </span>
@@ -265,7 +265,7 @@ export function TimelineEventsList({
                         event.characters.map((char) => (
                           <span
                             key={char.id}
-                            className="text-xs px-2 py-0.5 bg-gray-700 text-gray-300 rounded"
+                            className="text-xs px-2 py-0.5 bg-gray-700 text-gray-300 rounded-sm"
                           >
                             {char.oc?.name || 'Unknown'}
                           </span>
@@ -279,14 +279,14 @@ export function TimelineEventsList({
                     <div className="flex justify-end gap-2">
                       <Link
                         href={`/admin/timeline-events/${event.id}`}
-                        className="px-3 py-1.5 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors text-sm font-medium"
+                        className="px-3 py-1.5 bg-blue-600 text-white rounded-sm hover:bg-blue-700 transition-colors text-sm font-medium"
                       >
                         Edit
                       </Link>
                       <button
                         onClick={() => deleteEvent(event.id)}
                         disabled={isDeleting === event.id}
-                        className="px-3 py-1.5 bg-red-600 text-white rounded hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-sm font-medium"
+                        className="px-3 py-1.5 bg-red-600 text-white rounded-sm hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-sm font-medium"
                         title="Delete this timeline event permanently"
                       >
                         {isDeleting === event.id ? 'Deleting...' : 'Delete'}

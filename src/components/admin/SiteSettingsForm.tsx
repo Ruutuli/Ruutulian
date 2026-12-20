@@ -187,9 +187,9 @@ export function SiteSettingsForm() {
     return (
       <div className="bg-gray-800 rounded-lg border border-gray-700 p-6">
         <div className="animate-pulse space-y-4">
-          <div className="h-4 bg-gray-700 rounded w-1/4"></div>
-          <div className="h-10 bg-gray-700 rounded"></div>
-          <div className="h-10 bg-gray-700 rounded"></div>
+          <div className="h-4 bg-gray-700 rounded-sm w-1/4"></div>
+          <div className="h-10 bg-gray-700 rounded-sm"></div>
+          <div className="h-10 bg-gray-700 rounded-sm"></div>
         </div>
       </div>
     );
@@ -226,7 +226,7 @@ export function SiteSettingsForm() {
               required
               value={settings.websiteName}
               onChange={(e) => setSettings({ ...settings, websiteName: e.target.value })}
-              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
               placeholder="My OC Wiki"
             />
           </div>
@@ -241,7 +241,7 @@ export function SiteSettingsForm() {
               required
               value={settings.shortName}
               onChange={(e) => setSettings({ ...settings, shortName: e.target.value })}
-              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
               placeholder="OC Wiki"
             />
             <p className="text-xs text-gray-500 mt-1">Used in navigation and compact displays</p>
@@ -257,7 +257,7 @@ export function SiteSettingsForm() {
               rows={3}
               value={settings.websiteDescription}
               onChange={(e) => setSettings({ ...settings, websiteDescription: e.target.value })}
-              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
               placeholder="A place to store and organize information on original characters, worlds, lore, and timelines."
             />
           </div>
@@ -272,7 +272,7 @@ export function SiteSettingsForm() {
               required
               value={settings.iconUrl}
               onChange={(e) => setSettings({ ...settings, iconUrl: e.target.value })}
-              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
               placeholder="/icon.png"
             />
             <p className="text-xs text-gray-500 mt-1">Path to your site icon (e.g., /icon.png) or Google Drive URL</p>
@@ -287,7 +287,7 @@ export function SiteSettingsForm() {
               type="text"
               value={settings.altIconUrl}
               onChange={(e) => setSettings({ ...settings, altIconUrl: e.target.value })}
-              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
               placeholder="/icon-alt.png"
             />
             <p className="text-xs text-gray-500 mt-1">Optional: Alternative icon URL (supports Google Drive links)</p>
@@ -303,7 +303,7 @@ export function SiteSettingsForm() {
               required
               value={settings.authorName}
               onChange={(e) => setSettings({ ...settings, authorName: e.target.value })}
-              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
               placeholder="Your Name"
             />
           </div>
@@ -316,7 +316,7 @@ export function SiteSettingsForm() {
                 type="checkbox"
                 checked={settings.galleryEnabled}
                 onChange={(e) => setSettings({ ...settings, galleryEnabled: e.target.checked })}
-                className="mt-1 h-4 w-4 rounded border-gray-600 bg-gray-700 text-purple-600 focus:ring-purple-500"
+                className="mt-1 h-4 w-4 rounded-sm border-gray-600 bg-gray-700 text-purple-600 focus:ring-purple-500"
               />
               <div>
                 <label htmlFor="galleryEnabled" className="text-sm font-medium text-gray-300">
@@ -336,7 +336,7 @@ export function SiteSettingsForm() {
                 rows={4}
                 value={settings.galleryDriveFolderIdsText}
                 onChange={(e) => setSettings({ ...settings, galleryDriveFolderIdsText: e.target.value })}
-                className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 font-mono text-sm"
+                className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 font-mono text-sm"
                 placeholder={`https://drive.google.com/drive/folders/${DEFAULT_GALLERY_DRIVE_FOLDER_IDS[0]}\nhttps://drive.google.com/drive/folders/${DEFAULT_GALLERY_DRIVE_FOLDER_IDS[1]}`}
               />
               <p className="text-xs text-gray-500 mt-1">
@@ -361,7 +361,7 @@ export function SiteSettingsForm() {
           <button
             type="submit"
             disabled={isSaving}
-            className="px-6 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-6 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 focus:outline-hidden focus:ring-2 focus:ring-purple-500 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSaving ? 'Saving...' : 'Save Settings'}
           </button>

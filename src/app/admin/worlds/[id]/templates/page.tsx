@@ -3,11 +3,12 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { WorldTemplateManager } from '@/components/admin/WorldTemplateManager';
 
-export default async function WorldTemplatesPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function WorldTemplatesPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const supabase = await createClient();
 
   const { data: world } = await supabase

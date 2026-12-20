@@ -302,10 +302,10 @@ export default async function HomePage() {
       {/* Birthday Celebration Section */}
       {birthdayOCs.length > 0 && (
         <section className="slide-up">
-          <div className="wiki-card p-6 md:p-8 bg-gradient-to-br from-pink-600/20 via-purple-600/20 to-pink-600/20 border-2 border-pink-500/50 rounded-2xl">
+          <div className="wiki-card p-6 md:p-8 bg-linear-to-br from-pink-600/20 via-purple-600/20 to-pink-600/20 border-2 border-pink-500/50 rounded-2xl">
             <div className="flex flex-col md:flex-row items-center gap-4 md:gap-6">
-              <div className="flex-shrink-0">
-                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-pink-500 to-purple-500 flex items-center justify-center text-3xl md:text-4xl animate-bounce">
+              <div className="shrink-0">
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-linear-to-br from-pink-500 to-purple-500 flex items-center justify-center text-3xl md:text-4xl animate-bounce">
                   <i className="fas fa-birthday-cake text-white" aria-hidden="true"></i>
                 </div>
               </div>
@@ -335,7 +335,7 @@ export default async function HomePage() {
                     : `Wish ${birthdayOCs.length} characters a happy birthday! 🎉`}
                 </p>
               </div>
-              <div className="flex-shrink-0">
+              <div className="shrink-0">
                 <Link
                   href="/calendar"
                   className="px-4 py-2 bg-pink-600 hover:bg-pink-700 text-white rounded-lg transition-all hover:scale-105 shadow-lg text-sm md:text-base flex items-center gap-2"
@@ -479,7 +479,7 @@ export default async function HomePage() {
                   key={world.id}
                   href={`/worlds/${world.slug}`}
                   prefetch={true}
-                  className="block p-3 hover:bg-gray-700/50 rounded transition-colors border-l-2 border-purple-400"
+                  className="block p-3 hover:bg-gray-700/50 rounded-sm transition-colors border-l-2 border-purple-400"
                 >
                   <div className="text-sm md:text-base text-gray-200">
                     <span className="text-purple-400 font-medium">World</span>
@@ -493,7 +493,7 @@ export default async function HomePage() {
                   key={oc.id}
                   href={`/ocs/${oc.slug}`}
                   prefetch={true}
-                  className="block p-3 hover:bg-gray-700/50 rounded transition-colors border-l-2 border-pink-400"
+                  className="block p-3 hover:bg-gray-700/50 rounded-sm transition-colors border-l-2 border-pink-400"
                 >
                   <div className="text-sm md:text-base text-gray-200">
                     <span className="text-pink-400 font-medium">OC</span>
@@ -507,7 +507,7 @@ export default async function HomePage() {
                   key={lore.id}
                   href={`/worlds/${(lore.world as any)?.slug}/lore/${lore.slug}`}
                   prefetch={true}
-                  className="block p-3 hover:bg-gray-700/50 rounded transition-colors border-l-2 border-teal-400"
+                  className="block p-3 hover:bg-gray-700/50 rounded-sm transition-colors border-l-2 border-teal-400"
                 >
                   <div className="text-sm md:text-base text-gray-200">
                     <span className="text-teal-400 font-medium">Lore</span>
@@ -546,7 +546,7 @@ export default async function HomePage() {
                 return (
                   <div
                     key={index}
-                    className={`flex items-start gap-3 p-4 bg-gradient-to-br ${color.bg} rounded-lg`}
+                    className={`flex items-start gap-3 p-4 bg-linear-to-br ${color.bg} rounded-lg`}
                   >
                     <i className={`${item.icon} ${color.icon} text-xl mt-1`} aria-hidden="true"></i>
                     <div>

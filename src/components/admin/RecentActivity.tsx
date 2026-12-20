@@ -26,7 +26,7 @@ const typeConfig = {
 export function RecentActivity({ items }: RecentActivityProps) {
   if (items.length === 0) {
     return (
-      <div className="bg-gray-800 rounded-lg shadow p-4 sm:p-6 border border-gray-700">
+      <div className="bg-gray-800 rounded-lg shadow-sm p-4 sm:p-6 border border-gray-700">
         <h2 className="text-lg sm:text-xl font-semibold text-gray-100 mb-4">Recent Activity</h2>
         <p className="text-sm sm:text-base text-gray-400">No recent activity to display.</p>
       </div>
@@ -34,7 +34,7 @@ export function RecentActivity({ items }: RecentActivityProps) {
   }
 
   return (
-    <div className="bg-gray-800 rounded-lg shadow p-4 sm:p-6 border border-gray-700">
+    <div className="bg-gray-800 rounded-lg shadow-sm p-4 sm:p-6 border border-gray-700">
       <h2 className="text-lg sm:text-xl font-semibold text-gray-100 mb-4">Recent Activity</h2>
       <div className="space-y-2 sm:space-y-3">
         {items.map((item) => {
@@ -49,20 +49,20 @@ export function RecentActivity({ items }: RecentActivityProps) {
               className="flex items-center justify-between p-3 bg-gray-700/50 rounded-lg hover:bg-gray-700/70 transition-colors group touch-manipulation min-h-[44px]"
             >
               <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
-                <i className={`${config.icon} ${config.color} flex-shrink-0 text-sm sm:text-base`}></i>
+                <i className={`${config.icon} ${config.color} shrink-0 text-sm sm:text-base`}></i>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-xs sm:text-sm font-medium text-gray-300 group-hover:text-white truncate">
                       {item.name}
                     </span>
-                    <span className={`text-xs px-2 py-0.5 rounded ${config.color} bg-gray-800/50 flex-shrink-0`}>
+                    <span className={`text-xs px-2 py-0.5 rounded-sm ${config.color} bg-gray-800/50 shrink-0`}>
                       {config.label}
                     </span>
                   </div>
                   <p className="text-xs text-gray-500 mt-1">{timeAgo}</p>
                 </div>
               </div>
-              <i className="fas fa-chevron-right text-gray-500 group-hover:text-gray-300 flex-shrink-0 ml-2"></i>
+              <i className="fas fa-chevron-right text-gray-500 group-hover:text-gray-300 shrink-0 ml-2"></i>
             </Link>
           );
         })}

@@ -12,11 +12,12 @@ function isUUID(str: string): boolean {
   return uuidRegex.test(str);
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { id: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const supabase = createAdminClient();
 
   // Support both ID (UUID) and slug
@@ -122,11 +123,12 @@ function findReverseRelationships(
   return reverseRelationships;
 }
 
-export default async function EditOCPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function EditOCPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const supabase = createAdminClient();
 
   // Support both ID (UUID) and slug
@@ -296,7 +298,7 @@ export default async function EditOCPage({
   return (
     <div className="max-w-6xl mx-auto px-3 sm:px-4 md:px-6">
       <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-50 mb-3 sm:mb-4 md:mb-8">Edit Character</h1>
-      <div className="bg-gray-800/40 rounded-xl shadow-xl p-3 sm:p-4 md:p-6 lg:p-8 border border-gray-600/50 backdrop-blur-sm">
+      <div className="bg-gray-800/40 rounded-xl shadow-xl p-3 sm:p-4 md:p-6 lg:p-8 border border-gray-600/50 backdrop-blur-xs">
         <OCForm oc={oc} reverseRelationships={reverseRelationships} />
       </div>
     </div>

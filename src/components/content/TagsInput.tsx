@@ -106,7 +106,7 @@ export function TagsInput({
             }}
             placeholder="Add custom tag..."
             disabled={disabled}
-            className="flex-1 px-3 py-2 bg-gray-900/60 border border-gray-500/60 rounded-lg text-gray-50 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500/70 focus:border-purple-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex-1 px-3 py-2 bg-gray-900/60 border border-gray-500/60 rounded-lg text-gray-50 placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-purple-500/70 focus:border-purple-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           />
           <button
             type="button"
@@ -127,7 +127,7 @@ export function TagsInput({
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder={`Search ${placeholder.toLowerCase()}...`}
           disabled={disabled}
-          className="w-full px-3 py-2 bg-gray-900/60 border border-gray-500/60 rounded-lg text-gray-50 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500/70 focus:border-purple-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full px-3 py-2 bg-gray-900/60 border border-gray-500/60 rounded-lg text-gray-50 placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-purple-500/70 focus:border-purple-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
         />
       </div>
 
@@ -153,7 +153,7 @@ export function TagsInput({
                     } : {}}
                   >
                     {/* Checkmark */}
-                    <div className={`flex-shrink-0 w-5 h-5 flex items-center justify-center rounded border-2 ${
+                    <div className={`shrink-0 w-5 h-5 flex items-center justify-center rounded border-2 ${
                       isSelected
                         ? tag.color
                           ? `bg-[${tag.color}] border-[${tag.color}]`

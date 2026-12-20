@@ -341,9 +341,9 @@ export function WritingPromptForm({ prompt }: WritingPromptFormProps) {
           <div className="text-sm text-gray-400">
             <p className="mb-1">Placeholders:</p>
             <ul className="list-disc list-inside space-y-1">
-              <li><code className="bg-gray-800 px-1 py-0.5 rounded">&#123;character1&#125;</code> - First character name</li>
+              <li><code className="bg-gray-800 px-1 py-0.5 rounded-sm">&#123;character1&#125;</code> - First character name</li>
               {requiresTwoCharacters && (
-                <li><code className="bg-gray-800 px-1 py-0.5 rounded">&#123;character2&#125;</code> - Second character name</li>
+                <li><code className="bg-gray-800 px-1 py-0.5 rounded-sm">&#123;character2&#125;</code> - Second character name</li>
               )}
             </ul>
           </div>
@@ -388,7 +388,7 @@ export function WritingPromptForm({ prompt }: WritingPromptFormProps) {
           <input
             type="checkbox"
             {...register('is_active')}
-            className="w-4 h-4 text-purple-600 bg-gray-700 border-gray-600 rounded focus:ring-purple-500"
+            className="w-4 h-4 text-purple-600 bg-gray-700 border-gray-600 rounded-sm focus:ring-purple-500"
             disabled={isSubmitting}
           />
           <span className="text-gray-300">Active (show in generator)</span>

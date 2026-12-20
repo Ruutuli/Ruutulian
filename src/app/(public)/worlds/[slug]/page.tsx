@@ -438,7 +438,7 @@ export default async function WorldDetailPage({
       )}
 
       {selectedStoryAlias && (
-        <div className="mb-6 p-3 bg-amber-900/20 border border-amber-700/50 rounded text-sm text-amber-300">
+        <div className="mb-6 p-3 bg-amber-900/20 border border-amber-700/50 rounded-sm text-sm text-amber-300">
           <strong>Note:</strong> You are viewing the world information for the story "{selectedStoryAlias.name}".
           Some content may differ from the base world.
         </div>

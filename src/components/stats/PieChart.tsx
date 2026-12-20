@@ -30,7 +30,7 @@ export function PieChart({ data, colors = DEFAULT_COLORS, title, height = 300, s
               cy="50%"
               labelLine={false}
               label={showLabels ? ({ name, value, percent }) => {
-                if (percent < 0.05) return '';
+                if (percent === undefined || percent < 0.05) return '';
                 return `${name}\n${value} (${(percent * 100).toFixed(0)}%)`;
               } : false}
               outerRadius={Math.min(height * 0.3, 100)}
@@ -50,7 +50,7 @@ export function PieChart({ data, colors = DEFAULT_COLORS, title, height = 300, s
                 color: '#f3f4f6',
                 padding: '8px 12px'
               }}
-              formatter={(value: number) => [value, 'Count']}
+              formatter={(value) => [value, 'Count']}
             />
             <Legend 
               wrapperStyle={{ color: '#9ca3af', fontSize: '14px' }}

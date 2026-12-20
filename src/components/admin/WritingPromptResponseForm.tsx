@@ -115,7 +115,7 @@ export function WritingPromptResponseForm({ response }: WritingPromptResponseFor
       {/* Display prompt and character info (read-only) */}
       <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
         <div className="flex items-center gap-3 mb-4 flex-wrap">
-          <span className="px-3 py-1 bg-gradient-to-r from-purple-500/20 to-pink-500/20 text-purple-300 rounded-full text-xs font-medium border border-purple-500/30">
+          <span className="px-3 py-1 bg-linear-to-r from-purple-500/20 to-pink-500/20 text-purple-300 rounded-full text-xs font-medium border border-purple-500/30">
             {response.category}
           </span>
           {response.oc && (
@@ -131,7 +131,7 @@ export function WritingPromptResponseForm({ response }: WritingPromptResponseFor
             </span>
           )}
         </div>
-        <div className="mb-4 p-4 bg-gray-900/50 rounded border border-gray-700/50">
+        <div className="mb-4 p-4 bg-gray-900/50 rounded-sm border border-gray-700/50">
           <div className="text-gray-400 text-xs uppercase tracking-wider mb-2">Prompt</div>
           <p className="text-gray-200">{response.prompt_text}</p>
         </div>

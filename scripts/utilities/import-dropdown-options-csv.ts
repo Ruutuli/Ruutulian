@@ -5,7 +5,7 @@ import * as path from 'path';
 import { parse } from 'csv-parse/sync';
 
 // Load environment variables from .env file
-config({ path: path.resolve(process.cwd(), '.env') });
+config({ path: path.resolve(process.cwd(), '.env'), quiet: true });
 
 // Run with: npx tsx scripts/utilities/import-dropdown-options-csv.ts <path-to-csv>
 // Example: npx tsx scripts/utilities/import-dropdown-options-csv.ts "e:\Users\Ruu\Downloads\dropdown_options_rows.csv"
@@ -41,7 +41,7 @@ async function importDropdownOptions(csvPath: string) {
     columns: true,
     skip_empty_lines: true,
     trim: true,
-  });
+  }) as Record<string, string>[];
 
   console.log(`Found ${records.length} rows in CSV`);
 

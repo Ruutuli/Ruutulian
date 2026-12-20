@@ -82,7 +82,7 @@ export function LoreFilters({ worlds: worldsProp }: LoreFiltersProps) {
             value={search}
             onChange={(e) => updateFilter('search', e.target.value)}
             placeholder="Search by name or description..."
-            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-transparent"
           />
         </div>
 
@@ -94,7 +94,7 @@ export function LoreFilters({ worlds: worldsProp }: LoreFiltersProps) {
           <select
             value={worldId}
             onChange={(e) => updateFilter('world', e.target.value)}
-            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-transparent"
           >
             <option value="">All Worlds</option>
             {worlds.map((world) => (
@@ -113,7 +113,7 @@ export function LoreFilters({ worlds: worldsProp }: LoreFiltersProps) {
           <select
             value={loreType}
             onChange={(e) => updateFilter('lore_type', e.target.value)}
-            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-purple-500 focus:border-transparent"
           >
             <option value="">All Types</option>
             {loreTypes.map((type) => (

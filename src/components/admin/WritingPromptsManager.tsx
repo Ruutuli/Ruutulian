@@ -149,7 +149,7 @@ export function WritingPromptsManager() {
             <select
               value={filterCategory}
               onChange={(e) => setFilterCategory(e.target.value)}
-              className="w-full px-3 py-2 bg-gray-700 text-gray-100 rounded-md border border-gray-600 focus:outline-none focus:border-purple-500"
+              className="w-full px-3 py-2 bg-gray-700 text-gray-100 rounded-md border border-gray-600 focus:outline-hidden focus:border-purple-500"
             >
               <option value="">All Categories</option>
               {categories.map(cat => (
@@ -162,7 +162,7 @@ export function WritingPromptsManager() {
             <select
               value={filterType}
               onChange={(e) => setFilterType(e.target.value as any)}
-              className="w-full px-3 py-2 bg-gray-700 text-gray-100 rounded-md border border-gray-600 focus:outline-none focus:border-purple-500"
+              className="w-full px-3 py-2 bg-gray-700 text-gray-100 rounded-md border border-gray-600 focus:outline-hidden focus:border-purple-500"
             >
               <option value="all">All Types</option>
               <option value="single">Single Character</option>
@@ -174,7 +174,7 @@ export function WritingPromptsManager() {
             <select
               value={filterActive}
               onChange={(e) => setFilterActive(e.target.value as any)}
-              className="w-full px-3 py-2 bg-gray-700 text-gray-100 rounded-md border border-gray-600 focus:outline-none focus:border-purple-500"
+              className="w-full px-3 py-2 bg-gray-700 text-gray-100 rounded-md border border-gray-600 focus:outline-hidden focus:border-purple-500"
             >
               <option value="all">All</option>
               <option value="active">Active Only</option>
@@ -219,7 +219,7 @@ export function WritingPromptsManager() {
                           {prompt.requires_two_characters ? 'Two Characters' : 'Single Character'}
                         </span>
                         {!prompt.is_active && (
-                          <span className="px-2 py-1 rounded text-xs font-medium bg-gray-500/20 text-gray-400 border border-gray-500/30">
+                          <span className="px-2 py-1 rounded-sm text-xs font-medium bg-gray-500/20 text-gray-400 border border-gray-500/30">
                             Inactive
                           </span>
                         )}
@@ -243,13 +243,13 @@ export function WritingPromptsManager() {
                       </button>
                       <Link
                         href={`/admin/writing-prompts/${prompt.id}`}
-                        className="px-3 py-1.5 bg-purple-500/20 text-purple-300 border border-purple-500/30 rounded text-sm font-medium hover:bg-purple-500/30 transition-colors"
+                        className="px-3 py-1.5 bg-purple-500/20 text-purple-300 border border-purple-500/30 rounded-sm text-sm font-medium hover:bg-purple-500/30 transition-colors"
                       >
                         <i className="fas fa-edit"></i>
                       </Link>
                       <button
                         onClick={() => handleDelete(prompt.id)}
-                        className="px-3 py-1.5 bg-red-500/20 text-red-300 border border-red-500/30 rounded text-sm font-medium hover:bg-red-500/30 transition-colors"
+                        className="px-3 py-1.5 bg-red-500/20 text-red-300 border border-red-500/30 rounded-sm text-sm font-medium hover:bg-red-500/30 transition-colors"
                       >
                         <i className="fas fa-trash"></i>
                       </button>

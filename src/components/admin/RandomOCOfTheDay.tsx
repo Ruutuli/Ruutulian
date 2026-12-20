@@ -353,7 +353,7 @@ export function RandomOCOfTheDay({ ocs }: RandomOCOfTheDayProps) {
   const worldName = selectedItem.oc.world?.name || selectedItem.oc.world_name || 'Unknown';
 
   return (
-    <div className="bg-gradient-to-br from-pink-900/30 via-purple-900/30 to-blue-900/30 rounded-lg shadow-lg p-4 sm:p-6 border-2 border-pink-500/50 relative overflow-hidden">
+    <div className="bg-linear-to-br from-pink-900/30 via-purple-900/30 to-blue-900/30 rounded-lg shadow-lg p-4 sm:p-6 border-2 border-pink-500/50 relative overflow-hidden">
       {/* Decorative background elements */}
       <div className="absolute top-0 right-0 w-32 h-32 bg-pink-500/10 rounded-full blur-3xl"></div>
       <div className="absolute bottom-0 left-0 w-24 h-24 bg-purple-500/10 rounded-full blur-2xl"></div>
@@ -375,7 +375,7 @@ export function RandomOCOfTheDay({ ocs }: RandomOCOfTheDayProps) {
         
         <Link
           href={`/admin/ocs/${selectedItem.oc.slug}`}
-          className="block p-4 sm:p-5 bg-gray-800/80 backdrop-blur-sm rounded-lg hover:bg-gray-800 transition-all hover:scale-[1.02] border border-gray-700/50 hover:border-pink-500/50 touch-manipulation"
+          className="block p-4 sm:p-5 bg-gray-800/80 backdrop-blur-xs rounded-lg hover:bg-gray-800 transition-all hover:scale-[1.02] border border-gray-700/50 hover:border-pink-500/50 touch-manipulation"
         >
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             {/* OC Info */}
@@ -410,7 +410,7 @@ export function RandomOCOfTheDay({ ocs }: RandomOCOfTheDayProps) {
             </div>
             
             {/* CTA Button */}
-            <div className="flex-shrink-0">
+            <div className="shrink-0">
               <div className="px-4 py-3 bg-pink-600 hover:bg-pink-700 text-white rounded-lg font-semibold text-center transition-colors shadow-lg">
                 <i className="fas fa-edit mr-2"></i>
                 Edit OC

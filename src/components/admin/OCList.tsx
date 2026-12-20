@@ -273,7 +273,7 @@ export function OCList({ ocs, templates }: OCListProps) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by name, slug, world, or template..."
-            className="w-full px-4 py-2 bg-gray-700/90 border border-gray-600/70 rounded-md text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent"
+            className="w-full px-4 py-2 bg-gray-700/90 border border-gray-600/70 rounded-md text-gray-100 placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-pink-500 focus:border-transparent"
           />
         </div>
 
@@ -283,7 +283,7 @@ export function OCList({ ocs, templates }: OCListProps) {
             <select
               value={filterBy}
               onChange={(e) => setFilterBy(e.target.value as FilterOption)}
-              className="px-3 py-1.5 bg-gray-700/90 border border-gray-600/70 rounded-md text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent"
+              className="px-3 py-1.5 bg-gray-700/90 border border-gray-600/70 rounded-md text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-pink-500 focus:border-transparent"
             >
               <option value="all">All</option>
               <option value="public">Public</option>
@@ -299,7 +299,7 @@ export function OCList({ ocs, templates }: OCListProps) {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="px-3 py-1.5 bg-gray-700/90 border border-gray-600/70 rounded-md text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent"
+              className="px-3 py-1.5 bg-gray-700/90 border border-gray-600/70 rounded-md text-gray-100 text-sm focus:outline-hidden focus:ring-2 focus:ring-pink-500 focus:border-transparent"
             >
               <option value="name">Name</option>
               <option value="completion">Completion</option>
@@ -335,7 +335,7 @@ export function OCList({ ocs, templates }: OCListProps) {
                 className="bg-gray-700/90 rounded-lg shadow-lg border border-gray-600/70 overflow-hidden hover:border-pink-500/50 transition-colors"
               >
                 {/* Image/Icon Header */}
-                <div className="relative h-32 bg-gradient-to-br from-gray-800 to-gray-900 overflow-hidden">
+                <div className="relative h-32 bg-linear-to-br from-gray-800 to-gray-900 overflow-hidden">
                   {oc.icon_url || oc.image_url ? (
                     (oc.icon_url || oc.image_url)?.includes('drive.google.com') ? (
                       <GoogleDriveImage

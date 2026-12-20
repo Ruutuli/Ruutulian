@@ -4,7 +4,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 // Load environment variables from .env file
-config({ path: path.resolve(process.cwd(), '.env') });
+config({ path: path.resolve(process.cwd(), '.env'), quiet: true });
 
 // Run with: npx tsx scripts/utilities/migrate-color-hex-to-db.ts
 

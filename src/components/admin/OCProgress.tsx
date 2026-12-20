@@ -172,7 +172,7 @@ export function OCProgress({ ocs }: OCProgressProps) {
   };
 
   return (
-    <div className="bg-gray-800 rounded-lg shadow p-4 sm:p-6 border border-gray-700">
+    <div className="bg-gray-800 rounded-lg shadow-sm p-4 sm:p-6 border border-gray-700">
       <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-4">
         <i className="fas fa-chart-line text-lg sm:text-xl text-pink-400"></i>
         <h2 className="text-lg sm:text-xl font-bold text-gray-100">OCs Progress</h2>

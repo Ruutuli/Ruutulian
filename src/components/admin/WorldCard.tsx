@@ -54,7 +54,7 @@ export function WorldCard({ world }: WorldCardProps) {
   return (
     <div className="bg-gray-700/90 rounded-lg shadow-lg border border-gray-600/70 overflow-hidden hover:border-purple-500/50 transition-colors">
       {/* Header Image */}
-      <div className="relative h-32 bg-gradient-to-br from-gray-800 to-gray-900 overflow-hidden">
+      <div className="relative h-32 bg-linear-to-br from-gray-800 to-gray-900 overflow-hidden">
         {world.header_image_url ? (
           world.header_image_url.includes('drive.google.com') ? (
             <GoogleDriveImage
@@ -96,12 +96,12 @@ export function WorldCard({ world }: WorldCardProps) {
         <div className="mb-3">
           <div className="flex items-center gap-2 mb-2">
             {world.icon_url && (
-              <div className="relative w-8 h-8 flex-shrink-0">
+              <div className="relative w-8 h-8 shrink-0">
                 {world.icon_url.includes('drive.google.com') ? (
                   <GoogleDriveImage
                     src={world.icon_url}
                     alt={world.name}
-                    className="w-full h-full rounded"
+                    className="w-full h-full rounded-sm"
                     style={{ objectFit: 'contain' }}
                   />
                 ) : (
@@ -110,7 +110,7 @@ export function WorldCard({ world }: WorldCardProps) {
                     alt={world.name}
                     fill
                     sizes="32px"
-                    className="object-contain rounded"
+                    className="object-contain rounded-sm"
                     unoptimized={shouldUseUnoptimizedImage(convertGoogleDriveUrl(world.icon_url))}
                   />
                 )}

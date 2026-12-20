@@ -6,8 +6,8 @@ import { logger } from '@/lib/logger';
 /** Invalidate public gallery facets and OC profile pages after admin gallery changes. */
 export function revalidateGalleryCaches() {
   try {
-    revalidateTag('site-config');
-    revalidateTag(GALLERY_FACETS_REVALIDATE_TAG);
+    revalidateTag('site-config', { expire: 0 });
+    revalidateTag(GALLERY_FACETS_REVALIDATE_TAG, { expire: 0 });
     revalidatePath('/gallery');
   } catch {
     /* ignore */

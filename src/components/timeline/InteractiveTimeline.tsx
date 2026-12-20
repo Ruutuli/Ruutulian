@@ -78,7 +78,7 @@ export function InteractiveTimeline({ events, onEventClick, className = '' }: In
         <div className="flex items-center gap-2">
           <button
             onClick={handleZoomOut}
-            className="p-2 bg-gray-700 hover:bg-gray-600 rounded transition-colors"
+            className="p-2 bg-gray-700 hover:bg-gray-600 rounded-sm transition-colors"
             title="Zoom out"
           >
             <i className="fas fa-minus text-gray-300"></i>
@@ -88,14 +88,14 @@ export function InteractiveTimeline({ events, onEventClick, className = '' }: In
           </span>
           <button
             onClick={handleZoomIn}
-            className="p-2 bg-gray-700 hover:bg-gray-600 rounded transition-colors"
+            className="p-2 bg-gray-700 hover:bg-gray-600 rounded-sm transition-colors"
             title="Zoom in"
           >
             <i className="fas fa-plus text-gray-300"></i>
           </button>
           <button
             onClick={handleResetZoom}
-            className="p-2 bg-gray-700 hover:bg-gray-600 rounded transition-colors ml-2"
+            className="p-2 bg-gray-700 hover:bg-gray-600 rounded-sm transition-colors ml-2"
             title="Reset view"
           >
             <i className="fas fa-home text-gray-300"></i>

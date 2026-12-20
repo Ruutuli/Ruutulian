@@ -20,10 +20,11 @@ export async function generateMetadata() {
 export const revalidate = 60;
 
 interface WorldsPageProps {
-  searchParams: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
-export default async function WorldsPage({ searchParams }: WorldsPageProps) {
+export default async function WorldsPage(props: WorldsPageProps) {
+  const searchParams = await props.searchParams;
   const supabase = await createClient();
 
   // Extract filter values from searchParams

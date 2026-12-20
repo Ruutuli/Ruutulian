@@ -12,11 +12,12 @@ function isUUID(str: string): boolean {
   return uuidRegex.test(str);
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { id: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const supabase = createAdminClient();
 
   // Support both ID (UUID) and slug
@@ -122,11 +123,12 @@ function findReverseRelationships(
   return reverseRelationships;
 }
 
-export default async function EditOCPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function EditOCPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const supabase = createAdminClient();
 
   // Support both ID (UUID) and slug

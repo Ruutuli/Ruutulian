@@ -199,8 +199,8 @@ export async function POST() {
     }
 
     try {
-      revalidateTag('site-config');
-      revalidateTag(GALLERY_FACETS_REVALIDATE_TAG);
+      revalidateTag('site-config', { expire: 0 });
+      revalidateTag(GALLERY_FACETS_REVALIDATE_TAG, { expire: 0 });
     } catch {
       /* ignore */
     }

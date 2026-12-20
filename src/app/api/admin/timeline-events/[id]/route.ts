@@ -4,10 +4,8 @@ import { checkAuth } from '@/lib/auth/require-auth';
 import { NextResponse } from 'next/server';
 import { logger } from '@/lib/logger';
 
-export async function GET(
-  request: Request,
-  { params }: { params: { id: string } }
-) {
+export async function GET(request: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   try {
     const user = await checkAuth();
     if (!user) {
@@ -56,10 +54,8 @@ export async function GET(
   }
 }
 
-export async function PUT(
-  request: Request,
-  { params }: { params: { id: string } }
-) {
+export async function PUT(request: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   try {
     const user = await checkAuth();
     if (!user) {
@@ -311,10 +307,8 @@ export async function PUT(
   }
 }
 
-export async function DELETE(
-  request: Request,
-  { params }: { params: { id: string } }
-) {
+export async function DELETE(request: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   try {
     const user = await checkAuth();
     if (!user) {

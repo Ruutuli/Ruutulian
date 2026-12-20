@@ -2,11 +2,12 @@ import { createClient } from '@/lib/supabase/server';
 import { notFound } from 'next/navigation';
 import { OCIdentityManager } from '@/components/admin/OCIdentityManager';
 
-export default async function IdentityDetailPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function IdentityDetailPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const supabase = await createClient();
 
   const { data: identity } = await supabase

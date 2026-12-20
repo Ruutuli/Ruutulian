@@ -23,11 +23,11 @@ export const revalidate = 60;
 const PAGE_SIZE = 24;
 
 interface LorePageProps {
-  searchParams: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
 function buildLoreHref(
-  searchParams: LorePageProps['searchParams'],
+  searchParams: Awaited<LorePageProps['searchParams']>,
   page: number
 ): string {
   const params = new URLSearchParams();
@@ -41,7 +41,8 @@ function buildLoreHref(
   return qs ? `/lore?${qs}` : '/lore';
 }
 
-export default async function LorePage({ searchParams }: LorePageProps) {
+export default async function LorePage(props: LorePageProps) {
+  const searchParams = await props.searchParams;
   const supabase = await createClient();
 
   const search = typeof searchParams.search === 'string' ? searchParams.search : '';

@@ -23,7 +23,7 @@ function getServiceAccountJsonRaw(): string {
     process.env.GOOGLE_SERVICE_ACCOUNT_JSON_PATH?.trim() ||
     process.env.GOOGLE_APPLICATION_CREDENTIALS?.trim();
   if (filePath) {
-    const resolved = path.isAbsolute(filePath) ? filePath : path.resolve(process.cwd(), filePath);
+    const resolved = path.isAbsolute(filePath) ? filePath : path.resolve(/*turbopackIgnore: true*/ process.cwd(), filePath);
     return fs.readFileSync(resolved, 'utf8').trim();
   }
 

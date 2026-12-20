@@ -1,8 +1,8 @@
 // On Windows, process.env.USERNAME is set by the OS. Load .env with override so
 // USERNAME and PASSWORD from .env take precedence over system env vars.
 const path = require('path');
-require('dotenv').config({ path: path.resolve(process.cwd(), '.env'), override: true });
-require('dotenv').config({ path: path.resolve(process.cwd(), '.env.local'), override: true });
+require('dotenv').config({ path: path.resolve(process.cwd(), '.env'), override: true, quiet: true });
+require('dotenv').config({ path: path.resolve(process.cwd(), '.env.local'), override: true, quiet: true });
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -43,29 +43,14 @@ const nextConfig = {
       exclude: ['error', 'warn', 'log'], // Keep log for memory monitoring
     } : false,
   },
-  // Enable SWC minification for faster builds (default in Next.js 13+, but explicit is good)
-  swcMinify: true,
-  webpack: (config, { webpack, isServer }) => {
-    // Exclude VR-related modules from react-force-graph that require A-Frame
-    // These modules are not needed for 2D force graphs
-    if (!isServer) {
-      config.plugins.push(
-        new webpack.IgnorePlugin({
-          checkResource(resource) {
-            // Ignore VR-related modules that require A-Frame
-            const ignoredModules = [
-              '3d-force-graph-vr',
-              'aframe',
-              'aframe-extras',
-            ];
-            return ignoredModules.some(module => 
-              resource.includes(module) || resource === module
-            );
-          },
-        })
-      );
-    }
-    return config;
+  // Exclude VR-related modules from react-force-graph that require A-Frame
+  // These modules are not needed for 2D force graphs
+  turbopack: {
+    resolveAlias: {
+      '3d-force-graph-vr': { browser: './src/lib/empty-module.js' },
+      aframe: { browser: './src/lib/empty-module.js' },
+      'aframe-extras': { browser: './src/lib/empty-module.js' },
+    },
   },
   async headers() {
     return [

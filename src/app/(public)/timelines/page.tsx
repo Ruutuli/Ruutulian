@@ -18,10 +18,11 @@ export async function generateMetadata() {
 export const revalidate = 60;
 
 interface TimelinesPageProps {
-  searchParams: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
-export default async function TimelinesPage({ searchParams }: TimelinesPageProps) {
+export default async function TimelinesPage(props: TimelinesPageProps) {
+  const searchParams = await props.searchParams;
   const supabase = await createClient();
 
   // Extract filter values from searchParams
